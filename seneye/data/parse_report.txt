@@ -1,0 +1,22 @@
+tenders in cache: 1249
+bidder rows: 2831 across 965 tenders | with offered total: 2777 | item price rows: 9071
+technical evaluation rows: 150 across 38 tenders
+awarded item rows (final decision): 1934 across 635 tenders | with manufacturer: 1934
+initial-award rows: 1633
+documents parsed: 2455 | read by OCR: 1136 | scanned (still need OCR): 89 | naming a brand: 570 | brand-locked: 25 | with a contract term: 760
+top winners: العامه للحاسبات والالكترونيات (146), شركه محطه لوازم الحاسوب (144), المؤسسه العالميه للخدمات المكتبيه (127), الشركه الاهليه للانظمه المكتبيه المحدوده (88), ش البحرينيه الاردنية للتقنيه والاتصالات/ش المجموعه الاولى سا (75), اسوار المدينه للتجهيزات المكتبيه (60), مؤسسة زين للكمبيوتر (52), مؤسسة الايحاء لتجهيزات المكتبيه (52)
+top manufacturers awarded: HP (138), الصين (67), Brother (46), china (46), hp (40), Premium (30), Brother - all over the World (29), Huawei (27), Lenovo (26), Epson (24)
+top brands in documents: Microsoft (179), Oracle (137), Cisco (102), VMware (74), Fortinet (54), Dell (51), IBM (38), Nutanix (33), Red Hat (28), Veeam (27)
+
+problems (11):
+2024001228-02: decision 2024000960-001 gave no winner rows
+2024001437-01: decision 2024001102-001 gave no winner rows
+2024002297-00: decision 2024001535-001 gave no winner rows
+2024003013-00: decision 2025000519-001 gave no winner rows
+2026000242-03: opening tab has bidders but none parsed
+2026002109-03: opening tab has bidders but none parsed
+2026002473-03: opening tab has bidders but none parsed
+2026003273-00: decision 2026002586-001 gave no winner rows
+2026003899-01: opening tab has bidders but none parsed
+4202100025-01: opening tab has bidders but none parsed
+4202100044-01: opening tab has bidders but none parsed

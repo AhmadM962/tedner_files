@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+joneps_data/raw/
+.env
+seneye/raw/
+seneye/backup*/
+seneye/ocr_tessdata/
+seneye/logs/
+joneps_data/raw/
+venv/
+.venv/
+__pycache__/
+*.pyc

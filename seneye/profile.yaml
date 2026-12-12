@@ -1,0 +1,179 @@
+# =============================================================================
+# SenEye - Seniors IT portfolio profile
+# -----------------------------------------------------------------------------
+# What Seniors IT sells, and which vendors it is partnered with. SenEye uses this
+# to rate every tender's fit (see fit.py):
+#
+#   core       a solution area Seniors IT sells, or a partner brand is named
+#   adjacent   IT infrastructure / cyber, but no partner (e.g. Cisco switches,
+#              Oracle licences) - still Seniors IT's world, worth a look
+#   peripheral only out-of-scope IT (PCs, printers, CCTV, software development)
+#   non_it     nothing IT at all - hidden
+#
+# Out-of-scope words NEVER pull down a tender that has an in-scope signal:
+# such a tender stays core/adjacent and gets a "mixed" note instead (e.g.
+# "includes cabling / server-room works - partner needed").
+#
+# Terms are matched on normalized text (Arabic diacritics stripped, أ/إ/آ->ا,
+# ى->ي, ة->ه, lowercase). Short English terms (<=4 letters) match whole words.
+# Edit freely, then re-run:  python seneye\build_intel.py
+# =============================================================================
+
+solution_areas:
+  - id: ngfw
+    name: Next-gen firewall / network security
+    partners: [Palo Alto, Fortinet, Sophos]
+    terms: [firewall, fire wall, ngfw, utm, جدار ناري, جدار حمايه, جدران ناريه, الجدار الناري, جدار الحمايه,
+            حمايه الشبكه, امن الشبكه, اجهزه حمايه, اجهزه الحمايه, network security, ips, ids, intrusion,
+            اكتشاف التسلل, منع التسلل, vpn, ssl vpn]
+  - id: sase
+    name: SASE / ZTNA
+    partners: [Palo Alto]
+    terms: [sase, ztna, zero trust, الثقه المعدومه, prisma access, secure access service]
+  - id: xdr
+    name: XDR / EDR
+    partners: [Palo Alto, Trellix, Kaspersky, Sophos]
+    terms: [edr, xdr, mdr, endpoint detection, كشف التهديدات, الاستجابه للتهديدات, threat detection, cortex]
+  - id: epp
+    name: Endpoint protection / antivirus
+    partners: [Trellix, Kaspersky]
+    terms: [antivirus, anti-virus, anti virus, مكافحه الفيروسات, مضاد فيروسات, مضاد للفيروسات, الحمايه من الفيروسات,
+            endpoint protection, endpoint security, patch management, اداره التحديثات, حمايه الاجهزه الطرفيه, اداره الاجهزه الطرفيه, نقاط النهايه, epp]
+  - id: sandbox
+    name: IPS / sandboxing
+    partners: [Trellix]
+    terms: [sandbox, sandboxing, apt, advanced threat]
+  - id: swg
+    name: Secure web gateway / email security
+    partners: [Trellix]
+    terms: [web gateway, swg, proxy, بروكسي, email security, mail security, حمايه البريد, امن البريد, anti spam, antispam]
+  - id: waf
+    name: WAF / application delivery
+    partners: [F5, Fortinet]
+    terms: [waf, web application firewall, جدار حمايه تطبيقات, load balanc, موزع الاحمال, موازن الاحمال, adc, application delivery, ddos]
+  - id: siem
+    name: SIEM / SOC
+    partners: [Fortinet]
+    terms: [siem, soc, security operation, مركز العمليات الامنيه, مركز عمليات امنيه, مراقبه امنيه, log management, سجلات الاحداث, splunk, qradar]
+  - id: ti
+    name: Threat intelligence
+    partners: [Anomali]
+    terms: [threat intelligence, استخبارات التهديدات, cti]
+  - id: datasec
+    name: Data security / DLP / encryption
+    partners: [OpenText]
+    terms: [dlp, data loss, منع فقد البيانات, منع تسرب البيانات, تسرب البيانات, data protection, حمايه البيانات, encryption, تشفير, classification, تصنيف البيانات, file sharing, مشاركه الملفات]
+  - id: backup
+    name: Backup and recovery
+    partners: [Acronis, Cohesity]
+    terms: [data backup, backup solution, backup system, backup software, backup appliance, backup and recovery, نسخ احتياطي, النسخ الاحتياطي, disaster recovery, التعافي من الكوارث, استعاده البيانات, recovery, replication, veeam, commvault]
+  - id: awareness
+    name: Security awareness
+    partners: [KnowBe4]
+    terms: [security awareness, cyber awareness, cybersecurity awareness, التوعيه الامنيه, التوعيه بالامن السيبراني, الامن السيبراني توعيه, توعويه في الامن, التوعيه بالامن, الوعي الامني, رفع الوعي, phishing, التصيد, knowbe4, lms, learning management, نظام اداره التعلم, نظام اداره التعليم, منصه تعليميه, منصه تدريب]
+  - id: servers
+    name: Servers and storage
+    partners: [HPE]
+    terms: [server, servers, سيرفر, سيرفرات, خادم, خوادم, storage system, storage unit, storage array, data storage, san storage,
+            nas storage, وحدات تخزين, وحده تخزين, وحده التخزين, وحدات التخزين, تخزين البيانات, مخازن البيانات, نظام تخزين,
+            انظمه التخزين, san, nas, hci, hyperconverged, proliant, rack server]
+  - id: network
+    name: Network switching and Wi-Fi
+    partners: [Aruba]
+    terms: [switch, switches, سويتش, موزعات, مبدلات, wifi, wi-fi, wireless, لاسلكي, access point, نقاط وصول, nac, clearpass, core switch, الشبكه الداخليه, الربط الشبكي, ربط الفروع, ربط فروع, ربط المواقع, اجهزه الشبكه, شبكات الحاسوب, شبكه الحاسوب, lan, router, راوتر, موجهات]
+  - id: vuln
+    name: Vulnerability management / penetration testing (own service)
+    partners: []
+    own_service: true
+    terms: [penetration, pentest, pen test, اختبار اختراق, اختبار الاختراق, فحص اختراق, فحص الاختراق, اختراق, vulnerability, ثغرات, الثغرات, فحص امني, تقييم امني, security assessment, red team, incident response, الاستجابه للحوادث, security consult, استشارات امنيه, managed security, cyber range, cyber exercise, التمارين السيبرانيه, تمارين سيبرانيه, محاكاه الهجمات, breach simulation]
+  - id: identity
+    name: Identity and access management
+    partners: []
+    terms: [identity, iam, pam, privileged, الهويه, الصلاحيات, صلاحيات المستخدمين, active directory, mfa, multi-factor, المصادقه, sso, single sign]
+  - id: maintenance
+    name: IT maintenance / SLA (own service)
+    partners: []
+    own_service: true
+    terms: [صيانه انظمه الحاسوب, صيانه انظمه الشبكات, صيانه اجهزه الشبكه, صيانه الشبكه, صيانه شبكه الحاسوب, صيانه الخوادم,
+            صيانه اجهزه الخوادم, صيانه البنيه التحتيه, صيانه مركز البيانات, it systems maintenance, network maintenance,
+            server maintenance, infrastructure maintenance, support renewal]
+
+# Brands - partner brands make a tender "core"; the others are infrastructure
+# or cyber brands Seniors IT does not carry ("adjacent", and they tell you
+# which competitor vendor the client is locked into).
+partners:
+  Palo Alto: ["palo ?alto", paloalto, "pa-\\d", prisma, cortex, "بالو ?التو"]
+  Fortinet: [fortinet, fortigate, "forti(analyzer|manager|mail|web|client|edr|siem|sandbox|switch|ap|adc|nac)", فورتي]
+  Sophos: [sophos, سوفوس]
+  Trellix: [trellix, mcafee, fireeye, ماكافي]
+  Kaspersky: [kaspersky, كاسبر]
+  F5: ["\\bf5\\b", "big-?ip"]
+  OpenText: [opentext, open text, micro focus]
+  Acronis: [acronis]
+  Cohesity: [cohesity]
+  KnowBe4: [knowbe4]
+  HPE: ["\\bhpe\\b", proliant, hewlett packard enterprise, nimble, alletra, 3par]
+  Aruba: [aruba, clearpass]
+  Anomali: [anomali]
+  Picus: [picus]
+
+other_brands:
+  Cisco: [cisco, سيسكو, meraki]
+  Check Point: ["check ?point"]
+  Juniper: [juniper]
+  Huawei: [huawei, هواوي]
+  Dell: ["\\bdell\\b", poweredge, vxrail, powerstore]
+  Lenovo: [lenovo, thinksystem]
+  IBM: ["\\bibm\\b", "\\bdb2\\b", qradar]
+  NetApp: [netapp]
+  Nutanix: [nutanix]
+  VMware: [vmware, vsphere, vcenter]
+  Microsoft: [microsoft, مايكروسوفت, windows server, azure, office 365]
+  Oracle: [oracle, اوراكل, weblogic]
+  Veeam: [veeam]
+  Commvault: [commvault]
+  Trend Micro: ["trend ?micro"]
+  ESET: ["\\beset\\b"]
+  Symantec: [symantec, broadcom]
+  CrowdStrike: [crowdstrike]
+  SentinelOne: [sentinelone, sentinel one]
+  Forcepoint: [forcepoint]
+  Imperva: [imperva]
+  Splunk: [splunk]
+  Barracuda: [barracuda]
+  WatchGuard: ["watch ?guard"]
+  Citrix: [citrix, netscaler]
+  Bitdefender: [bitdefender]
+  Tenable: [tenable, nessus]
+  Ivanti: [ivanti]
+  ManageEngine: ["manage ?engine"]
+  Red Hat: ["red ?hat"]
+
+# General infrastructure / cyber signals with no specific solution area.
+# A tender with only these is "adjacent".
+infra_general: [network, شبكه, شبكات, infrastructure, بنيه تحتيه, البنيه التحتيه, data cent, مركز بيانات,
+                مركز البيانات, داتا سنتر, virtualiz, افتراضي, cloud, سحابي, سحابيه, الحوسبه السحابيه, licen, رخص,
+                ترخيص, تراخيص, cyber, سيبراني, السيبراني, امن المعلومات, حمايه المعلومات, it security,
+                اتصال البيانات, mpls, sd-wan, internet, انترنت, ربط الفروع, ربط المواقع, ups, مزود طاقه غير منقطع]
+
+# Work Seniors IT does with a partner when it is part of an in-scope tender.
+# Never lowers the fit; adds a "partner needed" note.
+partner_work:
+  cabling: [cabling, كوابل, كيبل, تمديدات, تمديد كوابل, تمديد شبكه, تمديد نقاط, نقاط شبكه, الياف ضوئيه, fiber, fibre, passive, الاعمال السلبيه]
+  server room / civil: [غرفه الخوادم, غرف الخوادم, server room, اعمال مدنيه, انشائيه, تكييف, raised floor, ارضيات مرفوعه, اطفاء, حريق]
+  power: [ups, مولد, مزود طاقه, كهرباء]
+
+# Soft out of scope: only decides when NO in-scope signal exists.
+out_of_scope:
+  end-user devices: [حاسوب شخصي, حواسيب شخصيه, اجهزه حاسوب, اجهزه الحاسوب, حاسوب مكتبي, حاسوب محمول, حواسيب, لابتوب, لاب توب, laptop, notebook, desktop, pc, pcs, mini computer, كمبيوتر شخصي, تابلت, شاشات عرض, شاشات تفاعليه]
+  printing: [طابعه, طابعات, printer, احبار, حبر طابعات, toner, ماسح ضوئي, ماسحات ضوئيه, document scanner, اله تصوير, الات تصوير, تصوير مستندات, photocopier]
+  cctv: [كاميرات, كاميرا, cctv, مراقبه تلفزيونيه, nvr, dvr]
+  software development: [تطوير نظام, تطوير برمجيات, تطوير تطبيق, تطوير موقع, برمجه نظام, website development, تطوير الموقع الالكتروني, mobile app, تطبيق الهاتف, erp, crm]
+  telecom services: [خطوط اتصال, خطوط الاتصال, خطوط ربط, خطوط الربط, خطوط انترنت, اشتراك انترنت, خدمه الانترنت, خدمات الاتصالات, sim]
+
+# Words that mean the tender is not IT even if an IT word appears
+# (e.g. "fire alarm system" contains "system"). Only applied when the tender
+# has no solution-area or brand match.
+non_it: [حريق, اطفاء, انذار, تكييف, مصاعد, طبي, طبيه, الطبيه, اشعه, مختبر, مختبرات, المناعه, تحاليل, لقاحات, ادويه,
+         ultrasound, doppler, mri, x-ray, fluoro, مركبات, مركبه, سيارات, مياه, صرف صحي, نفايات, طرق, انشاء,
+         ابنيه, تصاميم, الملاحه, الهبوط, رادار, اجهزه مساحه, شمسيه, الالواح, مولدات, اثاث, قرطاسيه, تنظيف, حراسه, وقود, اغذيه, ملابس]

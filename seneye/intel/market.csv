@@ -1,0 +1,56 @@
+﻿area,year,value,tenders
+Backup and recovery,2023,42572.0,1
+Backup and recovery,2024,71539.92,4
+Backup and recovery,2025,444037.196,4
+Backup and recovery,2026,511813.21,5
+Data security / DLP / encryption,2025,210017.0,2
+Data security / DLP / encryption,2026,15544.0,1
+Endpoint protection / antivirus,2023,1392.0,1
+Endpoint protection / antivirus,2025,7029.6,1
+Endpoint protection / antivirus,2026,40951.16,2
+IPS / sandboxing,2026,31569.399999999998,1
+IT maintenance / SLA (own service),2020,12434.0,1
+IT maintenance / SLA (own service),2023,337485.76,1
+IT maintenance / SLA (own service),2025,199594.04,2
+Identity and access management,2023,64078.4,2
+Identity and access management,2025,142349.4,2
+Identity and access management,2026,54740.4,2
+Network switching and Wi-Fi,2023,46039.8,3
+Network switching and Wi-Fi,2024,220152.67799999999,4
+Network switching and Wi-Fi,2025,1001409.015,11
+Network switching and Wi-Fi,2026,1266696.483,18
+Next-gen firewall / network security,2022,21576.0,1
+Next-gen firewall / network security,2023,215177.96,4
+Next-gen firewall / network security,2024,106934.0,3
+Next-gen firewall / network security,2025,681326.244,9
+Next-gen firewall / network security,2026,1032471.058,14
+Other,2023,1102591.75,6
+Other,2024,1003939.0,2
+Other,2025,925057.64,3
+Other,2026,1171155.7999999998,1
+Other infrastructure / cyber,2022,161493776.547,4
+Other infrastructure / cyber,2023,3721688.967,34
+Other infrastructure / cyber,2024,416055.06200000003,26
+Other infrastructure / cyber,2025,8996741.759,76
+Other infrastructure / cyber,2026,10069136.14,82
+SASE / ZTNA,2025,14491.88,1
+SIEM / SOC,2022,209032.0,2
+SIEM / SOC,2023,174116.0,1
+SIEM / SOC,2024,29870.0,1
+SIEM / SOC,2025,17342.0,1
+Secure web gateway / email security,2026,59951.12,1
+Security awareness,2022,19406.4,1
+Security awareness,2026,110901.95,2
+Servers and storage,2022,697160.8,2
+Servers and storage,2023,277708.12,7
+Servers and storage,2024,248902.798,4
+Servers and storage,2025,940168.2,14
+Servers and storage,2026,5781030.9799999995,15
+Vulnerability management / penetration testing (own service),2023,256963.0,2
+Vulnerability management / penetration testing (own service),2024,92928.0,1
+Vulnerability management / penetration testing (own service),2025,221850.4,4
+Vulnerability management / penetration testing (own service),2026,483280.91000000003,6
+WAF / application delivery,2022,9918.0,1
+WAF / application delivery,2025,42859.398,2
+XDR / EDR,2025,102901.64,1
+XDR / EDR,2026,27987.0,1

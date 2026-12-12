@@ -1,0 +1,233 @@
+﻿entity_code,entity_name,category,account_manager,am_email,priority_account,named_account,it_tenders,core_tenders,last_it_tender
+150500001,المركز الوطني للأمن السيبراني,"Cyber, digital & security","AM 6 - Justice, Cyber & Digital",,,,89,41,2026-08-04
+150300000,دائرة الجمارك الأردنية,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Ministry of Finance,82,32,2026-12-02
+110100000,وزارة العدل,Justice & judiciary,"AM 6 - Justice, Cyber & Digital",,,,51,25,2026-10-25
+150400000,دائرة الأراضي والمساحة,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Department of Lands and Survey,54,22,2026-10-29
+250100000,وزارة التربية والتعليم,Education & universities,AM 4 - Health & Education,,yes,Ministry of Education - Queen Rania Center,53,20,2026-10-28
+320100000,وزارة الاقتصاد الرقمي والريادة,"Cyber, digital & security","AM 6 - Justice, Cyber & Digital",,,,65,18,2026-10-26
+270100000,JMOH وزارة الصحة,Health,AM 4 - Health & Education,,,,60,18,2026-11-15
+320300000,هيئة تنظيم قطاع الاتصالات,Regulators & commissions,AM 3 - Regulators & Agencies,,yes,Telecommunications Regulatory Commission,48,15,2026-11-24
+130100000,وزارة الخارجية وشؤون المغتربين,Ministries,AM 1 - Ministries,,yes,Ministry of Foreign Affairs,30,13,2026-09-16
+150500000,دائرة المشتريات الحكومية,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Government Procurement Department,25,11,2026-09-17
+815500000,شركة الكهرباء الوطنية,State companies & authorities,AM 5 - Municipalities & State Companies,,,,19,11,2026-10-20
+150100000,وزارة المالية,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Ministry of Finance,16,10,2026-09-15
+604000004,الجامعة الألمانية الأردنية,Education & universities,AM 4 - Health & Education,,,,16,7,2026-09-22
+150600000,وزارة المالية / دائرة ضريبة الدخل والمبيعات,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Ministry of Finance,17,6,2026-10-06
+260100000,وزارة التعليم العالي و البحث العلمي,Education & universities,AM 4 - Health & Education,,,,9,6,2026-07-01
+310100000,وزارة النقل,Ministries,AM 1 - Ministries,,,,13,5,2026-09-29
+160100000,وزارة الصناعة والتجارة والتموين,Ministries,AM 1 - Ministries,,yes,Ministry of Industry and Trade,8,5,2025-11-26
+290100000,وزارة العمل,Ministries,AM 1 - Ministries,,yes,Ministry of Labor,14,4,2026-10-12
+810900000,المؤسسة الإستهلاكية المدنية,State companies & authorities,AM 5 - Municipalities & State Companies,,,,6,3,2026-06-04
+300300000,دائرة المكتبة الوطنية,Departments & agencies,AM 3 - Regulators & Agencies,,,,8,2,2026-10-25
+813300000,هيئة الطاقة الذرية الاردنية,Regulators & commissions,AM 3 - Regulators & Agencies,,yes,Jordan Atomic Energy Commission,5,2,2026-10-25
+990100001,المركز الوطني لمكافحة الأوبئة والأمراض السارية,Health,AM 4 - Health & Education,,,,5,2,2026-09-10
+100100000,وزارة الداخلية,"Cyber, digital & security","AM 6 - Justice, Cyber & Digital",,,,3,2,2026-10-19
+210100000,وزارة الأشغال العامة والاسكان,Ministries,AM 1 - Ministries,,yes,Ministry of Public Works and Housing,2,2,2026-10-29
+91211000,بلدية معاذ بن جبل,Municipalities & local,AM 5 - Municipalities & State Companies,,,,2,2,2026-11-01
+810500000,المؤسسة العامة للاسكان والتطوير الحضري,State companies & authorities,AM 5 - Municipalities & State Companies,,,,6,1,2026-06-18
+814100000,المؤسسة العامة للغذاء والدواء,Health,AM 4 - Health & Education,,yes,General Food and Drug Administration,5,1,2026-10-11
+815100000,هيئة تنظيم الطيران المدني,Regulators & commissions,AM 3 - Regulators & Agencies,,yes,Civil Aviation Regulatory Commission,5,1,2026-10-26
+270100003,مستشفى الأمير حمزة,Departments & agencies,AM 3 - Regulators & Agencies,,,,5,1,2026-04-01
+100200000,وزارة الداخلية / دائرة الأحوال المدنية والجوازات,"Cyber, digital & security","AM 6 - Justice, Cyber & Digital",,,,4,1,2025-09-24
+120100000,دائرة قاضي القضاة,Justice & judiciary,"AM 6 - Justice, Cyber & Digital",,yes,Supreme Judge Department,4,1,2025-07-31
+210200000,دائرة العطاءات الحكومية,"Finance, revenue & customs",AM 2 - Finance & Revenue,,,,3,1,2026-10-12
+200400000,هيئة تنظيم قطاع الطاقة والمعادن,Regulators & commissions,AM 3 - Regulators & Agencies,,,,2,1,2026-09-09
+030400000,وكالة الأنباء الأردنية,Departments & agencies,AM 3 - Regulators & Agencies,,yes,Petra News Agency,1,1,2026-10-13
+813100000,هيئة تنظيم النقل البري,Regulators & commissions,AM 3 - Regulators & Agencies,,,,1,1,2025-05-13
+200100000,وزارة الطاقة والثروة المعدنية,Ministries,AM 1 - Ministries,,,,1,1,2024-10-09
+815300000,دائرة الافتاء العام,Departments & agencies,AM 3 - Regulators & Agencies,,,,1,1,2019-05-06
+814300000,هيئة الاوراق المالية,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Jordan Securities Commission,1,1,2026-09-30
+060100000,هيئة الخدمة والادارة العامة,Regulators & commissions,AM 3 - Regulators & Agencies,,yes,Public Service and Administration Authority,1,1,2026-10-14
+020102000,مجلس النواب,Regulators & commissions,AM 3 - Regulators & Agencies,,,,1,1,2024-06-25
+220100000,وزارة الزراعة,Ministries,AM 1 - Ministries,,,,5,0,2026-06-21
+91240100,بلدية عجلون الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,5,0,2026-10-25
+020101000,مجلس الأعيان,Regulators & commissions,AM 3 - Regulators & Agencies,,,,3,0,2025-08-06
+130200000,دائرة الشؤون الفلسطينية,Departments & agencies,AM 3 - Regulators & Agencies,,,,3,0,2026-07-13
+180100000,وزارة السياحة والآثار,Ministries,AM 1 - Ministries,,yes,Ministry of Tourism,3,0,2026-08-23
+230200000,سلطة وادي الأردن,State companies & authorities,AM 5 - Municipalities & State Companies,,,,3,0,2026-06-04
+030200000,ديوان التشريع والرأي,Justice & judiciary,"AM 6 - Justice, Cyber & Digital",,,,3,0,2026-10-13
+812000000,صندوق المعونة الوطنية,Departments & agencies,AM 3 - Regulators & Agencies,,,,3,0,2026-10-20
+270100004,مستشفى الملك المؤسس عبدالله الجامعي,Departments & agencies,AM 3 - Regulators & Agencies,,,,2,0,2022-02-21
+312000000,بنك تنمية المدن والقرى,Departments & agencies,AM 3 - Regulators & Agencies,,,,2,0,2026-10-18
+160200000,وزارة الصناعة والتجارة والتموين / دائرة مراقبة الشركات,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Ministry of Industry and Trade,2,0,2026-11-12
+220190000,مؤسسة الاقراض الزراعي,State companies & authorities,AM 5 - Municipalities & State Companies,,,,1,0,2021-06-23
+270100002,مستشفى الجامعة الأردنية,Education & universities,AM 4 - Health & Education,,,,1,0,2021-10-06
+070200000,وزارة الشؤون السياسية والبرلمانية,Ministries,AM 1 - Ministries,,,,1,0,2026-10-27
+300100000,وزارة الثقافة,Ministries,AM 1 - Ministries,,yes,Ministry of Culture,1,0,2026-09-10
+91320700,بلدية عين الباشا,Municipalities & local,AM 5 - Municipalities & State Companies,,,,1,0,2026-10-22
+350100000,هيئة الاعلام,Regulators & commissions,AM 3 - Regulators & Agencies,,,,1,0,2026-10-15
+280100000,وزارة التنمية الاجتماعية,Ministries,AM 1 - Ministries,,yes,Ministry of Social Development,1,0,2024-03-27
+604000012,الجامعة الاردنية,Education & universities,AM 4 - Health & Education,,,,1,0,2026-09-16
+91320400,بلدية معدي,Municipalities & local,AM 5 - Municipalities & State Companies,,,,1,0,2026-10-07
+811300000,صندوق التأمين الصحي المدني,Health,AM 4 - Health & Education,,,,1,0,2021-10-13
+210100004,مديرية أشغال محافظة البلقاء,Municipalities & local,AM 5 - Municipalities & State Companies,,,,1,0,2026-04-08
+200022176,شركة شبكة الجامعات الاردنية,Education & universities,AM 4 - Health & Education,,yes,Jordanian Universities Network,1,0,2026-07-16
+150200000,دائرة الموازنة العامة,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Ministry of Finance,1,0,2026-05-14
+812400000,مؤسسة المواصفات والمقاييس,State companies & authorities,AM 5 - Municipalities & State Companies,,,,1,0,2024-10-21
+220140250,وزارة الزراعة / المركز الوطني للبحث والارشاد الزراعي,Ministries,AM 1 - Ministries,,,,1,0,2026-02-03
+812100000,هيئة الإستثمار,Regulators & commissions,AM 3 - Regulators & Agencies,,,,1,0,2022-09-07
+812200000,صندوق التنمية والتشغيل,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+604000007,جامعة البلقاء التطبيقية,Education & universities,AM 4 - Health & Education,,,,0,0,
+91340100,بلدية مادبا الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+111000000,المجلس القضائي,Justice & judiciary,"AM 6 - Justice, Cyber & Digital",,,,0,0,
+91220100,بلدية المفرق الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+914403000,بلدية القويرة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91211200,بلدية شرحبيل بن حسنة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91220500,بلدية ام الجمال,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91420500,بلدية الأشعري,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91320800,بلدية الفحيص,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91220600,بلدية صبحا و الدفيانه,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91410600,بلدية طلال,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+190100000,وزارة الإدارة المحلية,Municipalities & local,AM 5 - Municipalities & State Companies,,yes,Ministry of Local Administration,0,0,
+621000106,بلدية بني عبيد,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91230100,بلدية جرش الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+210100002,مديرية أشغال محافظة الكرك,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91210800,بلدية سهل حوران,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+330300120,بلدية الشوبك الجديدة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+330200000,وزارة الأوقاف والشؤون والمقدسات الاسلامية,Ministries,AM 1 - Ministries,,yes,Ministry of Awqaf,0,0,
+91210300,بلدية غرب اربد,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91420100,بلدية معان الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91310100,بلدية العامرية,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91330500,بلدية الأزرق,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91221700,بلدية الخالدية,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+210100007,مديرية أشغال محافظة جرش,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+811000000,مؤسسة التدريب المهني,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+91220400,بلدية بلعما الجديدة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91240200,بلدية الجنيد,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+016553500,مجلس الخدمات المشتركة لمحافظة العاصمة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91410200,بلدية السلطاني,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91210600,بلدية الكفارات,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91310200,بلدية ام الرصاص الجديدة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91430300,بلدية القادسية,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+621000012,بلدية المزار,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91221200,بلدية الرويشد,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+180200000,دائرة الآثار العامة,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+91320500,بلدية الشونه الوسطى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91420700,بلدية الحسينية,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91230300,بلدية باب عمان,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91221500,بلدية الباسلية,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91410300,بلدية مؤته و المزار,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91330600,بلدية الرصيفة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91320100,بلدية السلط الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91221000,بلدية بني هاشم,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+240100000,وزارة البيئة,Ministries,AM 1 - Ministries,,,,0,0,
+310600000,الهيئة البحرية الأردنية,Regulators & commissions,AM 3 - Regulators & Agencies,,,,0,0,
+91330100,بلدية الزرقاء الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91220300,بلدية رحاب الجديدة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+604000008,جامعة اليرموك,Education & universities,AM 4 - Health & Education,,yes,Yarmouk University,0,0,
+913402000,بلدية ذيبان الجديدة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91340300,بلدية لب ومليح,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91240300,بلدية الشفا,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91320900,بلدية ماحص,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91310400,بلدية سحاب,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91230400,بلدية النسيم,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91240500,بلدية كفرنجة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+210100009,مديرية أشغال محافظة المفرق,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+604000009,جامعة الحسين بن طلال,Education & universities,AM 4 - Health & Education,,yes,Al Hussein Bin Talal University,0,0,
+210100005,مديرية أشغال محافظة الزرقاء,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91410700,بلدية الأغوار الجنوبية,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+330300003,مجلس الخدمات المشتركة للواء الشوبك,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91310800,بلدية ام البساتين,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+161908297,مجلس الخدمات المشتركة العقبة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91420200,بلدية الجفر,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+210100011,مديرية أشغال محافظة العقبة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+170100000,وزارة التخطيط والتعاون الدولي,Ministries,AM 1 - Ministries,,yes,Ministry of Planning,0,0,
+210100001,مديرية أشغال محافظة العاصمة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91440100,بلدية قريقرة وفينان,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91210200,بلدية الرمثا الجديدة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91410800,بلدية عي,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91211800,بلدية الشعلة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+230100000,وزارة المياه والري,Ministries,AM 1 - Ministries,,,,0,0,
+91420300,بلدية إيل الجديدة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91210500,بلدية خالد بن الوليد,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+210300220,بلدية رابية الكورة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91210100,بلدية إربد الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91230500,بلدية برما,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91430400,بلدية الحسا,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+091211300,بلدية الطيبة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+621000105,بلدية قضاء رجم الشامي,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91440200,بلدية وادي عربة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91221600,بلدية السرحان,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91310500,بلدية الموقر,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+621000004,بلدية غور المزرعة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91330300,بلدية الحلابات,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91221300,بلدية الزعتري و المنشية,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91220700,بلدية أم القطين والمكيفتة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91310600,بلدية ناعور,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91210400,بلدية دير أبي سعيد,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+012652270,مجلس الخدمات المشتركة لمحافظة اربد,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91221800,بلدية الأمير حسين,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91211700,بلدية اليرموك,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91420400,بلدية الشراة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91430100,بلدية الطفيلة الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91410900,بلدية عبد الله بن رواحة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91310300,بلدية الجيزة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91240400,بلدية العيون,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+604000002,جامعه ال البيت,Education & universities,AM 4 - Health & Education,,yes,Al al-Bayt University,0,0,
+901000000,صندوق تسليف النفقة,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+91410400,بلدية مؤاب الجديدة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+50300000,وزارة الشباب,Ministries,AM 1 - Ministries,,yes,Ministry of Youth,0,0,
+91220800,بلدية دير الكهف,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+210100003,مديرية أشغال محافظة مادبا,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91220200,بلدية منشية بني حسن,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91440400,بلدية قرى حوض الديسة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91410100,بلدية الكرك الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91330700,بلدية الهاشمية,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91330400,بلدية بيرين,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+604000010,الشركة اللوجستية الأردنية للمرافق النفطية,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+91440500,بلدية قطر ورحمه,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91411000,بلدية القطرانه,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+810200000,سلطة المياه,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+91330200,بلدية الضليل,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91221400,بلدية حوشا,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+040100000,ديوان المحاسبة,"Finance, revenue & customs",AM 2 - Finance & Revenue,,,,0,0,
+91320600,بلدية سويمة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91211100,بلدية طبقة فحل,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91410500,بلدية شيحان,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91221100,بلدية الصفاوي,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+621000107,بلدية جرينة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+912114000,بلدية برقش,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91320300,بلدية دير علا,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91310700,بلدية حسبان,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91430200,بلدية بصيرا,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91210700,بلدية السرو,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91320200,بلدية العارضة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+621000018,بلدية الوسطية,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91230200,بلدية المعراض,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+91220900,بلدية الصالحية ونايفة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+000269800,مجلس الخدمات المشتركة لمحافظة المفرق,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+210100008,مديرية أشغال محافظة عجلون,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+210100006,مديرية أشغال محافظة اربد,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+210100012,مديرية أشغال محافظة الطفيلة,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+260200000,هيئة إعتماد مؤسسات التعليم العالي وضمان جودتها,Education & universities,AM 4 - Health & Education,,,,0,0,
+210100010,مديرية أشغال محافظة معان,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
+090100000,المركز الجغرافي الملكي الأردني,Departments & agencies,AM 3 - Regulators & Agencies,,yes,Royal Jordanian Geographic Centre,0,0,
+170200000,وزارة التخطيط والتعاون الدولي/ دائرة الاحصاءات العامة,Ministries,AM 1 - Ministries,,yes,Ministry of Planning,0,0,
+815000000,هيئة النزاهة ومكافحة الفساد,Justice & judiciary,"AM 6 - Justice, Cyber & Digital",,yes,Jordan Integrity and Anti-Corruption Commission,0,0,
+030100000,رئاسة الوزراء,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+812800000,المؤسسة التعاونية الاردنية,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+811700000,معهد الإدارة العامة,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+290400000,هيئة تنمية وتطوير المهارات المهنية والتقنية,Regulators & commissions,AM 3 - Regulators & Agencies,,,,0,0,
+280300000,المجلس الاعلى لحقوق الاشخاص ذوي الاعاقة,Regulators & commissions,AM 3 - Regulators & Agencies,,,,0,0,
+270100086,المركز الوطني للعناية بصحة المرأة,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+350500000,وزارة الاتصال الحكومي,Ministries,AM 1 - Ministries,,yes,Ministry of Government Communication,0,0,
+814600000,المؤسسة الاردنية لتطوير المشاريع الاقتصادية,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+816100000,شركة مياه الاردن ( مياهنا ),State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+601000006,شركة المجموعة الأردنية للمناطق الحرة والتنموية,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+150122600,المركز الاقلیمي التابع للأمم المتحدة لتدریس علوم وتكنولوجیا الفضاء لدول غرب أسیا,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+817800000,المجلس الطبي الاردني,Regulators & commissions,AM 3 - Regulators & Agencies,,,,0,0,
+303000000,دائرة الشراء الموحد,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+816000000,شركة تطوير العقبة,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+816900000,شركة المطارات الاردنية,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+150104801,المجلس التمريضي الاردني,Regulators & commissions,AM 3 - Regulators & Agencies,,,,0,0,
+815600000,الشركة العامة الاردنية للصوامع و التموين,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+816000001,شركة العقبة لإدارة وتشغيل الموانئ,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+270100001,مديرية الخدمات الطبية الملكية,Health,AM 4 - Health & Education,,yes,Royal Medical Services,0,0,
+604000003,جامعة العلوم والتكنولوجيا الأردنية,Education & universities,AM 4 - Health & Education,,,,0,0,
+604000001,الجامعة الهاشمية,Education & universities,AM 4 - Health & Education,,,,0,0,
+601000005,شركة السمرا لتوليد الكهرباء,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+310300000,وزارة النقل / دائرة الأرصاد الجوية,Ministries,AM 1 - Ministries,,,,0,0,
+812700000,مؤسسة الإذاعة والتلفزيون,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+030014910,المركز الثقافي الملكي,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+150122604,المركز الوطني لتنمية الموارد البشرية,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+999900000,المركز الوطني للعناية بصحة المراه,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
