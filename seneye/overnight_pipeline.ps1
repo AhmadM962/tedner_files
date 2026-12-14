@@ -1,5 +1,5 @@
 # =====================================================================
-#  SenEye phase 3: PIPELINE (JONEPS annual procurement plans) and
+#  SenEye phases 3-4: PIPELINE (JONEPS annual procurement plans), DONOR-FUNDED notices and
 #  IT BUDGET (Draft General Budget Law, gbd.gov.jo), then the site data.
 #  No Claude, read-only. Takes about 5-10 minutes. Safe to run again.
 #
@@ -62,7 +62,9 @@ if (-not $SkipBudget) {
     }
 } else { Say "2/4 budget skipped" }
 
-Say "3/4 accounts (adds plan-only entities with a provisional manager) + pipeline"
+Say "3/4 donor-funded notices (World Bank, TED) + accounts + pipeline"
+$rc = Run @("seneye\harvest_donors.py")
+if ($rc -ne 0) { Say "harvest_donors exited with $rc - keeping the previous donor data" }
 $rc = Run @("seneye\entities.py")
 $rc = Run @("seneye\build_pipeline.py")
 
