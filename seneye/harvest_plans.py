@@ -162,7 +162,10 @@ DATE_RX = re.compile(r"(20\d\d[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]20\d\
 
 # plan-item words that fit.py's broad terms catch but are not IT (fire protection, water, vehicles...)
 NOISE = re.compile(r"الحمايه من النار|حريق|اطفاء|طفايات|انذار حريق|مياه|صرف صحي|مضخات|محروقات|سيارات|مركبات|"
-                   r"اثاث|قرطاسيه|تنظيف|نظافه|الحمايه الشخصيه|ملابس|اغذيه|ادويه|كهربائيه للمباني")
+                   r"اثاث|قرطاسيه|تنظيف|نظافه|الحمايه الشخصيه|ملابس|اغذيه|ادويه|كهربائيه للمباني|حرائق|fire fighting|"
+                   r"الحمايه من($|\s)|\bptt\b|\bdmr\b|بث فضائي|عربه بث|حساسات حركه|الترددات|الميكانيكيه|معدنيه")
+# out-of-scope IT (cameras/CCTV, keyboards and mice): shown as peripheral, not core
+PERIPH = re.compile(r"كاميرات|كاميرا|cctv|كيبورد|ماوس|keyboard|mouse")
 JUNK = re.compile(r"الرجاء تعبئه|يتم تعبئته|^الجهه المستفيده$|^دائره المشتريات الحكوميه$|^دائره العطاءات|"
                   r"^نظام الشراء الالكتروني|^الاتفاقيه الاطاريه$|^خدمات فنيه$|^الكلفه التقديريه|^اسلوب الشراء|"
                   r"^نتائج البحث|^التاريخ المتوقع|^المملكه الاردنيه|^نموذج|^المجموع|^الاجمالي|^ملاحظات|^الكميه$|"
@@ -434,6 +437,8 @@ def finish(j, a, details):
             f = fit.classify(r["item"], extra=f"{cls} {r.get('extra', '')}")
             if f.tier in ("core", "adjacent") and NOISE.search(_n(r["item"])) and not f.partner_brands:
                 f.tier, f.score, f.reason = "non_it", 0, "noise filter: " + NOISE.search(_n(r["item"])).group(0)
+            elif f.tier in ("core", "adjacent") and PERIPH.search(_n(r["item"])) and not f.partner_brands:
+                f.tier, f.score, f.reason = "peripheral", 15, "out-of-scope IT: " + PERIPH.search(_n(r["item"])).group(0)
             norm_item = re.sub(r"\s+", " ", r["item"])[:120]
             key = f"{code}|{fy}|{norm_item}"
             first = hist.setdefault(key, today)

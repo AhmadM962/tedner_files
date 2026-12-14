@@ -210,6 +210,14 @@ def load_accounts():
     return list(csv.DictReader(open(p, encoding="utf-8-sig")))
 
 
+def provisional_am(name):
+    try:
+        from entities import category_of
+        return category_of(re.split(r"\s*/\s*", name)[-1])[1]
+    except Exception:
+        return ""
+
+
 def match_entity(name, accounts):
     """chapter names look like 'وزارة المالية / الجمارك الاردنية'; accounts use JONEPS names."""
     parts = [norm1(x) for x in re.split(r"\s*/\s*", name) if x.strip()]
@@ -261,6 +269,7 @@ def main():
                 time.sleep(0.3)
 
     accounts = load_accounts()
+    by_code = {a["entity_code"]: a for a in accounts}
     all_lines, all_projects, ents = [], [], []
     for c in chapters:
         pdf = pdfdir / f"{c['chapter']}.pdf"
@@ -268,10 +277,14 @@ def main():
             continue
         text = to_text(pdf, txtdir / f"{c['chapter']}.txt")
         lines, projects = parse_chapter(text, c["chapter"])
-        acc = match_entity(c["name"], accounts)
+        # JONEPS entity code = budget chapter + "00000" (verified on 65 chapters); else match by name
+        acc = by_code.get(c["chapter"] + "00000") or match_entity(c["name"], accounts)
         c["entity_code"] = acc["entity_code"] if acc else ""
-        c["account_manager"] = acc["account_manager"] if acc else ""
         c["entity_name_joneps"] = acc["entity_name"] if acc else ""
+        if acc:
+            c["account_manager"] = acc["account_manager"]
+        else:  # not on JONEPS: provisional manager from the same category rules as accounts.csv
+            c["account_manager"] = provisional_am(c["name"])
         for ln in lines:
             ln["entity"] = c["name"]
             ln["entity_code"] = c["entity_code"]

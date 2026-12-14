@@ -1,13 +1,13 @@
 ﻿entity_code,entity_name,category,account_manager,am_email,priority_account,named_account,it_tenders,core_tenders,last_it_tender
 150500001,المركز الوطني للأمن السيبراني,"Cyber, digital & security","AM 6 - Justice, Cyber & Digital",,,,89,41,2026-08-04
 150300000,دائرة الجمارك الأردنية,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Ministry of Finance,82,32,2026-12-02
-110100000,وزارة العدل,Justice & judiciary,"AM 6 - Justice, Cyber & Digital",,,,51,25,2026-10-25
+110100000,وزارة العدل,Justice & judiciary,"AM 6 - Justice, Cyber & Digital",,,,51,24,2026-10-25
 150400000,دائرة الأراضي والمساحة,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Department of Lands and Survey,54,22,2026-10-29
 250100000,وزارة التربية والتعليم,Education & universities,AM 4 - Health & Education,,yes,Ministry of Education - Queen Rania Center,53,20,2026-10-28
-320100000,وزارة الاقتصاد الرقمي والريادة,"Cyber, digital & security","AM 6 - Justice, Cyber & Digital",,,,65,18,2026-10-26
-270100000,JMOH وزارة الصحة,Health,AM 4 - Health & Education,,,,60,18,2026-11-15
+320100000,وزارة الاقتصاد الرقمي والريادة,"Cyber, digital & security","AM 6 - Justice, Cyber & Digital",,,,64,18,2026-10-26
+270100000,JMOH وزارة الصحة,Health,AM 4 - Health & Education,,,,58,18,2026-11-15
 320300000,هيئة تنظيم قطاع الاتصالات,Regulators & commissions,AM 3 - Regulators & Agencies,,yes,Telecommunications Regulatory Commission,48,15,2026-11-24
-130100000,وزارة الخارجية وشؤون المغتربين,Ministries,AM 1 - Ministries,,yes,Ministry of Foreign Affairs,30,13,2026-09-16
+130100000,وزارة الخارجية وشؤون المغتربين,Ministries,AM 1 - Ministries,,yes,Ministry of Foreign Affairs,29,13,2026-09-16
 150500000,دائرة المشتريات الحكومية,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Government Procurement Department,25,11,2026-09-17
 815500000,شركة الكهرباء الوطنية,State companies & authorities,AM 5 - Municipalities & State Companies,,,,19,11,2026-10-20
 150100000,وزارة المالية,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Ministry of Finance,16,10,2026-09-15
@@ -18,19 +18,19 @@
 160100000,وزارة الصناعة والتجارة والتموين,Ministries,AM 1 - Ministries,,yes,Ministry of Industry and Trade,8,5,2025-11-26
 290100000,وزارة العمل,Ministries,AM 1 - Ministries,,yes,Ministry of Labor,14,4,2026-10-12
 810900000,المؤسسة الإستهلاكية المدنية,State companies & authorities,AM 5 - Municipalities & State Companies,,,,6,3,2026-06-04
-300300000,دائرة المكتبة الوطنية,Departments & agencies,AM 3 - Regulators & Agencies,,,,8,2,2026-10-25
-813300000,هيئة الطاقة الذرية الاردنية,Regulators & commissions,AM 3 - Regulators & Agencies,,yes,Jordan Atomic Energy Commission,5,2,2026-10-25
+300300000,دائرة المكتبة الوطنية,Departments & agencies,AM 3 - Regulators & Agencies,,,,7,2,2026-03-10
 990100001,المركز الوطني لمكافحة الأوبئة والأمراض السارية,Health,AM 4 - Health & Education,,,,5,2,2026-09-10
 100100000,وزارة الداخلية,"Cyber, digital & security","AM 6 - Justice, Cyber & Digital",,,,3,2,2026-10-19
 210100000,وزارة الأشغال العامة والاسكان,Ministries,AM 1 - Ministries,,yes,Ministry of Public Works and Housing,2,2,2026-10-29
 91211000,بلدية معاذ بن جبل,Municipalities & local,AM 5 - Municipalities & State Companies,,,,2,2,2026-11-01
 810500000,المؤسسة العامة للاسكان والتطوير الحضري,State companies & authorities,AM 5 - Municipalities & State Companies,,,,6,1,2026-06-18
+813300000,هيئة الطاقة الذرية الاردنية,Regulators & commissions,AM 3 - Regulators & Agencies,,yes,Jordan Atomic Energy Commission,5,1,2026-10-25
 814100000,المؤسسة العامة للغذاء والدواء,Health,AM 4 - Health & Education,,yes,General Food and Drug Administration,5,1,2026-10-11
 815100000,هيئة تنظيم الطيران المدني,Regulators & commissions,AM 3 - Regulators & Agencies,,yes,Civil Aviation Regulatory Commission,5,1,2026-10-26
 270100003,مستشفى الأمير حمزة,Departments & agencies,AM 3 - Regulators & Agencies,,,,5,1,2026-04-01
 100200000,وزارة الداخلية / دائرة الأحوال المدنية والجوازات,"Cyber, digital & security","AM 6 - Justice, Cyber & Digital",,,,4,1,2025-09-24
 120100000,دائرة قاضي القضاة,Justice & judiciary,"AM 6 - Justice, Cyber & Digital",,yes,Supreme Judge Department,4,1,2025-07-31
-210200000,دائرة العطاءات الحكومية,"Finance, revenue & customs",AM 2 - Finance & Revenue,,,,3,1,2026-10-12
+210200000,دائرة العطاءات الحكومية,"Finance, revenue & customs",AM 2 - Finance & Revenue,,,,2,1,2026-10-12
 200400000,هيئة تنظيم قطاع الطاقة والمعادن,Regulators & commissions,AM 3 - Regulators & Agencies,,,,2,1,2026-09-09
 030400000,وكالة الأنباء الأردنية,Departments & agencies,AM 3 - Regulators & Agencies,,yes,Petra News Agency,1,1,2026-10-13
 813100000,هيئة تنظيم النقل البري,Regulators & commissions,AM 3 - Regulators & Agencies,,,,1,1,2025-05-13
@@ -39,17 +39,17 @@
 814300000,هيئة الاوراق المالية,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Jordan Securities Commission,1,1,2026-09-30
 060100000,هيئة الخدمة والادارة العامة,Regulators & commissions,AM 3 - Regulators & Agencies,,yes,Public Service and Administration Authority,1,1,2026-10-14
 020102000,مجلس النواب,Regulators & commissions,AM 3 - Regulators & Agencies,,,,1,1,2024-06-25
-220100000,وزارة الزراعة,Ministries,AM 1 - Ministries,,,,5,0,2026-06-21
 91240100,بلدية عجلون الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,5,0,2026-10-25
+220100000,وزارة الزراعة,Ministries,AM 1 - Ministries,,,,4,0,2026-06-21
 020101000,مجلس الأعيان,Regulators & commissions,AM 3 - Regulators & Agencies,,,,3,0,2025-08-06
-130200000,دائرة الشؤون الفلسطينية,Departments & agencies,AM 3 - Regulators & Agencies,,,,3,0,2026-07-13
 180100000,وزارة السياحة والآثار,Ministries,AM 1 - Ministries,,yes,Ministry of Tourism,3,0,2026-08-23
-230200000,سلطة وادي الأردن,State companies & authorities,AM 5 - Municipalities & State Companies,,,,3,0,2026-06-04
 030200000,ديوان التشريع والرأي,Justice & judiciary,"AM 6 - Justice, Cyber & Digital",,,,3,0,2026-10-13
 812000000,صندوق المعونة الوطنية,Departments & agencies,AM 3 - Regulators & Agencies,,,,3,0,2026-10-20
+130200000,دائرة الشؤون الفلسطينية,Departments & agencies,AM 3 - Regulators & Agencies,,,,2,0,2026-04-29
 270100004,مستشفى الملك المؤسس عبدالله الجامعي,Departments & agencies,AM 3 - Regulators & Agencies,,,,2,0,2022-02-21
 312000000,بنك تنمية المدن والقرى,Departments & agencies,AM 3 - Regulators & Agencies,,,,2,0,2026-10-18
 160200000,وزارة الصناعة والتجارة والتموين / دائرة مراقبة الشركات,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Ministry of Industry and Trade,2,0,2026-11-12
+230200000,سلطة وادي الأردن,State companies & authorities,AM 5 - Municipalities & State Companies,,,,1,0,2026-06-04
 220190000,مؤسسة الاقراض الزراعي,State companies & authorities,AM 5 - Municipalities & State Companies,,,,1,0,2021-06-23
 270100002,مستشفى الجامعة الأردنية,Education & universities,AM 4 - Health & Education,,,,1,0,2021-10-06
 070200000,وزارة الشؤون السياسية والبرلمانية,Ministries,AM 1 - Ministries,,,,1,0,2026-10-27
@@ -60,12 +60,12 @@
 604000012,الجامعة الاردنية,Education & universities,AM 4 - Health & Education,,,,1,0,2026-09-16
 91320400,بلدية معدي,Municipalities & local,AM 5 - Municipalities & State Companies,,,,1,0,2026-10-07
 811300000,صندوق التأمين الصحي المدني,Health,AM 4 - Health & Education,,,,1,0,2021-10-13
-210100004,مديرية أشغال محافظة البلقاء,Municipalities & local,AM 5 - Municipalities & State Companies,,,,1,0,2026-04-08
 200022176,شركة شبكة الجامعات الاردنية,Education & universities,AM 4 - Health & Education,,yes,Jordanian Universities Network,1,0,2026-07-16
 150200000,دائرة الموازنة العامة,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Ministry of Finance,1,0,2026-05-14
 812400000,مؤسسة المواصفات والمقاييس,State companies & authorities,AM 5 - Municipalities & State Companies,,,,1,0,2024-10-21
 220140250,وزارة الزراعة / المركز الوطني للبحث والارشاد الزراعي,Ministries,AM 1 - Ministries,,,,1,0,2026-02-03
 812100000,هيئة الإستثمار,Regulators & commissions,AM 3 - Regulators & Agencies,,,,1,0,2022-09-07
+210100004,مديرية أشغال محافظة البلقاء,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
 812200000,صندوق التنمية والتشغيل,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
 604000007,جامعة البلقاء التطبيقية,Education & universities,AM 4 - Health & Education,,,,0,0,
 91340100,بلدية مادبا الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,,,0,0,
@@ -231,3 +231,16 @@
 030014910,المركز الثقافي الملكي,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
 150122604,المركز الوطني لتنمية الموارد البشرية,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
 999900000,المركز الوطني للعناية بصحة المراه,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+370100000,المجلس الإقتصادي والإجتماعي,Regulators & commissions,AM 3 - Regulators & Agencies,,,,0,0,
+816500000,متحف الأردن,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+601000001,مؤسسة تنمية أموال الأيتام,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+817300000,المحكمة الدستورية,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+601000003,صندوق استثمار أموال الضمان الاجتماعي,"Finance, revenue & customs",AM 2 - Finance & Revenue,,,,0,0,
+812900000,سلطة إقليم البترا التنموي السياحي,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+542000000,المجلس الأعلى للعلوم و التكنولوجيا,Regulators & commissions,AM 3 - Regulators & Agencies,,,,0,0,
+815700000,شركة بورصة عمان,"Finance, revenue & customs",AM 2 - Finance & Revenue,,yes,Amman Stock Exchange,0,0,
+815400000,شركة البريد الاردني,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+814400001,شركة حديد العقبة,State companies & authorities,AM 5 - Municipalities & State Companies,,,,0,0,
+250200000,مجمع اللغة العربية الأردني,Departments & agencies,AM 3 - Regulators & Agencies,,,,0,0,
+604000005,جامعة الطفيلة التقنية,Education & universities,AM 4 - Health & Education,,,,0,0,
+605000001,أمانة عمان الكبرى,Municipalities & local,AM 5 - Municipalities & State Companies,,yes,Greater Amman Municipality,0,0,

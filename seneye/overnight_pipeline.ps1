@@ -62,7 +62,8 @@ if (-not $SkipBudget) {
     }
 } else { Say "2/4 budget skipped" }
 
-Say "3/4 pipeline: plan items vs published tenders"
+Say "3/4 accounts (adds plan-only entities with a provisional manager) + pipeline"
+$rc = Run @("seneye\entities.py")
 $rc = Run @("seneye\build_pipeline.py")
 
 if ($Site -and (Test-Path "$Site\tools\build_site_data.py")) {

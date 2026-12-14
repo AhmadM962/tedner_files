@@ -176,6 +176,19 @@ def main():
             existing[code] = row
             added += 1
         row.update({"it_tenders": s["it"], "core_tenders": s["core"], "last_it_tender": s["last"]})
+    # entities with a JONEPS procurement plan but no tender yet (harvest_plans.py)
+    plans_csv = HERE / "plans" / "plans.csv"
+    if plans_csv.exists():
+        for p in csv.DictReader(open(plans_csv, encoding="utf-8-sig")):
+            code, name = p.get("entity_code", "").strip(), p.get("entity_name", "").strip()
+            if not code or code in existing:
+                continue
+            cat, am = category_of(name)
+            na = named_account(name)
+            existing[code] = {"entity_code": code, "entity_name": name, "category": cat, "account_manager": am,
+                              "am_email": "", "priority_account": "yes" if na else "", "named_account": na,
+                              "it_tenders": 0, "core_tenders": 0, "last_it_tender": ""}
+            added += 1
     rows = sorted(existing.values(), key=lambda r: (-int(r.get("core_tenders") or 0), -int(r.get("it_tenders") or 0)))
     with open(ACCOUNTS_CSV, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLS, extrasaction="ignore")
