@@ -11,6 +11,36 @@
 
 sources:
 
+  # ------------------------- added by coverage audit (phase 5, 2026-12-14) -------------------
+  - id: ipa_tenders
+    name: "Jordan Institute of Public Administration (IPA) - tenders"
+    url: "https://ipa.gov.jo/AR/Modules/Tenders"
+    parser: notices
+    enabled: true
+    status: phase 5 audit - gov template; list empty on 2026-12-14 (budget 3802, IT 2027 233k JOD)
+  - id: kauh_tenders
+    name: "King Abdullah University Hospital (KAUH) - tenders"
+    url: "https://www.kauh.edu.jo/العطاءات"
+    parser: table
+    enabled: true
+    only_matched: true
+    status: phase 5 audit - GridView table (tender no + name + closing date), 9 tenders on 2026-12-14; mostly medical so matches only
+
+  - id: ju_central_tenders
+    name: "University of Jordan - Central Tenders Department (incl. JU Hospital)"
+    url: "https://tenders.ju.edu.jo/Tenders/Forms/School_All_Tenders.aspx"
+    parser: table
+    columns: {no: 1, name: 2, closing: 5}
+    enabled: true
+    only_matched: true
+    status: phase 5 audit - central JU tender list (no | name | posted | copies until | closing)
+  - id: gam_announcements
+    name: "Greater Amman Municipality - announcements (tenders)"
+    url: "https://media.ammancity.gov.jo/AR/List/الاعلانات"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: phase 5 audit - GAM posts tender batches among other announcements; matches only
   # ------------------------- DONOR-FUNDED (official APIs) -------------------
   - id: donors_wb_ted
     name: "Donor-funded tenders in Jordan (World Bank + EU TED)"
