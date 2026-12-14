@@ -1,0 +1,472 @@
+{
+ "mof.gov.jo": {
+  "done": "2026-12-14T00:38:30",
+  "items": 2,
+  "info": "2 pages"
+ },
+ "moe.gov.jo": {
+  "done": "2026-12-14T00:38:31",
+  "items": 0,
+  "info": "0 wayback snapshots"
+ },
+ "mit.gov.jo": {
+  "done": "2026-12-14T00:38:34",
+  "items": 3,
+  "info": "2 pages"
+ },
+ "mohe.gov.jo": {
+  "done": "2026-12-14T00:38:34",
+  "items": 0,
+  "info": "0 wayback snapshots"
+ },
+ "mota.gov.jo": {
+  "done": "2026-12-14T00:38:36",
+  "items": 1,
+  "info": "1 pages"
+ },
+ "moa.gov.jo": {
+  "done": "2026-12-14T00:38:37",
+  "items": 5,
+  "info": "3 pages"
+ },
+ "mop.gov.jo": {
+  "done": "2026-12-14T00:38:58",
+  "items": 99,
+  "info": "12 pages"
+ },
+ "mwi.gov.jo": {
+  "done": "2026-12-14T00:39:55",
+  "items": 395,
+  "info": "42 pages"
+ },
+ "mot.gov.jo": {
+  "done": "2026-12-14T00:40:34",
+  "items": 138,
+  "info": "15 pages"
+ },
+ "memr.gov.jo": {
+  "done": "2026-12-14T00:40:54",
+  "items": 395,
+  "info": "41 pages"
+ },
+ "culture.gov.jo": {
+  "done": "2026-12-14T00:40:55",
+  "items": 7,
+  "info": "2 pages"
+ },
+ "moh.gov.jo": {
+  "done": "2026-12-14T00:40:58",
+  "items": 10,
+  "info": "0 pages, fallback generic + 9 snapshots"
+ },
+ "mola.gov.jo": {
+  "done": "2026-12-14T00:41:04",
+  "items": 18,
+  "info": "5 pages"
+ },
+ "mol.gov.jo": {
+  "done": "2026-12-14T00:41:10",
+  "items": 43,
+  "info": "6 pages"
+ },
+ "moy.gov.jo": {
+  "done": "2026-12-14T00:41:13",
+  "items": 0,
+  "info": "1 wayback snapshots"
+ },
+ "awqaf.gov.jo": {
+  "done": "2026-12-14T00:41:21",
+  "items": 74,
+  "info": "8 pages"
+ },
+ "moin.gov.jo": {
+  "done": "2026-12-14T00:41:32",
+  "items": 31,
+  "info": "4 pages"
+ },
+ "mfa.gov.jo": {
+  "done": "2026-12-14T00:42:07",
+  "items": 0,
+  "info": "11 wayback snapshots"
+ },
+ "dls.gov.jo": {
+  "done": "2026-12-14T00:42:14",
+  "items": 15,
+  "info": "2 pages"
+ },
+ "cspd.gov.jo": {
+  "done": "2026-12-14T00:42:25",
+  "items": 30,
+  "info": "5 pages"
+ },
+ "modee.gov.jo": {
+  "done": "2026-12-14T00:42:54",
+  "items": 153,
+  "info": "23 wayback snapshots"
+ },
+ "moppa.gov.jo": {
+  "done": "2026-12-14T00:42:58",
+  "items": 0,
+  "info": "7 wayback snapshots"
+ },
+ "mpwh.gov.jo": {
+  "done": "2026-12-14T00:43:53",
+  "items": 48,
+  "info": "23 wayback snapshots"
+ },
+ "audit-bureau.gov.jo": {
+  "done": "2026-12-14T00:43:54",
+  "items": 2,
+  "info": "1 pages"
+ },
+ "ccd.gov.jo": {
+  "done": "2026-12-14T00:44:02",
+  "items": 0,
+  "info": "0 wayback snapshots"
+ },
+ "jiacc.gov.jo": {
+  "done": "2026-12-14T00:44:03",
+  "items": 1,
+  "info": "1 pages"
+ },
+ "spac.gov.jo": {
+  "done": "2026-12-14T00:44:06",
+  "items": 6,
+  "info": "1 pages"
+ },
+ "sjd.gov.jo": {
+  "done": "2026-12-14T00:44:07",
+  "items": 2,
+  "info": "1 pages"
+ },
+ "moenv.gov.jo": {
+  "done": "2026-12-14T00:44:29",
+  "items": 2,
+  "info": "0 pages, fallback generic + 17 snapshots"
+ },
+ "istd.gov.jo": {
+  "done": "2026-12-14T00:44:31",
+  "items": 126,
+  "info": "12 wayback snapshots"
+ },
+ "doa.gov.jo": {
+  "done": "2026-12-14T00:44:32",
+  "items": 2,
+  "info": "1 pages"
+ },
+ "gbd.gov.jo": {
+  "done": "2026-12-14T00:44:39",
+  "items": 38,
+  "info": "10 wayback snapshots"
+ },
+ "dpa.gov.jo": {
+  "done": "2026-12-14T00:44:44",
+  "items": 70,
+  "info": "9 pages"
+ },
+ "ofdc.gov.jo": {
+  "done": "2026-12-14T00:44:51",
+  "items": 49,
+  "info": "6 pages"
+ },
+ "gpd.gov.jo": {
+  "done": "2026-12-14T00:45:27",
+  "items": 0,
+  "info": "0 pages, fallback generic + 14 snapshots"
+ },
+ "senate.jo": {
+  "done": "2026-12-14T00:45:29",
+  "items": 1,
+  "info": "1 pages"
+ },
+ "ssc.gov.jo": {
+  "done": "2026-12-14T00:45:45",
+  "items": 0,
+  "info": "5 wayback snapshots"
+ },
+ "cco.gov.jo": {
+  "done": "2026-12-14T00:45:47",
+  "items": 2,
+  "info": "1 pages"
+ },
+ "gtd.gov.jo": {
+  "done": "2026-12-14T00:45:56",
+  "items": 12,
+  "info": "0 pages, fallback generic + 11 snapshots"
+ },
+ "rjgc.gov.jo": {
+  "done": "2026-12-14T00:46:02",
+  "items": 0,
+  "info": "0 wayback snapshots"
+ },
+ "trc.gov.jo": {
+  "done": "2026-12-14T00:46:03",
+  "items": 0,
+  "info": "1 pages"
+ },
+ "naf.gov.jo": {
+  "done": "2026-12-14T00:46:06",
+  "items": 6,
+  "info": "5 wayback snapshots"
+ },
+ "emrc.gov.jo": {
+  "done": "2026-12-14T00:46:08",
+  "items": 10,
+  "info": "3 pages"
+ },
+ "iec.jo": {
+  "done": "2026-12-14T00:46:08",
+  "items": 38,
+  "info": "3 wayback snapshots"
+ },
+ "ipa.gov.jo": {
+  "done": "2026-12-14T00:46:12",
+  "items": 43,
+  "info": "5 pages"
+ },
+ "ltrc.gov.jo": {
+  "done": "2026-12-14T00:46:20",
+  "items": 36,
+  "info": "5 pages"
+ },
+ "jfda.jo": {
+  "done": "2026-12-14T00:46:25",
+  "items": 3,
+  "info": "3 pages"
+ },
+ "jsmo.gov.jo": {
+  "done": "2026-12-14T00:46:31",
+  "items": 7,
+  "info": "1 pages"
+ },
+ "nl.gov.jo": {
+  "done": "2026-12-14T00:46:44",
+  "items": 100,
+  "info": "9 wayback snapshots"
+ },
+ "representatives.jo": {
+  "done": "2026-12-14T00:47:41",
+  "items": 0,
+  "info": "0 pages, fallback generic + 11 snapshots"
+ },
+ "ncsc.jo": {
+  "done": "2026-12-14T00:47:43",
+  "items": 0,
+  "info": "1 pages"
+ },
+ "jafdop.jaf.mil.jo": {
+  "done": "2026-12-14T00:47:51",
+  "items": 4,
+  "info": "0 wayback snapshots"
+ },
+ "jaec.gov.jo": {
+  "done": "2026-12-14T00:48:20",
+  "items": 0,
+  "info": "0 pages, fallback generic + 6 snapshots"
+ },
+ "carc.gov.jo": {
+  "done": "2026-12-14T00:49:21",
+  "items": 0,
+  "info": "10 wayback snapshots"
+ },
+ "rjaf.mil.jo": {
+  "done": "2026-12-14T00:49:44",
+  "items": 20,
+  "info": "6 wayback snapshots"
+ },
+ "mc.gov.jo": {
+  "done": "2026-12-14T00:49:49",
+  "items": 2,
+  "info": "16 wayback snapshots"
+ },
+ "ncscm.gov.jo": {
+  "done": "2026-12-14T00:50:13",
+  "items": 28,
+  "info": "3 pages"
+ },
+ "psd.gov.jo": {
+  "done": "2026-12-14T00:51:16",
+  "items": 0,
+  "info": "7 wayback snapshots"
+ },
+ "hcst.gov.jo": {
+  "done": "2026-12-14T00:51:17",
+  "items": 0,
+  "info": "9 wayback snapshots"
+ },
+ "jrms.jaf.mil.jo": {
+  "done": "2026-12-14T00:52:04",
+  "items": 0,
+  "info": "9 wayback snapshots"
+ },
+ "jsc.gov.jo": {
+  "done": "2026-12-14T00:52:12",
+  "items": 3,
+  "info": "23 wayback snapshots"
+ },
+ "ase.com.jo": {
+  "done": "2026-12-14T00:52:27",
+  "items": 5,
+  "info": "5 wayback snapshots"
+ },
+ "nepco.com.jo": {
+  "done": "2026-12-14T00:52:28",
+  "items": 53,
+  "info": "6 wayback snapshots"
+ },
+ "adc.jo": {
+  "done": "2026-12-14T00:52:42",
+  "items": 0,
+  "info": "1 wayback snapshots"
+ },
+ "arabpotash.com": {
+  "done": "2026-12-14T00:53:44",
+  "items": 75,
+  "info": "0 pages, fallback generic + 4 snapshots"
+ },
+ "def.gov.jo": {
+  "done": "2026-12-14T00:53:53",
+  "items": 48,
+  "info": "7 pages"
+ },
+ "jcc.gov.jo": {
+  "done": "2026-12-14T00:54:01",
+  "items": 29,
+  "info": "4 pages"
+ },
+ "jpmc.com.jo": {
+  "done": "2026-12-14T00:54:02",
+  "items": 97,
+  "info": "10 wayback snapshots"
+ },
+ "rj.com": {
+  "done": "2026-12-14T00:54:04",
+  "items": 0,
+  "info": "13 wayback snapshots"
+ },
+ "ssif.gov.jo": {
+  "done": "2026-12-14T00:54:08",
+  "items": 0,
+  "info": "0 wayback snapshots"
+ },
+ "hudc.gov.jo": {
+  "done": "2026-12-14T00:54:32",
+  "items": 0,
+  "info": "2 wayback snapshots"
+ },
+ "kaddb.com": {
+  "done": "2026-12-14T00:54:55",
+  "items": 0,
+  "info": "20 wayback snapshots"
+ },
+ "cegco.com.jo": {
+  "done": "2026-12-14T00:55:02",
+  "items": 1,
+  "info": "0 wayback snapshots"
+ },
+ "aw.jo": {
+  "done": "2026-12-14T00:55:05",
+  "items": 0,
+  "info": "3 wayback snapshots"
+ },
+ "sdc.com.jo": {
+  "done": "2026-12-14T00:55:07",
+  "items": 1,
+  "info": "13 wayback snapshots"
+ },
+ "aseza.jo": {
+  "done": "2026-12-14T00:55:09",
+  "items": 1035,
+  "info": "105 pages"
+ },
+ "pdtra.gov.jo": {
+  "done": "2026-12-14T00:55:10",
+  "items": 15,
+  "info": "2 pages"
+ },
+ "hu.edu.jo": {
+  "done": "2026-12-14T00:55:25",
+  "items": 5,
+  "info": "1 wayback snapshots"
+ },
+ "yu.edu.jo": {
+  "done": "2026-12-14T00:56:23",
+  "items": 28,
+  "info": "5 wayback snapshots"
+ },
+ "npc.com.jo": {
+  "done": "2026-12-14T00:56:53",
+  "items": 45,
+  "info": "0 pages, fallback generic + 8 snapshots"
+ },
+ "yw.com.jo": {
+  "done": "2026-12-14T00:59:02",
+  "items": 2,
+  "info": "18 wayback snapshots"
+ },
+ "bau.edu.jo": {
+  "done": "2026-12-14T00:59:26",
+  "items": 0,
+  "info": "7 wayback snapshots"
+ },
+ "ttu.edu.jo": {
+  "done": "2026-12-14T01:00:10",
+  "items": 2,
+  "info": "2 wayback snapshots"
+ },
+ "irbid.gov.jo": {
+  "done": "2026-12-14T01:00:32",
+  "items": 0,
+  "info": "25 wayback snapshots"
+ },
+ "mutah.edu.jo": {
+  "done": "2026-12-14T01:00:37",
+  "items": 5,
+  "info": "15 wayback snapshots"
+ },
+ "aabu.edu.jo": {
+  "done": "2026-12-14T01:01:14",
+  "items": 0,
+  "info": "19 wayback snapshots"
+ },
+ "gju.edu.jo": {
+  "done": "2026-12-14T01:01:28",
+  "items": 49,
+  "info": "4 wayback snapshots"
+ },
+ "htu.edu.jo": {
+  "done": "2026-12-14T01:01:31",
+  "items": 0,
+  "info": "3 wayback snapshots"
+ },
+ "miyahuna.com.jo": {
+  "done": "2026-12-14T01:02:25",
+  "items": 3042,
+  "info": "305 pages"
+ },
+ "hospital.ju.edu.jo": {
+  "done": "2026-12-14T01:02:31",
+  "items": 147,
+  "info": "7 wayback snapshots"
+ },
+ "ncd.org.jo": {
+  "done": "2026-12-14T01:02:43",
+  "items": 12,
+  "info": "6 wayback snapshots"
+ },
+ "khcc.jo": {
+  "done": "2026-12-14T01:03:13",
+  "items": 0,
+  "info": "5 wayback snapshots"
+ },
+ "kauh.jo": {
+  "done": "2026-12-14T01:03:57",
+  "items": 14,
+  "info": "15 wayback snapshots"
+ },
+ "ahu.edu.jo": {
+  "done": "2026-12-14T01:04:08",
+  "items": 0,
+  "info": "18 wayback snapshots"
+ }
+}

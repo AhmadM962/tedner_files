@@ -1,0 +1,126 @@
+category,entity_ar,entity_en,domain
+Ministry,رئاسة الوزراء,Prime Ministry,pm.gov.jo
+Ministry,وزارة المالية,Ministry of Finance,mof.gov.jo
+Ministry,وزارة الداخلية,Ministry of Interior,moi.gov.jo
+Ministry,وزارة الخارجية وشؤون المغتربين,Ministry of Foreign Affairs,mfa.gov.jo
+Ministry,وزارة العدل,Ministry of Justice,moj.gov.jo
+Ministry,وزارة الصحة,Ministry of Health,moh.gov.jo
+Ministry,وزارة التربية والتعليم,Ministry of Education,moe.gov.jo
+Ministry,وزارة التعليم العالي والبحث العلمي,Ministry of Higher Education,mohe.gov.jo
+Ministry,وزارة الاقتصاد الرقمي والريادة,Ministry of Digital Economy (MoDEE),modee.gov.jo
+Ministry,وزارة التخطيط والتعاون الدولي,Ministry of Planning,mop.gov.jo
+Ministry,وزارة الصناعة والتجارة والتموين,Ministry of Industry and Trade,mit.gov.jo
+Ministry,وزارة السياحة والآثار,Ministry of Tourism,mota.gov.jo
+Ministry,وزارة الزراعة,Ministry of Agriculture,moa.gov.jo
+Ministry,وزارة المياه والري,Ministry of Water,mwi.gov.jo
+Ministry,وزارة الطاقة والثروة المعدنية,Ministry of Energy,memr.gov.jo
+Ministry,وزارة الأشغال العامة والإسكان,Ministry of Public Works,mpwh.gov.jo
+Ministry,وزارة النقل,Ministry of Transport,mot.gov.jo
+Ministry,وزارة العمل,Ministry of Labour,mol.gov.jo
+Ministry,وزارة التنمية الاجتماعية,Ministry of Social Development,mosd.gov.jo
+Ministry,وزارة الثقافة,Ministry of Culture,culture.gov.jo
+Ministry,وزارة الشباب,Ministry of Youth,moy.gov.jo
+Ministry,وزارة الإدارة المحلية,Ministry of Local Administration,mola.gov.jo
+Ministry,وزارة البيئة,Ministry of Environment,moenv.gov.jo
+Ministry,وزارة الأوقاف والشؤون والمقدسات الإسلامية,Ministry of Awqaf,awqaf.gov.jo
+Ministry,وزارة الشؤون السياسية والبرلمانية,Ministry of Political Affairs,moppa.gov.jo
+Ministry,وزارة الاستثمار,Ministry of Investment,moin.gov.jo
+Ministry,وزارة الاتصال الحكومي,Ministry of Government Communication,mogc.gov.jo
+Department,دائرة الجمارك الأردنية,Jordan Customs,customs.gov.jo
+Department,دائرة ضريبة الدخل والمبيعات,Income and Sales Tax Department,istd.gov.jo
+Department,دائرة الأراضي والمساحة,Department of Lands and Survey,dls.gov.jo
+Department,دائرة الأحوال المدنية والجوازات,Civil Status and Passports,cspd.gov.jo
+Department,دائرة الموازنة العامة,General Budget Department,gbd.gov.jo
+Department,دائرة العطاءات الحكومية,Government Tenders Department,gtd.gov.jo
+Department,دائرة المشتريات الحكومية,Government Purchases Department,gpd.gov.jo
+Department,ديوان المحاسبة,Audit Bureau,audit-bureau.gov.jo
+Department,دائرة الإحصاءات العامة,Department of Statistics,dos.gov.jo
+Department,دائرة مراقبة الشركات,Companies Control Department,ccd.gov.jo
+Department,هيئة النزاهة ومكافحة الفساد,Integrity and Anti-Corruption Commission,jiacc.gov.jo
+Department,هيئة الخدمة والإدارة العامة,Civil Service and Public Administration,spac.gov.jo
+Department,دائرة قاضي القضاة,Supreme Judge Department,sjd.gov.jo
+Department,المجلس القضائي,Judicial Council,jc.jo
+Department,دائرة المكتبة الوطنية,National Library,nl.gov.jo
+Department,دائرة الشؤون الفلسطينية,Department of Palestinian Affairs,dpa.gov.jo
+Department,دائرة الآثار العامة,Department of Antiquities,doa.gov.jo
+Department,دائرة الأرصاد الجوية,Meteorological Department,jmd.gov.jo
+Department,المؤسسة العامة للضمان الاجتماعي,Social Security Corporation,ssc.gov.jo
+Department,صندوق المعونة الوطنية,National Aid Fund,naf.gov.jo
+Department,مؤسسة تنمية أموال الأيتام,Orphans Fund Development,ofdc.gov.jo
+Department,مجلس النواب,House of Representatives,representatives.jo
+Department,مجلس الأعيان,Senate,senate.jo
+Department,الهيئة المستقلة للانتخاب,Independent Election Commission,iec.jo
+Department,المحكمة الدستورية,Constitutional Court,cco.gov.jo
+Department,معهد الإدارة العامة,Institute of Public Administration,ipa.gov.jo
+Department,المركز الجغرافي الملكي الأردني,Royal Jordanian Geographic Centre,rjgc.gov.jo
+Regulator,البنك المركزي الأردني,Central Bank of Jordan,cbj.gov.jo
+Regulator,هيئة تنظيم قطاع الاتصالات,Telecommunications Regulatory Commission,trc.gov.jo
+Regulator,هيئة تنظيم قطاع الطاقة والمعادن,Energy and Minerals Regulatory Commission,emrc.gov.jo
+Regulator,هيئة الأوراق المالية,Jordan Securities Commission,jsc.gov.jo
+Regulator,هيئة تنظيم النقل البري,Land Transport Regulatory Commission,ltrc.gov.jo
+Regulator,هيئة تنظيم الطيران المدني,Civil Aviation Regulatory Commission,carc.gov.jo
+Regulator,هيئة الطاقة الذرية الأردنية,Jordan Atomic Energy Commission,jaec.gov.jo
+Regulator,المؤسسة العامة للغذاء والدواء,Jordan Food and Drug Administration,jfda.jo
+Regulator,مؤسسة المواصفات والمقاييس,Jordan Standards and Metrology,jsmo.gov.jo
+Regulator,هيئة الإعلام,Media Commission,mc.gov.jo
+Regulator,هيئة اعتماد مؤسسات التعليم العالي,Higher Education Accreditation Commission,heac.org.jo
+Regulator,المجلس الأعلى للعلوم والتكنولوجيا,Higher Council for Science and Technology,hcst.gov.jo
+Regulator,المجلس الأعلى لحقوق الأشخاص ذوي الإعاقة,Council for Persons with Disabilities,hcd.gov.jo
+Regulator,المركز الوطني للأمن السيبراني,National Cyber Security Center,ncsc.jo
+Security,القيادة العامة للقوات المسلحة,Jordan Armed Forces,jaf.mil.jo
+Security,مديرية المشتريات الدفاعية,JAF Defence Procurement Directorate,jafdop.jaf.mil.jo
+Security,سلاح الجو الملكي,Royal Jordanian Air Force,rjaf.mil.jo
+Security,الخدمات الطبية الملكية,Royal Medical Services,jrms.jaf.mil.jo
+Security,مديرية الأمن العام,Public Security Directorate,psd.gov.jo
+Security,المديرية العامة للدفاع المدني,Civil Defence,cdd.gov.jo
+Security,مركز الملك عبدالله الثاني للتصميم والتطوير,KADDB,kaddb.com
+Security,المركز الوطني للأمن وإدارة الأزمات,National Center for Security and Crisis Management,ncscm.gov.jo
+Security,الديوان الملكي الهاشمي,Royal Hashemite Court,rhc.jo
+State company,شركة الكهرباء الوطنية,National Electric Power Company,nepco.com.jo
+State company,شركة البريد الأردني,Jordan Post,jordanpost.com.jo
+State company,الملكية الأردنية,Royal Jordanian,rj.com
+State company,شركة بورصة عمان,Amman Stock Exchange,ase.com.jo
+State company,مركز إيداع الأوراق المالية,Securities Depository Center,sdc.com.jo
+State company,سلطة منطقة العقبة الاقتصادية الخاصة,ASEZA,aseza.jo
+State company,شركة تطوير العقبة,Aqaba Development Corporation,adc.jo
+State company,الشركة الأردنية لصناعة الفوسفات,Jordan Phosphate Mines,jpmc.com.jo
+State company,شركة البوتاس العربية,Arab Potash Company,arabpotash.com
+State company,مؤسسة الإذاعة والتلفزيون,JRTV,jrtv.gov.jo
+State company,وكالة الأنباء الأردنية,Petra News Agency,petra.gov.jo
+State company,المؤسسة الاستهلاكية المدنية,Civil Consumer Corporation,ccc.gov.jo
+State company,المؤسسة الاستهلاكية العسكرية,Military Consumer Corporation,mcc.jo
+State company,الشركة العامة الأردنية للصوامع والتموين,Jordan Silos and Supply,jsscjo.com
+State company,بنك تنمية المدن والقرى,Cities and Villages Development Bank,cvdb.gov.jo
+State company,صندوق التنمية والتشغيل,Development and Employment Fund,def.gov.jo
+State company,المؤسسة الأردنية لتطوير المشاريع الاقتصادية,JEDCO,jedco.gov.jo
+State company,المؤسسة التعاونية الأردنية,Jordan Cooperative Corporation,jcc.gov.jo
+State company,شركة الخطوط الحديدية / سكة حديد العقبة,Aqaba Railway Corporation,arc.gov.jo
+State company,مؤسسة المناطق الحرة,Jordan Free Zones,free-zones.gov.jo
+State company,المؤسسة العامة للإسكان والتطوير الحضري,Housing and Urban Development,hudc.gov.jo
+State company,صندوق استثمار أموال الضمان,Social Security Investment Fund,ssif.gov.jo
+Water and energy,سلطة وادي الأردن,Jordan Valley Authority,jva.gov.jo
+Water and energy,شركة مياه الأردن - مياهنا,Miyahuna,miyahuna.com.jo
+Water and energy,شركة مياه اليرموك,Yarmouk Water,yw.com.jo
+Water and energy,شركة مياه العقبة,Aqaba Water,aw.jo
+Water and energy,شركة توليد الكهرباء المركزية,CEGCO,cegco.com.jo
+Water and energy,شركة البترول الوطنية,National Petroleum Company,npc.com.jo
+Municipality,أمانة عمان الكبرى,Greater Amman Municipality,ammancity.gov.jo
+Municipality,بلدية إربد الكبرى,Greater Irbid Municipality,irbid.gov.jo
+Municipality,بلدية الزرقاء,Zarqa Municipality,zm.gov.jo
+Municipality,سلطة إقليم البترا,Petra Development and Tourism Region,pdtra.gov.jo
+University,الجامعة الأردنية,University of Jordan,ju.edu.jo
+University,جامعة اليرموك,Yarmouk University,yu.edu.jo
+University,جامعة العلوم والتكنولوجيا الأردنية,JUST,just.edu.jo
+University,الجامعة الهاشمية,Hashemite University,hu.edu.jo
+University,جامعة مؤتة,Mutah University,mutah.edu.jo
+University,جامعة آل البيت,Al al-Bayt University,aabu.edu.jo
+University,جامعة البلقاء التطبيقية,Al-Balqa Applied University,bau.edu.jo
+University,جامعة الحسين بن طلال,Al-Hussein Bin Talal University,ahu.edu.jo
+University,جامعة الطفيلة التقنية,Tafila Technical University,ttu.edu.jo
+University,الجامعة الألمانية الأردنية,German Jordanian University,gju.edu.jo
+University,جامعة الحسين التقنية,Al Hussein Technical University,htu.edu.jo
+Health,مستشفى الجامعة الأردنية,Jordan University Hospital,hospital.ju.edu.jo
+Health,مستشفى الملك المؤسس عبدالله الجامعي,King Abdullah University Hospital,kauh.jo
+Health,مركز الحسين للسرطان,King Hussein Cancer Center,khcc.jo
+Health,المجلس الصحي العالي,High Health Council,hhc.gov.jo
+Health,المركز الوطني للسكري,National Center for Diabetes,ncd.org.jo

@@ -99,6 +99,7 @@ def main():
         "NO_PROXY": "127.0.0.1,localhost", "no_proxy": "127.0.0.1,localhost",
         "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1",  # Windows piped-output safety
         "TM_SAVE_WITHOUT_EMAIL": "1",  # the test has no SMTP; still persist state between runs
+        "TM_NO_DOTENV": "1",  # never load the PC's .env (real email settings) in a test run
     })
     # make sure no real email goes out during the test
     for k in ("SMTP_HOST", "SMTP_USER", "SMTP_PASS", "EMAIL_TO"):
@@ -219,6 +220,28 @@ def main():
     check("CARC: empty current list parses to 0 items (not an error)",
           m.parse_generic("<div class='view-content'></div>", "https://carc.gov.jo/ar/tenders/13", 12,
                           {"css": "div.views-row"}) == [])
+
+    # ---- entity tender pages (parser: notices, site_readers.py) ----
+    tpl = ("<form><a href='/Ar/TendersDetails/x1'><div class='media'><h5><span id='c_lvTenders_ctrl0_lblTitle'>"
+           "عطاء شراء جدار ناري Firewall رقم 5/2026</span></h5><p><span id='c_lvTenders_ctrl0_lblTender_PublishDate'>"
+           "01/12/2026</span><span id='c_lvTenders_ctrl0_lblTender_ExpiredhDate'>20/12/2026</span></p>"
+           "<span id='c_lvTenders_ctrl0_lblBrif'>توريد وتركيب</span></div></a>"
+           "<a href='/Ar/TendersDetails/x2'><div class='media'><h5>عطاء صيانة الخوادم الرئيسية</h5>"
+           "<p><span id='c_lvTenders_ctrl1_lblTender_PublishDate'>02/12/2026</span></p></div></a></form>")
+    n1 = m.parse_notices(tpl, "https://ncscm.gov.jo/Ar/Modules/Tenders", 12)
+    check("Entity template: both tenders read, with and without a title id", len(n1) == 2, str(n1))
+    check("Entity template: link + summary kept for matching",
+          bool(n1) and n1[0]["url"].endswith("/Ar/TendersDetails/x1") and "توريد" in n1[0]["match_text"])
+    n2 = m.parse_notices(tpl.replace("/x1", "/moved"), "https://ncscm.gov.jo/Ar/Modules/Tenders", 12)
+    check("Entity template: moved link keeps the same identity (no re-alert)",
+          bool(n1 and n2) and m.fingerprint("s", n1[0]) == m.fingerprint("s", n2[0]))
+    table_html = ("<form><table><tr><td>رقم العطاء</td><td>وصف العطاء</td><td>تاريخ الإغلاق</td></tr>"
+                  "<tr><td>72</td><td>صيانة الخوادم و وحدة التخزين المركزية</td><td>21 / 12 / 2026</td></tr></table></form>")
+    n3 = m.parse_notices(table_html, "https://hu.edu.jo/unitcenter/tender_anno.aspx", 12)
+    check("Entity table page: row read although it never says 'tender' (header does)",
+          len(n3) == 1 and "الخوادم" in n3[0]["title"], str(n3))
+    check("Entity page: menus and headers are not tenders",
+          m.parse_notices("<ul><li><a href='/a'>العطاءات المطروحة حاليا</a></li></ul>", "https://x.gov.jo/", 12) == [])
 
     httpd.shutdown()
     failed = [n for n, ok in results if not ok]

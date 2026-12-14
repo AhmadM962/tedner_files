@@ -362,9 +362,379 @@ sources:
     enabled: false
     status: unverified; verify then enable
 
-  - id: ccd
+  - id: ccd_v2   # v2: page moved 2026-12-14 (old URL 404); new id = silent baseline
     name: "45. Companies Control Department"
-    url: "https://www.ccd.gov.jo/AR/Modules/Tenders"
-    parser: generic
+    url: "https://www.ccd.gov.jo/%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9"
+    parser: notices
     enabled: true
     status: guessed standard path; verify (script will report if 404)
+
+  # ------------------------- ENTITY TENDER PAGES (added 2026-12-14) ----------------
+  # Found by seneye/discover_tender_pages.py (list: seneye/public_entities.csv).
+  # parser: notices = site_readers.py (gov template + generic tender rows).
+  # only_matched: true = email keyword matches only (these sites post many non-IT tenders).
+  # Each new id has a silent first run (baseline), so adding them sends no backlog.
+  - id: site_moh
+    name: "Ministry of Health (وزارة الصحة)"
+    url: "https://moh.gov.jo/ar/modules/tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on moh.gov.jo (checked 2026-12-14)
+  - id: site_moa
+    name: "Ministry of Agriculture (وزارة الزراعة)"
+    url: "https://moa.gov.jo/ar/modules/tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on moa.gov.jo (checked 2026-12-14)
+  - id: site_mwi
+    name: "Ministry of Water (وزارة المياه والري)"
+    url: "https://mwi.gov.jo/AR/Modules/tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on mwi.gov.jo (checked 2026-12-14)
+  - id: site_memr
+    name: "Ministry of Energy (وزارة الطاقة والثروة المعدنية)"
+    url: "https://memr.gov.jo/ar/modules/tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on memr.gov.jo (checked 2026-12-14)
+  - id: site_mot
+    name: "Ministry of Transport (وزارة النقل)"
+    url: "https://mot.gov.jo/ar/modules/tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on mot.gov.jo (checked 2026-12-14)
+  - id: site_moenv
+    name: "Ministry of Environment (وزارة البيئة)"
+    url: "https://moenv.gov.jo/ar/modules/tenders"
+    parser: notices
+    enabled: true
+    status: link only on moenv.gov.jo (checked 2026-12-14)
+  - id: site_istd
+    name: "Income and Sales Tax Department (دائرة ضريبة الدخل والمبيعات)"
+    url: "https://istd.gov.jo/AR/List/العطاءات"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on istd.gov.jo (checked 2026-12-14)
+  - id: site_cspd
+    name: "Civil Status and Passports (دائرة الأحوال المدنية والجوازات)"
+    url: "https://cspd.gov.jo/Ar/Modules/Tenders"
+    parser: notices
+    enabled: true
+    status: tender list on cspd.gov.jo (checked 2026-12-14)
+  - id: site_gbd
+    name: "General Budget Department (دائرة الموازنة العامة)"
+    url: "https://gbd.gov.jo/ar/tender-offer"
+    parser: notices
+    enabled: true
+    status: tender list on gbd.gov.jo (checked 2026-12-14)
+  - id: site_gpd
+    name: "Government Purchases Department (دائرة المشتريات الحكومية)"
+    url: "https://gpd.gov.jo/Ar/Modules/Tenders"
+    parser: notices
+    enabled: true
+    status: tender list on gpd.gov.jo (checked 2026-12-14)
+  - id: site_audit_bureau
+    name: "Audit Bureau (ديوان المحاسبة)"
+    url: "https://audit-bureau.gov.jo/ar/modules/tenders"
+    parser: notices
+    enabled: true
+    status: link only on audit-bureau.gov.jo (checked 2026-12-14)
+  - id: site_nl
+    name: "National Library (دائرة المكتبة الوطنية)"
+    url: "https://nl.gov.jo/AR/List/العطاءات"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on nl.gov.jo (checked 2026-12-14)
+  - id: site_dpa
+    name: "Department of Palestinian Affairs (دائرة الشؤون الفلسطينية)"
+    url: "https://dpa.gov.jo/AR/Modules/Tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on dpa.gov.jo (checked 2026-12-14)
+  - id: site_doa
+    name: "Department of Antiquities (دائرة الآثار العامة)"
+    url: "https://doa.gov.jo/Ar/Modules/Tenders"
+    parser: notices
+    enabled: true
+    status: link only on doa.gov.jo (checked 2026-12-14)
+  - id: site_ssc
+    name: "Social Security Corporation (المؤسسة العامة للضمان الاجتماعي)"
+    url: "https://www.ssc.gov.jo/%d8%a5%d8%b9%d9%84%d8%a7%d9%86%d8%a7%d8%aa-%d9%88%d8%b9%d8%b7%d8%a7%d8%a1%d8%a7%d8%aa/"
+    parser: notices
+    enabled: true
+    status: link only on ssc.gov.jo (checked 2026-12-14)
+  - id: site_naf
+    name: "National Aid Fund (صندوق المعونة الوطنية)"
+    url: "https://naf.gov.jo/AR/List/_العطاءات"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on naf.gov.jo (checked 2026-12-14)
+  - id: site_ofdc
+    name: "Orphans Fund Development (مؤسسة تنمية أموال الأيتام)"
+    url: "https://ofdc.gov.jo/AR/Modules/Tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on ofdc.gov.jo (checked 2026-12-14)
+  - id: site_representatives
+    name: "House of Representatives (مجلس النواب)"
+    url: "https://representatives.jo/Ar/Modules/Tenders"
+    parser: notices
+    enabled: true
+    status: link only on representatives.jo (checked 2026-12-14)
+  - id: site_senate
+    name: "Senate (مجلس الأعيان)"
+    url: "https://senate.jo/AR/Modules/Tenders"
+    parser: notices
+    enabled: true
+    status: tender list on senate.jo (checked 2026-12-14)
+  - id: site_iec
+    name: "Independent Election Commission (الهيئة المستقلة للانتخاب)"
+    url: "https://iec.jo/ar/tenders"
+    parser: notices
+    enabled: true
+    status: tender list on iec.jo (checked 2026-12-14)
+  - id: site_cco
+    name: "Constitutional Court (المحكمة الدستورية)"
+    url: "https://cco.gov.jo/AR/Modules/Tenders"
+    parser: notices
+    enabled: true
+    status: tender list on cco.gov.jo (checked 2026-12-14)
+  - id: site_ipa
+    name: "Institute of Public Administration (معهد الإدارة العامة)"
+    url: "https://ipa.gov.jo/AR/Modules/Tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on ipa.gov.jo (checked 2026-12-14)
+  - id: site_emrc
+    name: "Energy and Minerals Regulatory Commission (هيئة تنظيم قطاع الطاقة والمعادن)"
+    url: "https://emrc.gov.jo/Ar/Modules/Tenders"
+    parser: notices
+    enabled: true
+    status: tender list on emrc.gov.jo (checked 2026-12-14)
+  - id: site_jsc
+    name: "Jordan Securities Commission (هيئة الأوراق المالية)"
+    url: "https://www.jsc.gov.jo/#tab5default"
+    parser: notices
+    enabled: true
+    status: tender list on jsc.gov.jo (checked 2026-12-14)
+  - id: site_ltrc
+    name: "Land Transport Regulatory Commission (هيئة تنظيم النقل البري)"
+    url: "https://ltrc.gov.jo/AR/Modules/Tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on ltrc.gov.jo (checked 2026-12-14)
+  - id: site_jsmo
+    name: "Jordan Standards and Metrology (مؤسسة المواصفات والمقاييس)"
+    url: "https://jsmo.gov.jo/AR/Modules/tenders"
+    parser: notices
+    enabled: true
+    status: tender list on jsmo.gov.jo (checked 2026-12-14)
+  - id: site_mc
+    name: "Media Commission (هيئة الإعلام)"
+    url: "https://mc.gov.jo/Pages/viewpage?pageID=82"
+    parser: notices
+    enabled: true
+    status: link only on mc.gov.jo (checked 2026-12-14)
+  - id: site_hcst
+    name: "Higher Council for Science and Technology (المجلس الأعلى للعلوم والتكنولوجيا)"
+    url: "https://www.hcst.gov.jo/en/tenders"
+    parser: notices
+    enabled: true
+    status: link only on hcst.gov.jo (checked 2026-12-14)
+  - id: site_ncsc
+    name: "National Cyber Security Center (المركز الوطني للأمن السيبراني)"
+    url: "https://ncsc.jo/Ar/Modules/Tenders"
+    parser: notices
+    enabled: true
+    status: tender list on ncsc.jo (checked 2026-12-14)
+  - id: site_jafdop
+    name: "JAF Defence Procurement Directorate (مديرية المشتريات الدفاعية)"
+    url: "https://jafdop.jaf.mil.jo/Home/Bidding"
+    parser: notices
+    enabled: true
+    cloud_blocked: true   # JAF sites answer only from Jordanian connections
+    status: tender list on jafdop.jaf.mil.jo (checked 2026-12-14)
+  - id: site_rjaf
+    name: "Royal Jordanian Air Force (سلاح الجو الملكي)"
+    url: "https://www.rjaf.mil.jo/ar/tenders.html"
+    parser: notices
+    enabled: true
+    cloud_blocked: true   # JAF sites answer only from Jordanian connections
+    status: link only on rjaf.mil.jo (checked 2026-12-14)
+  - id: site_jrms
+    name: "Royal Medical Services (الخدمات الطبية الملكية)"
+    url: "https://jrms.jaf.mil.jo/contents/Tendersar.aspx"
+    parser: notices
+    enabled: true
+    cloud_blocked: true   # JAF sites answer only from Jordanian connections
+    status: tender list on jrms.jaf.mil.jo (checked 2026-12-14)
+  - id: site_psd
+    name: "Public Security Directorate (مديرية الأمن العام)"
+    url: "https://psd.gov.jo/ar-jo/المحتوى/العطاءات/"
+    parser: notices
+    enabled: true
+    status: link only on psd.gov.jo (checked 2026-12-14)
+  - id: site_ncscm
+    name: "National Center for Security and Crisis Management (المركز الوطني للأمن وإدارة الأزمات)"
+    url: "https://ncscm.gov.jo/Ar/Modules/Tenders"
+    parser: notices
+    enabled: true
+    status: tender list on ncscm.gov.jo (checked 2026-12-14)
+  - id: site_nepco
+    name: "National Electric Power Company (شركة الكهرباء الوطنية)"
+    url: "https://nepco.com.jo/Tenders.aspx"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on nepco.com.jo (checked 2026-12-14)
+  - id: site_ase
+    name: "Amman Stock Exchange (شركة بورصة عمان)"
+    url: "https://www.ase.com.jo/ar/akhr-altaat?current=/node"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on ase.com.jo (checked 2026-12-14)
+  - id: site_sdc
+    name: "Securities Depository Center (مركز إيداع الأوراق المالية)"
+    url: "https://sdc.com.jo/ar/tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on sdc.com.jo (checked 2026-12-14)
+  - id: site_aseza
+    name: "ASEZA (سلطة منطقة العقبة الاقتصادية الخاصة)"
+    url: "https://aseza.jo/AR/Modules/Tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on aseza.jo (checked 2026-12-14)
+  - id: site_adc
+    name: "Aqaba Development Corporation (شركة تطوير العقبة)"
+    url: "https://adc.jo/procurement-tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on adc.jo (checked 2026-12-14)
+  - id: site_jpmc
+    name: "Jordan Phosphate Mines (الشركة الأردنية لصناعة الفوسفات)"
+    url: "https://www.jpmc.com.jo/ar/tender"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on jpmc.com.jo (checked 2026-12-14)
+  - id: site_arabpotash
+    name: "Arab Potash Company (شركة البوتاس العربية)"
+    url: "https://arabpotash.com/EN/Modules/Tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on arabpotash.com (checked 2026-12-14)
+  - id: site_def
+    name: "Development and Employment Fund (صندوق التنمية والتشغيل)"
+    url: "https://def.gov.jo/Ar/Modules/tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on def.gov.jo (checked 2026-12-14)
+  - id: site_jcc
+    name: "Jordan Cooperative Corporation (المؤسسة التعاونية الأردنية)"
+    url: "https://jcc.gov.jo/Ar/Modules/Tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on jcc.gov.jo (checked 2026-12-14)
+  - id: site_hudc
+    name: "Housing and Urban Development (المؤسسة العامة للإسكان والتطوير الحضري)"
+    url: "https://hudc.gov.jo/AR/List/%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D9%86%D8%AC%D8%B2%D8%A9?View=9101"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on hudc.gov.jo (checked 2026-12-14)
+  - id: site_miyahuna
+    name: "Miyahuna (شركة مياه الأردن - مياهنا)"
+    url: "https://miyahuna.com.jo/ar/modules/tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on miyahuna.com.jo (checked 2026-12-14)
+  - id: site_aw
+    name: "Aqaba Water (شركة مياه العقبة)"
+    url: "https://aw.jo/%d8%a7%d9%84%d8%b9%d8%b7%d8%a7%d8%a1%d8%a7%d8%aa/"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: link only on aw.jo (checked 2026-12-14)
+  - id: site_cegco
+    name: "CEGCO (شركة توليد الكهرباء المركزية)"
+    url: "https://cegco.com.jo/Advertised-Tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on cegco.com.jo (checked 2026-12-14)
+  - id: site_pdtra
+    name: "Petra Development and Tourism Region (سلطة إقليم البترا)"
+    url: "https://pdtra.gov.jo/AR/Modules/Tenders"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on pdtra.gov.jo (checked 2026-12-14)
+  - id: site_hu
+    name: "Hashemite University (الجامعة الهاشمية)"
+    url: "https://hu.edu.jo/unitcenter/tender_anno.aspx?unitid=95000000"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on hu.edu.jo (checked 2026-12-14)
+  - id: site_ttu
+    name: "Tafila Technical University (جامعة الطفيلة التقنية)"
+    url: "https://ttu.edu.jo/departments/supplies-and-procurement-directorate/"
+    parser: notices
+    enabled: true
+    status: link only on ttu.edu.jo (checked 2026-12-14)
+  - id: site_gju
+    name: "German Jordanian University (الجامعة الألمانية الأردنية)"
+    url: "https://gju.edu.jo/content/works-tenders-11160"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on gju.edu.jo (checked 2026-12-14)
+  - id: site_htu
+    name: "Al Hussein Technical University (جامعة الحسين التقنية)"
+    url: "https://htu.edu.jo/departments/tenders-and-supplies-department#tenders-section"
+    parser: notices
+    enabled: true
+    status: link only on htu.edu.jo (checked 2026-12-14)
+  - id: site_hospital
+    name: "Jordan University Hospital (مستشفى الجامعة الأردنية)"
+    url: "https://hospital.ju.edu.jo/Lists/tender/all_order.aspx"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on hospital.ju.edu.jo (checked 2026-12-14)
+  - id: site_kauh
+    name: "King Abdullah University Hospital (مستشفى الملك المؤسس عبدالله الجامعي)"
+    url: "https://WWW.KAUH.EDU.JO/العطاءات"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on kauh.jo (checked 2026-12-14)
+  - id: site_ncd
+    name: "National Center for Diabetes (المركز الوطني للسكري)"
+    url: "https://ncd.org.jo/%d8%b9%d8%b7%d8%a7%d8%a1%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b1%d9%83%d8%b2/"
+    parser: notices
+    enabled: true
+    only_matched: true
+    status: tender list on ncd.org.jo (checked 2026-12-14)

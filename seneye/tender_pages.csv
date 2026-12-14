@@ -1,0 +1,126 @@
+﻿category,entity_ar,entity_en,domain,site_status,page_type,tenders_url,signals,sample
+Ministry,رئاسة الوزراء,Prime Ministry,pm.gov.jo,ok pm.gov.jo,no tenders link,,,
+Ministry,وزارة المالية,Ministry of Finance,mof.gov.jo,ok mof.gov.jo,tender list,https://mof.gov.jo/AR/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 2",
+Ministry,وزارة الداخلية,Ministry of Interior,moi.gov.jo,ok moi.gov.jo,no tenders link,,,
+Ministry,وزارة الخارجية وشؤون المغتربين,Ministry of Foreign Affairs,mfa.gov.jo,ok mfa.gov.jo,link only,https://mfa.gov.jo/AnnouncementsCategories,"rows 0, dates 0, numbers 0, docs 0",
+Ministry,وزارة العدل,Ministry of Justice,moj.gov.jo,ok moj.gov.jo,link only,https://www.joneps.gov.jo/,"rows 0, dates 0, numbers 0, docs 0",
+Ministry,وزارة الصحة,Ministry of Health,moh.gov.jo,ok moh.gov.jo,link only,https://moh.gov.jo/ar/modules/tenders,"rows 0, dates 1, numbers 0, docs 3",
+Ministry,وزارة التربية والتعليم,Ministry of Education,moe.gov.jo,ok moehrd.gov.jo,tender list,https://moehrd.gov.jo/#,"rows 0, dates 16, numbers 26, docs 17",منصة شراء الخدمات
+Ministry,وزارة التعليم العالي والبحث العلمي,Ministry of Higher Education,mohe.gov.jo,ok moehrd.gov.jo,tender list,https://moehrd.gov.jo/#,"rows 0, dates 16, numbers 26, docs 17",منصة شراء الخدمات
+Ministry,وزارة الاقتصاد الرقمي والريادة,Ministry of Digital Economy (MoDEE),modee.gov.jo,ok modee.gov.jo,tender list,https://modee.gov.jo/AR/modules/advancedtenders,"rows 10, dates 16, numbers 0, docs 4",اخر موعد لشراء العطاء
+Ministry,وزارة التخطيط والتعاون الدولي,Ministry of Planning,mop.gov.jo,ok mop.gov.jo,tender list,https://mop.gov.jo/AR/Modules/Tenders,"rows 0, dates 14, numbers 5, docs 3",طرح عطاء تقديم خدمات كافتيريا الوزارة رقم (2024000870) على نظام الشراء الالكتروني (JONEPS)
+Ministry,وزارة الصناعة والتجارة والتموين,Ministry of Industry and Trade,mit.gov.jo,ok mit.gov.jo,tender list,https://mit.gov.jo/AR/Modules/tenders,"rows 0, dates 7, numbers 7, docs 2",تعلن وزارة الصناعة والتجارة والتموين عن طرح عطاء لشراء كمية (100000) مائة ألف طن شعير أو (120000) مائة وعشرون ألف طن شعير.
+Ministry,وزارة السياحة والآثار,Ministry of Tourism,mota.gov.jo,ok mota.gov.jo,link only,https://mota.gov.jo/AR/Modules/tenders,"rows 0, dates 1, numbers 0, docs 2",
+Ministry,وزارة الزراعة,Ministry of Agriculture,moa.gov.jo,ok moa.gov.jo,tender list,https://moa.gov.jo/ar/modules/tenders,"rows 0, dates 7, numbers 7, docs 2",تعلـن وزارة الزراعة عن اعادة طرح دعوات الشراء التالية
+Ministry,وزارة المياه والري,Ministry of Water,mwi.gov.jo,ok mwi.gov.jo,link only,https://mwi.gov.jo/AR/Modules/tenders,"rows 0, dates 11, numbers 11, docs 1",* توريد اجهزة تحليلية
+Ministry,وزارة الطاقة والثروة المعدنية,Ministry of Energy,memr.gov.jo,ok memr.gov.jo,tender list,https://memr.gov.jo/ar/modules/tenders,"rows 0, dates 19, numbers 19, docs 3",عطاء تصميم وتوريد وتركيب وفحص وتشغيل وصيانة أنظمة تسخين أنظمة السخانات الشمسية لمساكن الأسر الفقيرة بالتعاون مع ميرسي كور
+Ministry,وزارة الأشغال العامة والإسكان,Ministry of Public Works,mpwh.gov.jo,ok mpwh.gov.jo,tender list,http://www.gtd.gov.jo/,"rows 0, dates 8, numbers 12, docs 15",الشراء الالكتروني (JONEPS)
+Ministry,وزارة النقل,Ministry of Transport,mot.gov.jo,ok mot.gov.jo,link only,https://mot.gov.jo/ar/modules/tenders,"rows 0, dates 1, numbers 1, docs 2",
+Ministry,وزارة العمل,Ministry of Labour,mol.gov.jo,ok mol.gov.jo,tender list,https://mol.gov.jo/Ar/Modules/ArchivedTenders,"rows 0, dates 21, numbers 21, docs 2",إعلان شراء مبنــى
+Ministry,وزارة التنمية الاجتماعية,Ministry of Social Development,mosd.gov.jo,ok mosd.gov.jo,no tenders link,,,
+Ministry,وزارة الثقافة,Ministry of Culture,culture.gov.jo,ok culture.gov.jo,tender list,https://culture.gov.jo/ar/modules/tenders,"rows 0, dates 8, numbers 0, docs 3",
+Ministry,وزارة الشباب,Ministry of Youth,moy.gov.jo,ok moy.gov.jo,tender list,https://moy.gov.jo/AR/List/اعلانات_طرح_العطاءات_و_المشتريات,"rows 0, dates 2, numbers 0, docs 3",
+Ministry,وزارة الإدارة المحلية,Ministry of Local Administration,mola.gov.jo,ok mola.gov.jo,tender list,https://mola.gov.jo/AR/Modules/Tenders,"rows 0, dates 12, numbers 12, docs 2",لشراء منتجات وخدمات الاتصال والترويج ضمن مشروع إدارة النفايات الصلبة الممول من الاتحاد الأوروبي وتحت إشراف الوكالة الفرنسية للتنمية
+Ministry,وزارة البيئة,Ministry of Environment,moenv.gov.jo,ok moenv.gov.jo,link only,https://moenv.gov.jo/ar/modules/tenders,"rows 0, dates 1, numbers 1, docs 2",
+Ministry,وزارة الأوقاف والشؤون والمقدسات الإسلامية,Ministry of Awqaf,awqaf.gov.jo,ok awqaf.gov.jo,tender list,https://awqaf.gov.jo/Ar/Modules/Tenders,"rows 0, dates 3, numbers 0, docs 3",
+Ministry,وزارة الشؤون السياسية والبرلمانية,Ministry of Political Affairs,moppa.gov.jo,ok moppa.gov.jo,link only,https://www.moppa.gov.jo/AR//NewsDetails/%D8%A7%D9%84%D8%AE%D8%B1%D9%8A%D8%B4%D8%A9_%D8%A7%D9%84%D9%85%D8%B1%D8%A3%D8%A9_%D8%A7%D9%84%D8%A7%D8%B1%D8%AF%D9%86%D9%8A%D8%A9_%D8%AD%D9%82%D9%82%D8%AA_%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA_%D8%BA%D9%8A%D8%B1_%D9%85%D8%B3%D8%A8%D9%88%D9%82%D8%A9_%D9%81%D9%8A_%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1_%D9%88%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%B2,"rows 0, dates 1, numbers 1, docs 2",
+Ministry,وزارة الاستثمار,Ministry of Investment,moin.gov.jo,ok moin.gov.jo,tender list,https://moin.gov.jo/Ar/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 3",
+Ministry,وزارة الاتصال الحكومي,Ministry of Government Communication,mogc.gov.jo,ok mogc.gov.jo,no tenders link,,,
+Department,دائرة الجمارك الأردنية,Jordan Customs,customs.gov.jo,ok customs.gov.jo,no tenders link,,,
+Department,دائرة ضريبة الدخل والمبيعات,Income and Sales Tax Department,istd.gov.jo,ok istd.gov.jo,link only,https://istd.gov.jo/AR/List/العطاءات,"rows 0, dates 1, numbers 1, docs 24",طرح عطاء شراء مغلفات شباك كاكي
+Department,دائرة الأراضي والمساحة,Department of Lands and Survey,dls.gov.jo,ok dls.gov.jo,tender list,https://dls.gov.jo/Ar/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 8",خطة الشراء لعام 2025
+Department,دائرة الأحوال المدنية والجوازات,Civil Status and Passports,cspd.gov.jo,ok cspd.gov.jo,tender list,https://cspd.gov.jo/Ar/Modules/Tenders,"rows 0, dates 11, numbers 12, docs 2",صيانة المصاعد وشراء الاضابير
+Department,دائرة الموازنة العامة,General Budget Department,gbd.gov.jo,ok gbd.gov.jo,tender list,https://gbd.gov.jo/ar/tender-offer,"rows 0, dates 8, numbers 8, docs 10",دعوة عطاء رقم 2026/6- شراء كاميرا تصوير فوتوغرافي وفيديو متكامل لدائرة الموازنة العامة.
+Department,دائرة العطاءات الحكومية,Government Tenders Department,gtd.gov.jo,ok gtd.gov.jo,tender list,https://gtd.gov.jo/AR/modules/tenderscalendar,"rows 8, dates 2, numbers 0, docs 3",الشراء الالكتروني (JONEPS)
+Department,دائرة المشتريات الحكومية,Government Purchases Department,gpd.gov.jo,ok gpd.gov.jo,tender list,https://gpd.gov.jo/Ar/Modules/Tenders,"rows 15, dates 31, numbers 31, docs 2",للذهاب الى موقع نظـــام الشراء الألكترونـــي الأردني انقر هنا
+Department,ديوان المحاسبة,Audit Bureau,audit-bureau.gov.jo,ok audit-bureau.gov.jo,link only,https://audit-bureau.gov.jo/ar/modules/tenders,"rows 0, dates 1, numbers 1, docs 2",
+Department,دائرة الإحصاءات العامة,Department of Statistics,dos.gov.jo,ok dos.gov.jo,no tenders link,,,
+Department,دائرة مراقبة الشركات,Companies Control Department,ccd.gov.jo,ok www.ccd.gov.jo,link only,https://www.ccd.gov.jo/%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9,"rows 0, dates 0, numbers 0, docs 0",
+Department,هيئة النزاهة ومكافحة الفساد,Integrity and Anti-Corruption Commission,jiacc.gov.jo,ok jiacc.gov.jo,link only,https://jiacc.gov.jo/Ar/Modules/Tenders,"rows 0, dates 1, numbers 1, docs 2",
+Department,هيئة الخدمة والإدارة العامة,Civil Service and Public Administration,spac.gov.jo,ok spac.gov.jo,tender list,https://spac.gov.jo/AR/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 5",
+Department,دائرة قاضي القضاة,Supreme Judge Department,sjd.gov.jo,ok sjd.gov.jo,tender list,https://sjd.gov.jo/Ar/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 5",
+Department,المجلس القضائي,Judicial Council,jc.jo,ok jc.jo,no tenders link,,,
+Department,دائرة المكتبة الوطنية,National Library,nl.gov.jo,ok nl.gov.jo,tender list,https://nl.gov.jo/AR/List/العطاءات,"rows 10, dates 11, numbers 10, docs 11",اخر موعد لشراء نسخة العطاء
+Department,دائرة الشؤون الفلسطينية,Department of Palestinian Affairs,dpa.gov.jo,ok dpa.gov.jo,tender list,https://dpa.gov.jo/AR/Modules/Tenders,"rows 0, dates 12, numbers 0, docs 2",
+Department,دائرة الآثار العامة,Department of Antiquities,doa.gov.jo,ok doa.gov.jo,link only,https://doa.gov.jo/Ar/Modules/Tenders,"rows 0, dates 0, numbers 0, docs 3",
+Department,دائرة الأرصاد الجوية,Meteorological Department,jmd.gov.jo,ok jmd.gov.jo,no tenders link,,,
+Department,المؤسسة العامة للضمان الاجتماعي,Social Security Corporation,ssc.gov.jo,ok www.ssc.gov.jo,link only,https://www.ssc.gov.jo/%d8%a5%d8%b9%d9%84%d8%a7%d9%86%d8%a7%d8%aa-%d9%88%d8%b9%d8%b7%d8%a7%d8%a1%d8%a7%d8%aa/,"rows 0, dates 0, numbers 0, docs 0",
+Department,صندوق المعونة الوطنية,National Aid Fund,naf.gov.jo,ok naf.gov.jo,link only,https://naf.gov.jo/AR/List/_العطاءات,"rows 0, dates 0, numbers 1, docs 7",عطاء رقم 01/2021 -التحقق من تنفيذ مؤشرات مشروع التحويلات النقدية الطارئة
+Department,مؤسسة تنمية أموال الأيتام,Orphans Fund Development,ofdc.gov.jo,ok ofdc.gov.jo,tender list,https://ofdc.gov.jo/AR/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 5",
+Department,مجلس النواب,House of Representatives,representatives.jo,ok representatives.jo,link only,https://representatives.jo/Ar/Modules/Tenders,"rows 0, dates 0, numbers 0, docs 2",
+Department,مجلس الأعيان,Senate,senate.jo,ok senate.jo,tender list,https://senate.jo/AR/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 3",
+Department,الهيئة المستقلة للانتخاب,Independent Election Commission,iec.jo,ok iec.jo,tender list,https://iec.jo/ar/tenders,"rows 10, dates 20, numbers 10, docs 0",عطاء شراء مركبات صالون
+Department,المحكمة الدستورية,Constitutional Court,cco.gov.jo,ok cco.gov.jo,tender list,https://cco.gov.jo/AR/Modules/Tenders,"rows 0, dates 4, numbers 0, docs 4",
+Department,معهد الإدارة العامة,Institute of Public Administration,ipa.gov.jo,ok ipa.gov.jo,tender list,https://ipa.gov.jo/AR/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 3",
+Department,المركز الجغرافي الملكي الأردني,Royal Jordanian Geographic Centre,rjgc.gov.jo,ok rjgc.gov.jo,link only,https://rjgc.gov.jo/post.php?slug=عطاء-بيع-لوازم-غير-صالحة-في-المركز-الجغرافي-الملكي-الاردني-2026,"rows 0, dates 5, numbers 1, docs 1",الالتزام بتقديم العرض حسب النموذج المعد للدخول في العطاء لتفادي استبعاد
+Regulator,البنك المركزي الأردني,Central Bank of Jordan,cbj.gov.jo,ok cbj.gov.jo,no tenders link,,,
+Regulator,هيئة تنظيم قطاع الاتصالات,Telecommunications Regulatory Commission,trc.gov.jo,ok trc.gov.jo,tender list,https://trc.gov.jo/AR/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 3",
+Regulator,هيئة تنظيم قطاع الطاقة والمعادن,Energy and Minerals Regulatory Commission,emrc.gov.jo,ok emrc.gov.jo,tender list,https://emrc.gov.jo/Ar/Modules/Tenders,"rows 0, dates 3, numbers 2, docs 3",
+Regulator,هيئة الأوراق المالية,Jordan Securities Commission,jsc.gov.jo,ok www.jsc.gov.jo,tender list,https://www.jsc.gov.jo/#tab5default,"rows 0, dates 14, numbers 14, docs 10",عطاء شراء وتوريد آلات طابعة رقم 2026/8
+Regulator,هيئة تنظيم النقل البري,Land Transport Regulatory Commission,ltrc.gov.jo,ok ltrc.gov.jo,tender list,https://ltrc.gov.jo/AR/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 3",
+Regulator,هيئة تنظيم الطيران المدني,Civil Aviation Regulatory Commission,carc.gov.jo,ok www.carc.gov.jo,link only,https://www.carc.gov.jo/ar/tenders,"rows 0, dates 0, numbers 0, docs 1",
+Regulator,هيئة الطاقة الذرية الأردنية,Jordan Atomic Energy Commission,jaec.gov.jo,ok jaec.gov.jo,tender list,https://jaec.gov.jo/AR/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 3",
+Regulator,المؤسسة العامة للغذاء والدواء,Jordan Food and Drug Administration,jfda.jo,ok jfda.jo,tender list,https://jfda.jo/AR/Modules/Tenders,"rows 0, dates 4, numbers 0, docs 4",اعلان طلب عروض اسعار طلب مشترى مباشر الخاص بشراء وتوريد اعمال قواطع جيبس بورد وسكوريت للمؤسسة العامة للغذاء والدواء
+Regulator,مؤسسة المواصفات والمقاييس,Jordan Standards and Metrology,jsmo.gov.jo,ok jsmo.gov.jo,tender list,https://jsmo.gov.jo/AR/Modules/tenders,"rows 0, dates 2, numbers 0, docs 10",
+Regulator,هيئة الإعلام,Media Commission,mc.gov.jo,ok mc.gov.jo,link only,https://mc.gov.jo/Pages/viewpage?pageID=82,"rows 0, dates 1, numbers 1, docs 3",
+Regulator,هيئة اعتماد مؤسسات التعليم العالي,Higher Education Accreditation Commission,heac.org.jo,ok aqac.org.jo,no tenders link,,,
+Regulator,المجلس الأعلى للعلوم والتكنولوجيا,Higher Council for Science and Technology,hcst.gov.jo,ok www.hcst.gov.jo,link only,https://www.hcst.gov.jo/en/tenders,"rows 0, dates 0, numbers 0, docs 0",
+Regulator,المجلس الأعلى لحقوق الأشخاص ذوي الإعاقة,Council for Persons with Disabilities,hcd.gov.jo,ok hcd.gov.jo,no tenders link,,,
+Regulator,المركز الوطني للأمن السيبراني,National Cyber Security Center,ncsc.jo,ok ncsc.jo,tender list,https://ncsc.jo/Ar/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 3",للاطلاع على العطاءات المدرجة من قبل المركز الوطني للأمن السيبراني لسنة 2025 يرجى زيارة موقع نظام الشراء الالكتروني الأردني
+Security,القيادة العامة للقوات المسلحة,Jordan Armed Forces,jaf.mil.jo,ok www.jaf.mil.jo,no tenders link,,,
+Security,مديرية المشتريات الدفاعية,JAF Defence Procurement Directorate,jafdop.jaf.mil.jo,ok jafdop.jaf.mil.jo,tender list,https://jafdop.jaf.mil.jo/Home/Bidding,"rows 4, dates 8, numbers 5, docs 4",اطّلع على آخر مستجدات العطاءات المطروحة وقم بشراء نسخة العطاء المناسب بكل سهولة
+Security,سلاح الجو الملكي,Royal Jordanian Air Force,rjaf.mil.jo,ok www.rjaf.mil.jo,link only,https://www.rjaf.mil.jo/ar/tenders.html,"rows 1, dates 1, numbers 0, docs 1",شراء مادة بطانية
+Security,الخدمات الطبية الملكية,Royal Medical Services,jrms.jaf.mil.jo,ok jrms.jaf.mil.jo,tender list,https://jrms.jaf.mil.jo/contents/Tendersar.aspx,"rows 2, dates 6, numbers 0, docs 1",
+Security,مديرية الأمن العام,Public Security Directorate,psd.gov.jo,ok psd.gov.jo,link only,https://psd.gov.jo/ar-jo/المحتوى/العطاءات/,"rows 0, dates 0, numbers 0, docs 0",عطاءات لجنة الشراء المركزية
+Security,المديرية العامة للدفاع المدني,Civil Defence,cdd.gov.jo,unreachable,unreachable,,,
+Security,مركز الملك عبدالله الثاني للتصميم والتطوير,KADDB,kaddb.com,ok joddb.com,link only,https://joddb.com/#/Pages/Tenders,"rows 0, dates 0, numbers 0, docs 0",
+Security,المركز الوطني للأمن وإدارة الأزمات,National Center for Security and Crisis Management,ncscm.gov.jo,ok ncscm.gov.jo,tender list,https://ncscm.gov.jo/Ar/Modules/Tenders,"rows 0, dates 21, numbers 0, docs 3",العطاء الخاص بشراء أجهزة الشبكات (Switches In CR).
+Security,الديوان الملكي الهاشمي,Royal Hashemite Court,rhc.jo,ok rhc.jo,no tenders link,,,
+State company,شركة الكهرباء الوطنية,National Electric Power Company,nepco.com.jo,ok nepco.com.jo,link only,https://nepco.com.jo/Tenders.aspx,"rows 0, dates 8, numbers 10, docs 0",* هذا العطاء مطروح عن طريق الشراء الالكتروني الموحد joneps ( رقم 2026005116)
+State company,شركة البريد الأردني,Jordan Post,jordanpost.com.jo,unreachable,unreachable,,,
+State company,الملكية الأردنية,Royal Jordanian,rj.com,ok www.rj.com,link only,https://www.rj.com/en/fly-rj/economy-class/bidding-offer,"rows 0, dates 0, numbers 0, docs 0",
+State company,شركة بورصة عمان,Amman Stock Exchange,ase.com.jo,ok www.ase.com.jo,link only,https://www.ase.com.jo/ar/akhr-altaat?current=/node,"rows 0, dates 0, numbers 0, docs 1",
+State company,مركز إيداع الأوراق المالية,Securities Depository Center,sdc.com.jo,ok sdc.com.jo,link only,https://sdc.com.jo/ar/tenders,"rows 0, dates 0, numbers 0, docs 0",
+State company,سلطة منطقة العقبة الاقتصادية الخاصة,ASEZA,aseza.jo,ok aseza.jo,tender list,https://aseza.jo/AR/Modules/Tenders,"rows 0, dates 20, numbers 14, docs 2",اعلان دعوة العطاء لوازم رقم 144-2026 الخاص بتوريد وتركيب مجسمات وزينة متنوعه في مناطق متفرقة داخل مدينة العقبة
+State company,شركة تطوير العقبة,Aqaba Development Corporation,adc.jo,ok adc.jo,link only,https://adc.jo/procurement-tenders,"rows 0, dates 0, numbers 0, docs 0",
+State company,الشركة الأردنية لصناعة الفوسفات,Jordan Phosphate Mines,jpmc.com.jo,ok www.jpmc.com.jo,link only,https://www.jpmc.com.jo/ar/tender,"rows 0, dates 18, numbers 0, docs 0",تاريخ بدء العطاء: 13-12-2026
+State company,شركة البوتاس العربية,Arab Potash Company,arabpotash.com,ok arabpotash.com,link only,https://arabpotash.com/EN/Modules/Tenders,"rows 0, dates 30, numbers 30, docs 0",
+State company,مؤسسة الإذاعة والتلفزيون,JRTV,jrtv.gov.jo,ok www.jrtv.gov.jo,no tenders link,,,
+State company,وكالة الأنباء الأردنية,Petra News Agency,petra.gov.jo,unreachable,unreachable,,,
+State company,المؤسسة الاستهلاكية المدنية,Civil Consumer Corporation,ccc.gov.jo,unreachable,unreachable,,,
+State company,المؤسسة الاستهلاكية العسكرية,Military Consumer Corporation,mcc.jo,unreachable,unreachable,,,
+State company,الشركة العامة الأردنية للصوامع والتموين,Jordan Silos and Supply,jsscjo.com,unreachable,unreachable,,,
+State company,بنك تنمية المدن والقرى,Cities and Villages Development Bank,cvdb.gov.jo,ok cvdb.gov.jo,no tenders link,,,
+State company,صندوق التنمية والتشغيل,Development and Employment Fund,def.gov.jo,ok def.gov.jo,tender list,https://def.gov.jo/Ar/Modules/tenders,"rows 0, dates 4, numbers 0, docs 3",
+State company,المؤسسة الأردنية لتطوير المشاريع الاقتصادية,JEDCO,jedco.gov.jo,ok jedco.gov.jo,no tenders link,,,
+State company,المؤسسة التعاونية الأردنية,Jordan Cooperative Corporation,jcc.gov.jo,ok jcc.gov.jo,tender list,https://jcc.gov.jo/Ar/Modules/Tenders,"rows 0, dates 2, numbers 0, docs 3",
+State company,شركة الخطوط الحديدية / سكة حديد العقبة,Aqaba Railway Corporation,arc.gov.jo,unreachable,unreachable,,,
+State company,مؤسسة المناطق الحرة,Jordan Free Zones,free-zones.gov.jo,unreachable,unreachable,,,
+State company,المؤسسة العامة للإسكان والتطوير الحضري,Housing and Urban Development,hudc.gov.jo,ok hudc.gov.jo,link only,https://hudc.gov.jo/AR/List/%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%A1%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D9%86%D8%AC%D8%B2%D8%A9?View=9101,"rows 0, dates 1, numbers 1, docs 2",
+State company,صندوق استثمار أموال الضمان,Social Security Investment Fund,ssif.gov.jo,ok www.ssif.gov.jo,link only,https://www.ssif.gov.jo/News/ar/news/106233,"rows 0, dates 0, numbers 0, docs 0",صندوق استثمار أموال الضمان الإجتماعي | إعلان عطاء شراء خدمة تجديد رخص الجدار الناري (PALOALTO - 450) - للمرة الثانية
+Water and energy,سلطة وادي الأردن,Jordan Valley Authority,jva.gov.jo,unreachable,unreachable,,,
+Water and energy,شركة مياه الأردن - مياهنا,Miyahuna,miyahuna.com.jo,ok miyahuna.com.jo,tender list,https://miyahuna.com.jo/ar/modules/tenders,"rows 0, dates 40, numbers 10, docs 29",تمديد وتوريد خطوط صرف صحي لقطعة الارض رقم 1381 حوض رقم 4 المستندات وام زعروروة
+Water and energy,شركة مياه اليرموك,Yarmouk Water,yw.com.jo,ok yw.com.jo,tender list,https://yw.com.jo/#,"rows 5, dates 4, numbers 0, docs 1",
+Water and energy,شركة مياه العقبة,Aqaba Water,aw.jo,ok aw.jo,link only,https://aw.jo/%d8%a7%d9%84%d8%b9%d8%b7%d8%a7%d8%a1%d8%a7%d8%aa/,"rows 0, dates 3, numbers 0, docs 1",تعلن شركة مياه العقبة للشركات المصنفة درجة أولى في مجال الأبنية والمياه والصرف الصحي والشركات الدولية عن طريق ائتلاف – عن طرح العطاء رقم 2026/4/66
+Water and energy,شركة توليد الكهرباء المركزية,CEGCO,cegco.com.jo,ok cegco.com.jo,tender list,https://cegco.com.jo/Advertised-Tenders,"rows 5, dates 4, numbers 2, docs 3",عطاء بيع رقم 1/202021
+Water and energy,شركة البترول الوطنية,National Petroleum Company,npc.com.jo,ok npc.com.jo,link only,https://npc.com.jo/AR/Modules/Tenders,"rows 0, dates 10, numbers 0, docs 0",
+Municipality,أمانة عمان الكبرى,Greater Amman Municipality,ammancity.gov.jo,ok ammancity.gov.jo,no tenders link,,,
+Municipality,بلدية إربد الكبرى,Greater Irbid Municipality,irbid.gov.jo,ok irbid.gov.jo,link only,https://irbid.gov.jo/#,"rows 0, dates 0, numbers 0, docs 11",
+Municipality,بلدية الزرقاء,Zarqa Municipality,zm.gov.jo,unreachable,unreachable,,,
+Municipality,سلطة إقليم البترا,Petra Development and Tourism Region,pdtra.gov.jo,ok pdtra.gov.jo,tender list,https://pdtra.gov.jo/AR/Modules/Tenders,"rows 0, dates 12, numbers 1, docs 3",(G2G/B/1/2026) اعداد الدراسات والتصاميم ووثائق عطاء تنفيذ مشروع تطوير مركز زوار البترا وتحويله إلى مركز للمعلومات والتوجيه
+University,الجامعة الأردنية,University of Jordan,ju.edu.jo,ok ju.edu.jo,no tenders link,,,
+University,جامعة اليرموك,Yarmouk University,yu.edu.jo,ok www.yu.edu.jo,link only,https://tendering.yu.edu.jo/Tendering/,"rows 5, dates 0, numbers 0, docs 0",وتفويض + بطاقة الأحوال المدنية للشخص المعني بشراء نسخة المناقصة لدفع ثمن نسخة المناقصة وتسلم الشروط والمواصفات.
+University,جامعة العلوم والتكنولوجيا الأردنية,JUST,just.edu.jo,ok www.just.edu.jo,no tenders link,,,
+University,الجامعة الهاشمية,Hashemite University,hu.edu.jo,ok hu.edu.jo,tender list,https://hu.edu.jo/unitcenter/tender_anno.aspx?unitid=95000000,"rows 6, dates 5, numbers 25, docs 5",شراء رخص برمجيات اوراكل
+University,جامعة مؤتة,Mutah University,mutah.edu.jo,ok mutah.edu.jo,tender list,https://mutah.edu.jo/Home.aspx#,"rows 98, dates 139, numbers 23, docs 1",
+University,جامعة آل البيت,Al al-Bayt University,aabu.edu.jo,ok aabu.edu.jo,link only,https://aabu.edu.jo/ar/departments/tenders/pages/default.aspx,"rows 0, dates 3, numbers 0, docs 0",
+University,جامعة البلقاء التطبيقية,Al-Balqa Applied University,bau.edu.jo,ok bau.edu.jo,link only,https://www.bau.edu.jo/bauar/Colleges/Irbid/Home.aspx,"rows 0, dates 7, numbers 3, docs 0",
+University,جامعة الحسين بن طلال,Al-Hussein Bin Talal University,ahu.edu.jo,ok ahu.edu.jo,tender list,https://ahu.edu.jo/#-6,"rows 0, dates 4, numbers 14, docs 8",إعلان توظيف على نظام شراء الخدمات
+University,جامعة الطفيلة التقنية,Tafila Technical University,ttu.edu.jo,ok www.ttu.edu.jo,link only,https://ttu.edu.jo/departments/supplies-and-procurement-directorate/,"rows 0, dates 0, numbers 5, docs 1",2. ضمان الحصول على أفضل درجات الجودة عند شراء المواد واللوازم والخدمات وبأفضل الاسعار .
+University,الجامعة الألمانية الأردنية,German Jordanian University,gju.edu.jo,ok gju.edu.jo,tender list,https://gju.edu.jo/content/works-tenders-11160,"rows 0, dates 0, numbers 8, docs 21",اعمال توريد وتركيب لوحات ارشادية في الحرم الجامعي رقم أش/ط/23 /2025
+University,جامعة الحسين التقنية,Al Hussein Technical University,htu.edu.jo,ok htu.edu.jo,link only,https://htu.edu.jo/departments/tenders-and-supplies-department#tenders-section,"rows 0, dates 0, numbers 0, docs 0",
+Health,مستشفى الجامعة الأردنية,Jordan University Hospital,hospital.ju.edu.jo,ok hospital.ju.edu.jo,tender list,https://hospital.ju.edu.jo/Lists/tender/all_order.aspx,"rows 0, dates 40, numbers 0, docs 2",تأجيل فتح العروض لمجموعة من طلبات الشراء
+Health,مستشفى الملك المؤسس عبدالله الجامعي,King Abdullah University Hospital,kauh.jo,ok WWW.KAUH.EDU.JO,tender list,https://WWW.KAUH.EDU.JO/العطاءات,"rows 9, dates 9, numbers 9, docs 2",للحصول على وثائق العطاء مراجعة قسم العطاءات المركزية في المستشفى مع ضرورة اصطحاب الوثائق التالية عند شراء نسخة العطاء:
+Health,مركز الحسين للسرطان,King Hussein Cancer Center,khcc.jo,ok www.khcc.jo,link only,https://www.khcc.jo/ar/volunteer,"rows 0, dates 0, numbers 0, docs 0",
+Health,المجلس الصحي العالي,High Health Council,hhc.gov.jo,unreachable,unreachable,,,
+Health,المركز الوطني للسكري,National Center for Diabetes,ncd.org.jo,ok ncd.org.jo,tender list,https://ncd.org.jo/%d8%b9%d8%b7%d8%a7%d8%a1%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b1%d9%83%d8%b2/,"rows 3, dates 9, numbers 0, docs 3",شراء وتوريد وتركيب وتشغيل جهاز mobile design Echocardiographic system (QTY 1) وتدريب العاملين عليه لحاجة عيادة القلب

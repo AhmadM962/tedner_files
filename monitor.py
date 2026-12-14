@@ -56,6 +56,22 @@ except Exception:  # noqa: BLE001
     pass
 
 BASE_DIR = Path(__file__).resolve().parent
+
+
+def _load_dotenv(path):
+    """Read KEY=VALUE lines from a local .env (PC runs). Real environment
+    variables (GitHub secrets) win; .env is in .gitignore, never committed."""
+    if not path.exists() or os.environ.get("TM_NO_DOTENV") == "1":  # self-test: never real email
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+_load_dotenv(BASE_DIR / ".env")
 # TM_* env vars let the self-test (and you) point at alternate files
 STATE_FILE = Path(os.environ.get("TM_STATE_FILE", BASE_DIR / "state" / "seen.json"))
 SOURCES_FILE = Path(os.environ.get("TM_SOURCES_FILE", BASE_DIR / "sources.yaml"))
@@ -350,7 +366,23 @@ def fetch_joneps_bulk(list_url: str, min_title_len: int) -> list:
     return items
 
 
-PARSERS = {"generic": parse_generic, "joneps": parse_joneps, "table": parse_table}
+def parse_notices(html_text: str, base_url: str, min_title_len: int, src: dict = None) -> list:
+    """Entity tender pages read with site_readers.py: the shared government
+    template (title, publish/closing dates, summary) or, for other layouts,
+    table rows / cards that look like a tender notice. Identity = title +
+    publish date, so a moved link or a page redesign does not re-alert."""
+    from site_readers import read_notices, norm as rnorm
+    out = []
+    for it in read_notices(html_text, base_url):
+        if len(it["title"]) < min_title_len:
+            continue
+        pub = it["published"].strftime("%Y-%m-%d") if it.get("published") else ""
+        out.append({"title": it["title"], "url": it["url"], "key": f"{rnorm(it['title'])[:100]}|{pub}",
+                    "match_text": (it["title"] + " " + (it.get("summary") or "")[:300]).strip()})
+    return out
+
+
+PARSERS = {"generic": parse_generic, "joneps": parse_joneps, "table": parse_table, "notices": parse_notices}
 
 
 # ----------------------------------------------------------------------------
@@ -627,7 +659,10 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
         for it in new_items:
             hits = match(it.get("match_text") or it["title"], it.get("type", ""))
             record = {"source": name, "title": it["title"], "url": it["url"], "hits": hits or []}
-            (matched if hits else unmatched).append(record)
+            if hits:
+                matched.append(record)
+            elif not src.get("only_matched"):  # busy non-IT sites: email keyword matches only
+                unmatched.append(record)
 
         time.sleep(float(cfg.get("delay_between_sources_sec", 2)))
 

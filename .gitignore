@@ -11,3 +11,11 @@ venv/
 .venv/
 __pycache__/
 *.pyc
+logs/
+
+# phase 3 caches (re-downloadable)
+seneye/plans/cache/
+seneye/plans/files/
+seneye/budget/*/pdf/
+seneye/budget/*/txt/
+seneye/_to_delete/
