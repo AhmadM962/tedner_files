@@ -32,7 +32,7 @@ $env:PYTHONIOENCODING = "utf-8"
 
 $Stamp = (Get-Date).ToString("yyyy-MM-dd_HHmm")
 New-Item -ItemType Directory -Force "seneye\logs" | Out-Null
-$Log = "seneye\logs\pipeline_$Stamp.log"
+$Log = Join-Path $Root "seneye\logs\pipeline_$Stamp.log"
 
 function Say([string]$text) {
     $line = "[{0}] {1}" -f (Get-Date -Format "HH:mm:ss"), $text
@@ -68,7 +68,7 @@ $rc = Run @("seneye\build_pipeline.py")
 if ($Site -and (Test-Path "$Site\tools\build_site_data.py")) {
     Say "4/4 site data -> $Site\data"
     Push-Location $Site
-    & python -u tools\build_site_data.py "$Root\seneye" 2>&1 | ForEach-Object { Write-Host "$_"; Add-Content -Path "$Root\$Log" -Value "$_" -Encoding UTF8 }
+    & python -u tools\build_site_data.py "$Root\seneye" 2>&1 | ForEach-Object { Write-Host "$_"; Add-Content -Path $Log -Value "$_" -Encoding UTF8 }
     if ($Publish) {
         & git add data 2>&1 | Out-Null
         & git diff --cached --quiet
@@ -76,8 +76,8 @@ if ($Site -and (Test-Path "$Site\tools\build_site_data.py")) {
             Say "publish: no data changes, nothing to push"
         } else {
             $msg = "Pipeline refresh " + (Get-Date -Format "yyyy-MM-dd")
-            & git commit -q -m $msg 2>&1 | ForEach-Object { Add-Content -Path "$Root\$Log" -Value "$_" -Encoding UTF8 }
-            & git push -q origin HEAD 2>&1 | ForEach-Object { Write-Host "$_"; Add-Content -Path "$Root\$Log" -Value "$_" -Encoding UTF8 }
+            & git commit -q -m $msg 2>&1 | ForEach-Object { Add-Content -Path $Log -Value "$_" -Encoding UTF8 }
+            & git push -q origin HEAD 2>&1 | ForEach-Object { Write-Host "$_"; Add-Content -Path $Log -Value "$_" -Encoding UTF8 }
             if ($LASTEXITCODE -eq 0) { Say "publish: pushed '$msg'" } else { Say "publish: PUSH FAILED (exit $LASTEXITCODE) - run 'git push' in $Site" }
         }
         Pop-Location
