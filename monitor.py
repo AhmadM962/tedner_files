@@ -382,6 +382,51 @@ def parse_notices(html_text: str, base_url: str, min_title_len: int, src: dict =
     return out
 
 
+def fetch_donor_items(src: dict) -> list:
+    """Donor-funded tenders for Jordan (World Bank + EU TED official APIs), via
+    seneye/harvest_donors.py. Alerts only OPEN, in-scope notices (Seniors IT fit
+    core/adjacent): no contract awards, nothing past its deadline. Identity =
+    source + notice id, so a deadline change does not re-alert."""
+    sys.path.insert(0, str(BASE_DIR / "seneye"))
+    import harvest_donors as hd
+    from fit import Fit
+    today = datetime.now(AMMAN_TZ).date()
+    hd.SINCE = (today - timedelta(days=int(src.get("lookback_days", 120)))).isoformat()
+    s = requests.Session()
+    s.headers["User-Agent"] = hd.UA
+    fit, emap = Fit(), hd.load_map()
+    accounts = {}
+    acc_csv = BASE_DIR / "seneye" / "accounts.csv"
+    if acc_csv.exists():
+        import csv as _csv
+        accounts = {a["entity_code"]: a for a in _csv.DictReader(open(acc_csv, encoding="utf-8-sig"))}
+    rows, fails = [], []
+    for label, get in (("World Bank", lambda: hd.wb_rows(hd.wb_fetch(s), fit, emap)[0]),
+                       ("TED", lambda: hd.ted_rows(s, fit, emap))):
+        try:
+            rows += get()
+        except Exception as e:  # noqa: BLE001
+            fails.append(f"{label}: {e}")
+    if fails and not rows:
+        raise RuntimeError("; ".join(fails))
+    for f_ in fails:
+        print(f"  !(partial) {f_[:120]}")
+    out, recent = [], (today - timedelta(days=45)).isoformat()
+    for r in rows:
+        if r["notice_type"] == "Contract Award" or r["fit"] not in ("core", "adjacent"):
+            continue
+        if (r["deadline"] and r["deadline"] < today.isoformat()) or (not r["deadline"] and r["published"] < recent):
+            continue
+        acc = accounts.get(r["entity_code"], {})
+        who = acc.get("entity_name") or r["implementing_agency"] or r["buyer"]
+        bits = [r["source"], r["notice_type"], who, acc.get("account_manager", ""),
+                f"deadline {r['deadline']}" if r["deadline"] else ""]
+        out.append({"title": f"{r['title']}  [{' | '.join(b for b in bits if b)}]", "url": r["url"],
+                    "key": f"{r['source']}|{r['notice_id']}",
+                    "force_hits": [f"donor-funded {r['fit']}" + (f": {r['area']}" if r["area"] else "")]})
+    return out
+
+
 PARSERS = {"generic": parse_generic, "joneps": parse_joneps, "table": parse_table, "notices": parse_notices}
 
 
@@ -597,6 +642,14 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
         print(f"[scan] {name} -> {url}")
 
         items = None
+        if src.get("parser") == "donors_api":
+            try:
+                items = fetch_donor_items(src)
+                print(f"  (donor APIs: {len(items)} open in-scope notices)")
+            except Exception as e:  # noqa: BLE001
+                errors.append((name, e))
+                print(f"  !! {e}")
+                continue
         if src.get("parser") == "joneps":
             # Preferred path: one POST pulls the whole active window (~750)
             try:
@@ -657,7 +710,7 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
             continue
 
         for it in new_items:
-            hits = match(it.get("match_text") or it["title"], it.get("type", ""))
+            hits = it.get("force_hits") or match(it.get("match_text") or it["title"], it.get("type", ""))
             record = {"source": name, "title": it["title"], "url": it["url"], "hits": hits or []}
             if hits:
                 matched.append(record)

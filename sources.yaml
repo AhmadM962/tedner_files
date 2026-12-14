@@ -11,6 +11,16 @@
 
 sources:
 
+  # ------------------------- DONOR-FUNDED (official APIs) -------------------
+  - id: donors_wb_ted
+    name: "Donor-funded tenders in Jordan (World Bank + EU TED)"
+    url: "https://search.worldbank.org/api/v2/procnotices?project_ctry_name=Jordan"
+    parser: donors_api
+    enabled: true
+    only_matched: true
+    lookback_days: 120
+    status: added 2026-12-14 (phase 4b) - open, in-scope notices only; uses seneye/harvest_donors.py + fit.py; first run baselines silently
+
   # ------------------------- CENTRAL PORTALS (high value) -------------------
   - id: joneps_v2   # v2 = identity is tender no + sequence (deadline/title amendments no longer re-alert); first run re-baselines silently
     name: "JONEPS - national e-procurement (GPD + GTD, covers JSC, MFA & others)"

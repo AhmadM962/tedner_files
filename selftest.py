@@ -243,6 +243,28 @@ def main():
     check("Entity page: menus and headers are not tenders",
           m.parse_notices("<ul><li><a href='/a'>العطاءات المطروحة حاليا</a></li></ul>", "https://x.gov.jo/", 12) == [])
 
+    # ---- donor-funded source (parser: donors_api) - stubbed, no network ----
+    sys.path.insert(0, str(Path(m.__file__).resolve().parent / "seneye"))
+    import harvest_donors as hd
+    from datetime import date as _d, timedelta as _td
+    fut, past = (_d.today() + _td(days=10)).isoformat(), (_d.today() - _td(days=3)).isoformat()
+    base = {"source": "World Bank", "published": _d.today().isoformat(), "implementing_agency": "MoPIC", "buyer": "",
+            "entity_code": "", "area": "Next-gen firewall / network security", "url": "https://wb/x"}
+    fake = [dict(base, notice_id="A", notice_type="Invitation for Bids", title="Supply of NGFW", fit="core", deadline=fut),
+            dict(base, notice_id="B", notice_type="Contract Award", title="NGFW award", fit="core", deadline=""),
+            dict(base, notice_id="C", notice_type="Invitation for Bids", title="Water network works", fit="non_it", deadline=fut),
+            dict(base, notice_id="D", notice_type="Invitation for Bids", title="Old NGFW tender", fit="core", deadline=past)]
+    _wf, _wr, _tr = hd.wb_fetch, hd.wb_rows, hd.ted_rows
+    hd.wb_fetch, hd.wb_rows, hd.ted_rows = (lambda s: []), (lambda d, f, e: (fake, [])), (lambda s, f, e: [])
+    try:
+        don = m.fetch_donor_items({"lookback_days": 120})
+    finally:
+        hd.wb_fetch, hd.wb_rows, hd.ted_rows = _wf, _wr, _tr
+    check("Donor-funded: only the open in-scope bid alerts (no award, non-IT or past deadline)",
+          [i["key"] for i in don] == ["World Bank|A"], str([i.get("key") for i in don]))
+    check("Donor-funded: alert carries deadline + forced match",
+          bool(don) and fut in don[0]["title"] and don[0]["force_hits"][0].startswith("donor-funded core"))
+
     httpd.shutdown()
     failed = [n for n, ok in results if not ok]
     print(f"\n{'='*50}\n{'ALL ' + str(len(results)) + ' CHECKS PASSED ✅' if not failed else 'FAILED: ' + ', '.join(failed) + ' ❌'}")
