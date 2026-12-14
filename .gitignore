@@ -19,3 +19,5 @@ seneye/plans/files/
 seneye/budget/*/pdf/
 seneye/budget/*/txt/
 seneye/_to_delete/
+state/health.json
+seneye/health/

@@ -41,6 +41,13 @@ sources:
     enabled: true
     only_matched: true
     status: phase 5 audit - GAM posts tender batches among other announcements; matches only
+  - id: josilos_tenders
+    name: "Jordan Silos and Supply General Company - tenders"
+    url: "https://www.josilos.com/Tenders-ar"
+    parser: table
+    enabled: true
+    only_matched: true
+    status: phase 6 health probe found it answering (2026-12-14); table of 16 tenders (no | name ...); mostly non-IT so matches only
   # ------------------------- DONOR-FUNDED (official APIs) -------------------
   - id: donors_wb_ted
     name: "Donor-funded tenders in Jordan (World Bank + EU TED)"

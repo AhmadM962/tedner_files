@@ -89,6 +89,7 @@ HEADERS = {
 }
 TIMEOUT = (15, 45)  # (connect, read) seconds - a blocked host fails in 15s, not 45
 STATE_RETENTION_DAYS = 400  # forget a fingerprint after this long unseen
+HEALTH_RUNS_KEPT = 60  # per-source run history for the weekly source-health report
 
 # Link texts that are site navigation, not tenders (normalized form)
 NAV_NOISE = {
@@ -138,6 +139,21 @@ def load_state() -> dict:
         with open(STATE_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
     return {}
+
+
+def save_health(results: dict):
+    """Per-source run history -> state/health.json (next to seen.json), read by
+    seneye/source_health.py. Each run appends [timestamp, items or null, error]."""
+    path = STATE_FILE.parent / "health.json"
+    try:
+        hist = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except Exception:  # noqa: BLE001 - a corrupt history must never stop the monitor
+        hist = {}
+    stamp = datetime.now(AMMAN_TZ).strftime("%Y-%m-%d %H:%M")
+    for sid, (n, err) in results.items():
+        hist[sid] = (hist.get(sid, []) + [[stamp, n, err]])[-HEALTH_RUNS_KEPT:]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(hist, ensure_ascii=False), encoding="utf-8")
 
 
 def save_state(state: dict):
@@ -612,6 +628,7 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
     state = {k: v for k, v in state.items() if k in known}
 
     matched, unmatched, errors = [], [], []
+    health = {}  # sid -> (items found or None, error text)
     attempted = 0
 
     in_cloud = os.environ.get("GITHUB_ACTIONS") == "true"
@@ -648,6 +665,7 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
                 print(f"  (donor APIs: {len(items)} open in-scope notices)")
             except Exception as e:  # noqa: BLE001
                 errors.append((name, e))
+                health[sid] = (None, str(e)[:200])
                 print(f"  !! {e}")
                 continue
         if src.get("parser") == "joneps":
@@ -677,6 +695,7 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
                 items.extend(parser(page, u, min_title_len, src))
             if fetch_err and not items:
                 errors.append((name, fetch_err))
+                health[sid] = (None, str(fetch_err)[:200])
                 print(f"  !! {fetch_err}")
                 continue
             if fetch_err:
@@ -704,6 +723,7 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
         cutoff = (datetime.now(AMMAN_TZ) - timedelta(days=STATE_RETENTION_DAYS)).strftime("%Y-%m-%d")
         state[sid] = {fp: d for fp, d in prev.items() if d >= cutoff}
         print(f"  {len(items)} items on page, {len(new_items)} new")
+        health[sid] = (len(items), "")
 
         if first_run_source and not cfg.get("alert_on_first_run", False):
             # Baseline run for this source: record everything, alert nothing.
@@ -718,6 +738,9 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
                 unmatched.append(record)
 
         time.sleep(float(cfg.get("delay_between_sources_sec", 2)))
+
+    if not dry_run and health:
+        save_health(health)
 
     # ---- report ----
     print(f"\n[result] matched={len(matched)} other_new={len(unmatched)} errors={len(errors)}")

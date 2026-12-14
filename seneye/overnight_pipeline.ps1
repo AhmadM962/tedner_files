@@ -68,6 +68,9 @@ if ($rc -ne 0) { Say "harvest_donors exited with $rc - keeping the previous dono
 $rc = Run @("seneye\entities.py")
 $rc = Run @("seneye\build_pipeline.py")
 
+Say "source health (daily monitor sources; e-mails only when something needs a look)"
+$rc = Run @("seneye\source_health.py", "--email")
+
 if ($Site -and (Test-Path "$Site\tools\build_site_data.py")) {
     Say "4/4 site data -> $Site\data"
     Push-Location $Site

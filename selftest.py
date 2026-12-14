@@ -265,6 +265,22 @@ def main():
     check("Donor-funded: alert carries deadline + forced match",
           bool(don) and fut in don[0]["title"] and don[0]["force_hits"][0].startswith("donor-funded core"))
 
+    # ---- source health (phase 6) ----
+    import json as _json, tempfile as _tf
+    _old_state = m.STATE_FILE
+    m.STATE_FILE = Path(_tf.mkdtemp()) / "seen.json"
+    try:
+        for _ in range(3):
+            m.save_health({"dead_site": (None, "fetch failed: 404"), "live_site": (7, "")})
+        _h = _json.loads((m.STATE_FILE.parent / "health.json").read_text(encoding="utf-8"))
+    finally:
+        m.STATE_FILE = _old_state
+    check("Source health: each run is recorded per source", len(_h.get("dead_site", [])) == 3 and _h["live_site"][-1][1] == 7)
+    sys.path.insert(0, str(Path(m.__file__).resolve().parent / "seneye"))
+    import source_health as _sh
+    check("Source health: 3 failed runs in a row are flagged BROKEN, a quiet site is not",
+          _sh.classify(_h["dead_site"])[0] == "BROKEN" and _sh.classify([["t", 0, ""]] * 8)[0] == "OK")
+
     httpd.shutdown()
     failed = [n for n, ok in results if not ok]
     print(f"\n{'='*50}\n{'ALL ' + str(len(results)) + ' CHECKS PASSED ✅' if not failed else 'FAILED: ' + ', '.join(failed) + ' ❌'}")
