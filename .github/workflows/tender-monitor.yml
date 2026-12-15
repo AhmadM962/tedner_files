@@ -1,11 +1,13 @@
 name: Jordan Tender Monitor
 
 on:
-  schedule:
-    # Jordan is UTC+3 all year. These = 08:00 and 14:30 Amman time.
-    - cron: "0 5 * * *"
-    - cron: "30 11 * * *"
-  workflow_dispatch: {}   # lets you run it manually from the Actions tab
+  # Schedule removed 2026-12-15: the monitor runs on the PC (Windows task "SenEye Tender Monitor",
+  # 08:00 + 14:30 Amman). A second cloud run kept its own state/seen.json -> duplicate/missed alerts.
+  # To bring the cloud run back, restore:
+  #   schedule:
+  #     - cron: "0 5 * * *"
+  #     - cron: "30 11 * * *"
+  workflow_dispatch: {}   # manual runs only, from the Actions tab
 
 permissions:
   contents: write   # needed to commit state/seen.json back to the repo
