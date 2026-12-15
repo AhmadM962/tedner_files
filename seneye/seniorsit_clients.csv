@@ -1,0 +1,28 @@
+entity_code,client_name_en,entity_name_ar,note
+100300000,Public Security Directorate,مديرية الأمن العام,budget chapter 1003
+010100000,Royal Hashemite Court,الديوان الملكي الهاشمي,budget chapter 0101
+150100000,Ministry of Finance,وزارة المالية,
+240100000,Ministry of Environment,وزارة البيئة,
+160100000,"Ministry of Industry, Trade & Supply",وزارة الصناعة والتجارة والتموين,
+220100000,Ministry of Agriculture,وزارة الزراعة,
+270100000,Ministry of Health,وزارة الصحة,
+100200000,Civil Status & Passports Department,دائرة الأحوال المدنية والجوازات,
+040100000,Audit Bureau,ديوان المحاسبة,
+200100000,Ministry of Energy & Mineral Resources,وزارة الطاقة والثروة المعدنية,
+320100000,Ministry of Digital Economy & Entrepreneurship,وزارة الاقتصاد الرقمي والريادة,
+320300000,Telecommunications Regulatory Commission,هيئة تنظيم قطاع الاتصالات,
+150500001,National Cyber Security Center,المركز الوطني للأمن السيبراني,
+815500000,National Electric Power Co. (NEPCO),شركة الكهرباء الوطنية,
+605000001,Greater Amman Municipality,أمانة عمان الكبرى,
+816100000,Miyahuna,شركة مياه الاردن ( مياهنا ),
+812400000,Jordan Standards Organization,مؤسسة المواصفات والمقاييس,
+170200000,Department of Statistics,دائرة الاحصاءات العامة,
+604000012,University of Jordan,الجامعة الاردنية,
+604000002,Al al-Bayt University,جامعة آل البيت,
+604000005,Tafila Technical University,جامعة الطفيلة التقنية,
+816000001,Aqaba Port (Aqaba Company for Ports Management and Operation),شركة العقبة لإدارة وتشغيل الموانئ,
+815800000,Securities Depository Center,مركز إيداع الأوراق المالية,budget chapter 8158
+,Central Bank of Jordan,البنك المركزي الأردني,not in SenEye entities yet
+,Jordan Electric Power Co. (JEPCO),شركة الكهرباء الأردنية,private utility; not in SenEye yet
+,Military Credit Fund,صندوق الائتمان العسكري,not in SenEye entities yet
+,"National Center for Diabetes, Endocrinology and Genetics",المركز الوطني للسكري والغدد الصم والوراثة,not in SenEye entities yet
