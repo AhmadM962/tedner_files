@@ -22,7 +22,7 @@
 solution_areas:
   - id: ngfw
     name: Next-gen firewall / network security
-    partners: [Palo Alto, Fortinet, Sophos]
+    partners: [Palo Alto, Fortinet, Sophos, Barracuda]
     terms: [firewall, fire wall, ngfw, utm, جدار ناري, جدار حمايه, جدران ناريه, الجدار الناري, جدار الحمايه,
             حمايه الشبكه, امن الشبكه, اجهزه حمايه, اجهزه الحمايه, network security, ips, ids, intrusion,
             اكتشاف التسلل, منع التسلل, vpn, ssl vpn]
@@ -32,11 +32,11 @@ solution_areas:
     terms: [sase, ztna, zero trust, الثقه المعدومه, prisma access, secure access service]
   - id: xdr
     name: XDR / EDR
-    partners: [Palo Alto, Trellix, Kaspersky, Sophos]
-    terms: [edr, xdr, mdr, endpoint detection, كشف التهديدات, الاستجابه للتهديدات, threat detection, cortex]
+    partners: [Palo Alto, Trellix, Kaspersky, Sophos, Trend Micro, Darktrace, Vectra, ExtraHop]
+    terms: [ndr, network detection, كشف التهديدات, network traffic analysis, edr, xdr, mdr, endpoint detection, كشف التهديدات, الاستجابه للتهديدات, threat detection, cortex]
   - id: epp
     name: Endpoint protection / antivirus
-    partners: [Trellix, Kaspersky]
+    partners: [Trellix, Kaspersky, Trend Micro, Ivanti]
     terms: [antivirus, anti-virus, anti virus, مكافحه الفيروسات, مضاد فيروسات, مضاد للفيروسات, الحمايه من الفيروسات,
             endpoint protection, endpoint security, patch management, اداره التحديثات, حمايه الاجهزه الطرفيه, اداره الاجهزه الطرفيه, نقاط النهايه, epp]
   - id: sandbox
@@ -45,27 +45,27 @@ solution_areas:
     terms: [sandbox, sandboxing, apt, advanced threat]
   - id: swg
     name: Secure web gateway / email security
-    partners: [Trellix]
+    partners: [Trellix, Forcepoint, Barracuda]
     terms: [web gateway, swg, proxy, بروكسي, email security, mail security, حمايه البريد, امن البريد, anti spam, antispam]
   - id: waf
     name: WAF / application delivery
-    partners: [F5, Fortinet]
-    terms: [waf, web application firewall, جدار حمايه تطبيقات, load balanc, موزع الاحمال, موازن الاحمال, adc, application delivery, ddos]
+    partners: [F5, Fortinet, Akamai, Barracuda, Cequence]
+    terms: [api security, api protection, bot protection, waf, web application firewall, جدار حمايه تطبيقات, load balanc, موزع الاحمال, موازن الاحمال, adc, application delivery, ddos]
   - id: siem
     name: SIEM / SOC
-    partners: [Fortinet]
+    partners: [Fortinet, LogRhythm, Fortra]
     terms: [siem, soc, security operation, مركز العمليات الامنيه, مركز عمليات امنيه, مراقبه امنيه, log management, سجلات الاحداث, splunk, qradar]
   - id: ti
     name: Threat intelligence
-    partners: [Anomali]
+    partners: [Anomali, Group-IB, Recorded Future, Intel471]
     terms: [threat intelligence, استخبارات التهديدات, cti]
   - id: datasec
     name: Data security / DLP / encryption
-    partners: [OpenText]
-    terms: [dlp, data loss, منع فقد البيانات, منع تسرب البيانات, تسرب البيانات, data protection, حمايه البيانات, encryption, تشفير, classification, تصنيف البيانات, file sharing, مشاركه الملفات]
+    partners: [OpenText, Forcepoint, Thales, Zecurion, DataPatrol, FileOrbis, OWL Cyber Defense]
+    terms: [data diode, watermark, علامه مائيه, hsm, key management, dlp, data loss, منع فقد البيانات, منع تسرب البيانات, تسرب البيانات, data protection, حمايه البيانات, encryption, تشفير, classification, تصنيف البيانات, file sharing, مشاركه الملفات]
   - id: backup
     name: Backup and recovery
-    partners: [Acronis, Cohesity]
+    partners: [Acronis, Cohesity, Rubrik]
     terms: [data backup, backup solution, backup system, backup software, backup appliance, backup and recovery, نسخ احتياطي, النسخ الاحتياطي, disaster recovery, التعافي من الكوارث, استعاده البيانات, recovery, replication, veeam, commvault]
   - id: awareness
     name: Security awareness
@@ -73,22 +73,22 @@ solution_areas:
     terms: [security awareness, cyber awareness, cybersecurity awareness, التوعيه الامنيه, التوعيه بالامن السيبراني, الامن السيبراني توعيه, توعويه في الامن, التوعيه بالامن, الوعي الامني, رفع الوعي, phishing, التصيد, knowbe4, lms, learning management, نظام اداره التعلم, نظام اداره التعليم, منصه تعليميه, منصه تدريب]
   - id: servers
     name: Servers and storage
-    partners: [HPE]
+    partners: [HPE, Lenovo, VMware]
     terms: [server, servers, سيرفر, سيرفرات, خادم, خوادم, storage system, storage unit, storage array, data storage, san storage,
             nas storage, وحدات تخزين, وحده تخزين, وحده التخزين, وحدات التخزين, تخزين البيانات, مخازن البيانات, نظام تخزين,
             انظمه التخزين, san, nas, hci, hyperconverged, proliant, rack server]
   - id: network
     name: Network switching and Wi-Fi
-    partners: [Aruba]
-    terms: [switch, switches, سويتش, موزعات, مبدلات, wifi, wi-fi, wireless, لاسلكي, access point, نقاط وصول, nac, clearpass, core switch, الشبكه الداخليه, الربط الشبكي, ربط الفروع, ربط فروع, ربط المواقع, اجهزه الشبكه, شبكات الحاسوب, شبكه الحاسوب, lan, router, راوتر, موجهات]
+    partners: [Aruba, Riverbed, EfficientIP]
+    terms: [ipam, dns security, ddi, switch, switches, سويتش, موزعات, مبدلات, wifi, wi-fi, wireless, لاسلكي, access point, نقاط وصول, nac, clearpass, core switch, الشبكه الداخليه, الربط الشبكي, ربط الفروع, ربط فروع, ربط المواقع, اجهزه الشبكه, شبكات الحاسوب, شبكه الحاسوب, lan, router, راوتر, موجهات]
   - id: vuln
     name: Vulnerability management / penetration testing (own service)
-    partners: []
+    partners: [Tenable, Ostorlab]
     own_service: true
     terms: [penetration, pentest, pen test, اختبار اختراق, اختبار الاختراق, فحص اختراق, فحص الاختراق, اختراق, vulnerability, ثغرات, الثغرات, فحص امني, تقييم امني, security assessment, red team, incident response, الاستجابه للحوادث, security consult, استشارات امنيه, managed security, cyber range, cyber exercise, التمارين السيبرانيه, تمارين سيبرانيه, محاكاه الهجمات, breach simulation]
   - id: identity
     name: Identity and access management
-    partners: []
+    partners: [Delinea, One Identity, Segura, Netwrix]
     terms: [identity, iam, pam, privileged, الهويه, الصلاحيات, صلاحيات المستخدمين, active directory, mfa, multi-factor, المصادقه, sso, single sign]
   - id: maintenance
     name: IT maintenance / SLA (own service)
@@ -116,36 +116,61 @@ partners:
   Aruba: [aruba, clearpass]
   Anomali: [anomali]
   Picus: [picus]
+  Lenovo: ["thinksystem", thinkagile, "lenovo (server|storage|thinksystem)", "lenovo.{0,20}(خادم|خوادم|سيرفر|تخزين)"]
+  VMware: [vmware, vsphere, vcenter, vsan, "nsx\\b", "في ام وير"]
+  Trend Micro: ["trend ?micro", "vision one", "deep security", "apex one", "تريند مايكرو"]
+  Forcepoint: [forcepoint, فورس بوينت]
+  Barracuda: [barracuda, باراكودا]
+  Tenable: [tenable, nessus, "tenable\\.(sc|io|ot)"]
+  Ivanti: [ivanti]
+  Akamai: [akamai]
+  Riverbed: [riverbed, steelhead]
+  EfficientIP: ["efficient ?ip"]
+  Thales: [thales, ciphertrust, safenet, "luna (hsm|network)"]
+  LogRhythm: ["log ?rhythm"]
+  Ostorlab: [ostorlab]
+  Group-IB: ["group-?ib"]
+  OWL Cyber Defense: ["owl cyber", "owl talon"]
+  One Identity: ["one identity", "oneidentity"]
+  Darktrace: ["dark ?trace"]
+  Netwrix: [netwrix]
+  Rubrik: [rubrik]
+  Zecurion: [zecurion]
+  ExtraHop: ["extra ?hop"]
+  Delinea: [delinea, thycotic, centrify]
+  Fortra: [fortra, goanywhere, tripwire, digital guardian]
+  DataPatrol: ["data ?patrol"]
+  Intel471: ["intel ?471"]
+  Recorded Future: ["recorded ?future"]
+  Vectra: ["vectra"]
+  FileOrbis: ["file ?orbis"]
+  Cequence: ["cequence"]
+  Camms: ["\\bcamms\\b"]
+  Segura: ["senha ?segura", "\\bsegura\\b"]
 
 other_brands:
+  Lenovo (PCs): ["\\blenovo\\b", thinkpad, thinkcentre]
   Cisco: [cisco, سيسكو, meraki]
   Check Point: ["check ?point"]
   Juniper: [juniper]
   Huawei: [huawei, هواوي]
   Dell: ["\\bdell\\b", poweredge, vxrail, powerstore]
-  Lenovo: [lenovo, thinksystem]
   IBM: ["\\bibm\\b", "\\bdb2\\b", qradar]
   NetApp: [netapp]
   Nutanix: [nutanix]
-  VMware: [vmware, vsphere, vcenter]
   Microsoft: [microsoft, مايكروسوفت, windows server, azure, office 365]
   Oracle: [oracle, اوراكل, weblogic]
   Veeam: [veeam]
   Commvault: [commvault]
-  Trend Micro: ["trend ?micro"]
   ESET: ["\\beset\\b"]
   Symantec: [symantec, broadcom]
   CrowdStrike: [crowdstrike]
   SentinelOne: [sentinelone, sentinel one]
-  Forcepoint: [forcepoint]
   Imperva: [imperva]
   Splunk: [splunk]
-  Barracuda: [barracuda]
   WatchGuard: ["watch ?guard"]
   Citrix: [citrix, netscaler]
   Bitdefender: [bitdefender]
-  Tenable: [tenable, nessus]
-  Ivanti: [ivanti]
   ManageEngine: ["manage ?engine"]
   Red Hat: ["red ?hat"]
 
@@ -177,4 +202,4 @@ out_of_scope:
 non_it: [حريق, اطفاء, انذار, تكييف, مصاعد, طبي, طبيه, الطبيه, اشعه, مختبر, مختبرات, المناعه, تحاليل, لقاحات, ادويه,
          ultrasound, doppler, mri, x-ray, fluoro, مركبات, مركبه, سيارات, مياه, صرف صحي, نفايات, طرق, انشاء,
          ابنيه, تصاميم, الملاحه, الهبوط, رادار, اجهزه مساحه, شمسيه, الالواح, مولدات, اثاث, قرطاسيه, تنظيف, حراسه, وقود, اغذيه, ملابس,
-         طبقات الارض, pressure, transmitter, snubber, عدادات, مضخات, محابس, pumps, valves, water supply, sewer, sewage, wastewater, pipelines, irrigation, شبكات المياه, شبكات الصرف, شبكه المياه, اناره, انارة, natural gas, الغاز الطبيعي, شبكه الغاز, اشارات ضوئيه]
+         طبقات الارض, pressure, transmitter, snubber, العدادات, عدادات مياه, عدادات المياه, عدادات كهرباء, عدادات الكهرباء, عدادات ذكيه, عدادات الغاز, مضخات, محابس, pumps, valves, water supply, sewer, sewage, wastewater, pipelines, irrigation, شبكات المياه, شبكات الصرف, شبكه المياه, اناره, انارة, natural gas, الغاز الطبيعي, شبكه الغاز, اشارات ضوئيه]
