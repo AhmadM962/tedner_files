@@ -29,6 +29,7 @@ import html
 import json
 import os
 import re
+import shutil
 import smtplib
 import ssl
 import sys
@@ -134,10 +135,51 @@ def load_yaml(path: Path):
         return yaml.safe_load(f)
 
 
+def _bak(path: Path) -> Path:
+    return path.with_name(path.name + ".bak")
+
+
+def _write_json_atomic(path: Path, data, **kw):
+    """Write to a temp file, then swap it in. A power cut or sleep mid-write
+    leaves the previous file intact instead of a truncated one."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, **kw)
+        f.flush()
+        os.fsync(f.fileno())
+    for attempt in range(5):  # Windows: a scanner or sync tool may hold the file for a moment
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if attempt == 4:
+                raise
+            time.sleep(1)
+
+
 def load_state() -> dict:
-    if STATE_FILE.exists():
-        with open(STATE_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
+    """seen.json; if it is unreadable (truncated by a crash), the previous
+    run's copy seen.json.bak is used. An existing but unreadable state with no
+    usable backup stops the run: starting from empty would silently baseline
+    every source and hide the tenders published meanwhile."""
+    for p in (STATE_FILE, _bak(STATE_FILE)):
+        if not p.exists():
+            continue
+        try:
+            with open(p, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if not isinstance(data, dict):
+                raise ValueError("not a JSON object")
+            if p != STATE_FILE:
+                print(f"[state] !! {STATE_FILE.name} is unreadable - using the previous run's copy {p.name} "
+                      "(tenders first seen in the last run may be e-mailed once more)")
+            return data
+        except Exception as e:  # noqa: BLE001
+            print(f"[state] !! cannot read {p.name}: {str(e)[:120]}")
+    if STATE_FILE.exists() or _bak(STATE_FILE).exists():
+        raise RuntimeError(f"state file {STATE_FILE} is corrupt and there is no usable backup. "
+                           "Restore state/seen.json from git, or delete it to start a new silent baseline.")
     return {}
 
 
@@ -152,14 +194,17 @@ def save_health(results: dict):
     stamp = datetime.now(AMMAN_TZ).strftime("%Y-%m-%d %H:%M")
     for sid, (n, err) in results.items():
         hist[sid] = (hist.get(sid, []) + [[stamp, n, err]])[-HEALTH_RUNS_KEPT:]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(hist, ensure_ascii=False), encoding="utf-8")
+    _write_json_atomic(path, hist)
 
 
 def save_state(state: dict):
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(state, f, ensure_ascii=False, indent=1)
+    if STATE_FILE.exists():
+        try:  # the file we loaded at the start of this run = last known-good state
+            shutil.copy2(STATE_FILE, _bak(STATE_FILE))
+        except OSError as e:
+            print(f"[state] backup not written: {e}")
+    _write_json_atomic(STATE_FILE, state, indent=1)
 
 
 # ----------------------------------------------------------------------------

@@ -42,7 +42,8 @@ CANDIDATES = [
     ("Higher Health Council", "https://hhc.gov.jo/"),
     ("Jordan Post", "https://jordanpost.com.jo/"),
 ]
-ORDER = {"BROKEN": 0, "EMPTY": 1, "DROPPED": 2, "FLAKY": 3, "NEW": 4, "OK": 5, "NO DATA": 6, "DISABLED": 7}
+ORDER = {"BROKEN": 0, "EMPTY": 1, "DROPPED": 2, "FLAKY": 3, "NEW": 4, "UNVERIFIED": 5, "OK": 6, "NO DATA": 7, "DISABLED": 8}
+UNVERIFIED_AFTER = 6  # runs with zero items, ever, before a source is called unverified
 
 
 def classify(runs):
@@ -57,6 +58,10 @@ def classify(runs):
     if len(runs) < 3:
         last = runs[-1]
         return "NEW", (f"{last[1]} items" if last[1] is not None else f"failed: {last[2][:100]}")
+    if len(ok) >= UNVERIFIED_AFTER and not any(ok):
+        # The page answers but SenEye has never read a tender from it. It may simply be empty, or the
+        # reader may not understand its layout - "OK" would hide the second case.
+        return "UNVERIFIED", f"no tender read in any of {len(ok)} runs - open the page once and check it is really empty"
     earlier = [n for n in ok[:-6]] if len(ok) > 6 else []
     last6 = [r[1] for r in runs[-6:]]
     if earlier and statistics.median(earlier) > 0 and len(last6) == 6 and all(n == 0 for n in last6):
@@ -162,7 +167,13 @@ def main():
                         f"<td><small>last with items: {esc(r['last_with_items'] or 'never')}</small></td></tr>")
         html.append("</table>")
     else:
-        html.append("<p>All monitored sources look healthy.</p>")
+        html.append("<p>No monitored source is failing.</p>")
+    unverified = [r for r in rows if r["flag"] == "UNVERIFIED"]
+    if unverified:
+        html.append(f"<h3>Never returned a tender ({len(unverified)})</h3><p><small>These pages answer, but SenEye has not read a "
+                    "single tender from them. Open each once: if it lists tenders, its reader needs fixing.</small></p><ul>")
+        html += [f"<li><a href='{esc(r['url'])}'>{esc(r['source'])}</a> <small>({r['runs']} runs)</small></li>" for r in unverified]
+        html.append("</ul>")
     if probes:
         html.append("<h3>Candidate sites (not yet monitored)</h3><ul>")
         html += [f"<li>{esc(n)} &mdash; {esc(st)} <small>({esc(u)})</small></li>" for n, u, st in probes]
@@ -173,6 +184,9 @@ def main():
     print(f"source health: {counts} | needs a look: {len(attention)} | candidates answering: {len(reachable)}/{len(probes)}")
     for r in attention:
         print(f"  {r['flag']:8} {r['source'][:60]} - {r['detail'][:90]}")
+    for r in rows:
+        if r["flag"] == "UNVERIFIED":
+            print(f"  UNVERIFIED {r['source'][:60]} - never returned a tender ({r['runs']} runs)")
     for n, u, st in probes:
         print(f"  probe: {n} -> {st}")
 

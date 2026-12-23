@@ -38,11 +38,11 @@ solution_areas:
     name: Endpoint protection / antivirus
     partners: [Trellix, Kaspersky, Trend Micro, Ivanti]
     terms: [antivirus, anti-virus, anti virus, مكافحه الفيروسات, مضاد فيروسات, مضاد للفيروسات, الحمايه من الفيروسات,
-            endpoint protection, endpoint security, patch management, اداره التحديثات, حمايه الاجهزه الطرفيه, اداره الاجهزه الطرفيه, نقاط النهايه, epp]
+            endpoint protection, endpoint security, patch management, اداره التحديثات, حمايه الاجهزه الطرفيه, اداره الاجهزه الطرفيه, نقاط النهايه]
   - id: sandbox
     name: IPS / sandboxing
     partners: [Trellix]
-    terms: [sandbox, sandboxing, apt, advanced threat]
+    terms: [sandbox, sandboxing, advanced persistent threat, advanced threat]
   - id: swg
     name: Secure web gateway / email security
     partners: [Trellix, Forcepoint, Barracuda]
@@ -66,11 +66,11 @@ solution_areas:
   - id: backup
     name: Backup and recovery
     partners: [Acronis, Cohesity, Rubrik]
-    terms: [data backup, backup solution, backup system, backup software, backup appliance, backup and recovery, نسخ احتياطي, النسخ الاحتياطي, disaster recovery, التعافي من الكوارث, استعاده البيانات, recovery, replication, veeam, commvault]
+    terms: [tape library, مكتبه اشرطه, data backup, backup solution, backup system, backup software, backup appliance, backup and recovery, نسخ احتياطي, النسخ الاحتياطي, disaster recovery, التعافي من الكوارث, استعاده البيانات, recovery, replication, veeam, commvault]
   - id: awareness
     name: Security awareness
     partners: [KnowBe4]
-    terms: [security awareness, cyber awareness, cybersecurity awareness, التوعيه الامنيه, التوعيه بالامن السيبراني, الامن السيبراني توعيه, توعويه في الامن, التوعيه بالامن, الوعي الامني, رفع الوعي, phishing, التصيد, knowbe4, lms, learning management, نظام اداره التعلم, نظام اداره التعليم, منصه تعليميه, منصه تدريب]
+    terms: [security awareness, cyber awareness, cybersecurity awareness, التوعيه الامنيه, التوعيه بالامن السيبراني, الامن السيبراني توعيه, توعويه في الامن, التوعيه بالامن, الوعي الامني, رفع الوعي, phishing, التصيد, knowbe4, learning management, نظام اداره التعلم, نظام اداره التعليم, منصه تعليميه, منصه تدريب]
   - id: servers
     name: Servers and storage
     partners: [HPE, Lenovo, VMware]
@@ -126,7 +126,7 @@ partners:
   Akamai: [akamai]
   Riverbed: [riverbed, steelhead]
   EfficientIP: ["efficient ?ip"]
-  Thales: [thales, ciphertrust, safenet, "luna (hsm|network)"]
+  Thales: ["thales.{0,40}(hsm|luna|cipher|encrypt|key manage|payshield)", ciphertrust, safenet, "luna (hsm|network)", payshield]
   LogRhythm: ["log ?rhythm"]
   Ostorlab: [ostorlab]
   Group-IB: ["group-?ib"]
@@ -179,7 +179,8 @@ other_brands:
 infra_general: [network, شبكه, شبكات, infrastructure, بنيه تحتيه, البنيه التحتيه, data cent, مركز بيانات,
                 مركز البيانات, داتا سنتر, virtualiz, افتراضي, cloud, سحابي, سحابيه, الحوسبه السحابيه, licen, رخص,
                 ترخيص, تراخيص, cyber, سيبراني, السيبراني, امن المعلومات, حمايه المعلومات, it security,
-                اتصال البيانات, mpls, sd-wan, internet, انترنت, ربط الفروع, ربط المواقع, ups, مزود طاقه غير منقطع]
+                اتصال البيانات, mpls, sd-wan, internet, انترنت, ربط الفروع, ربط المواقع, ups, مزود طاقه غير منقطع,
+                voip, ip telephony, ip pbx]
 
 # Work Seniors IT does with a partner when it is part of an in-scope tender.
 # Never lowers the fit; adds a "partner needed" note.
@@ -188,13 +189,24 @@ partner_work:
   server room / civil: [غرفه الخوادم, غرف الخوادم, server room, اعمال مدنيه, انشائيه, تكييف, raised floor, ارضيات مرفوعه, اطفاء, حريق]
   power: [ups, مولد, مزود طاقه, كهرباء]
 
+# Look-alike phrases: removed from the text before matching, so the IT word inside them
+# cannot trigger a solution area ("regulatory sandbox" is not a sandbox appliance).
+not_what_it_seems: [regulatory sandbox, hdmi switch, kvm switch, pressure switch, float switch, limit switch, light switch,
+                    وحدات تخزين معدنيه, وحده تخزين معدنيه, رفوف ووحدات تخزين, وحدات تخزين للمستودعات, اختراق طبقات,
+                    penetration measurement, penetration rate, market penetration, شبكه ري, شبكات ري, شبكه الري, شبكات الري,
+                    recovery pump, water recovery, cost recovery, recovery room, غرفه الافاقه]
+
+# Brands that also make PCs and printers. Naming one of them on a tender that is only about
+# end-user devices does not make it infrastructure.
+pc_brands: [Lenovo (PCs), Dell, Microsoft]
+
 # Soft out of scope: only decides when NO in-scope signal exists.
 out_of_scope:
   end-user devices: [حاسوب شخصي, حواسيب شخصيه, اجهزه حاسوب, اجهزه الحاسوب, حاسوب مكتبي, حاسوب محمول, حواسيب, لابتوب, لاب توب, laptop, notebook, desktop, pc, pcs, mini computer, كمبيوتر شخصي, تابلت, شاشات عرض, شاشات تفاعليه]
   printing: [طابعه, طابعات, printer, احبار, حبر طابعات, toner, ماسح ضوئي, ماسحات ضوئيه, document scanner, اله تصوير, الات تصوير, تصوير مستندات, photocopier]
   cctv: [كاميرات, كاميرا, cctv, مراقبه تلفزيونيه, nvr, dvr]
   software development: [تطوير نظام, تطوير برمجيات, تطوير تطبيق, تطوير موقع, برمجه نظام, website development, تطوير الموقع الالكتروني, mobile app, تطبيق الهاتف, erp, crm]
-  telecom services: [خطوط اتصال, خطوط الاتصال, خطوط ربط, خطوط الربط, خطوط انترنت, اشتراك انترنت, خدمه الانترنت, خدمات الاتصالات, sim]
+  telecom services: [خطوط اتصال, خطوط الاتصال, خطوط ربط, خطوط الربط, خطوط انترنت, اشتراك انترنت, خدمه الانترنت, بخدمه الانترنت, سعات انترنت, خدمات الاتصالات, sim]
 
 # Words that mean the tender is not IT even if an IT word appears
 # (e.g. "fire alarm system" contains "system"). Only applied when the tender

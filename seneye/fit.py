@@ -20,6 +20,13 @@ Rules (in-scope always wins):
   4. Else                                                -> non_it
 Out-of-scope and partner-work words on an in-scope tender never lower it; they
 become notes ("also includes: PCs", "partner needed: cabling").
+
+Precision rules added after the Dec 2026 review (measured on seneye/review/classifier_sample_labelled.csv):
+  * look-alike phrases in profile.yaml (not_what_it_seems) are removed before matching;
+  * a PC/printer purchase that names a PC brand (pc_brands) stays peripheral;
+  * classify(..., awarded=True): a tender whose only IT signal was a telecom-service or
+    software word, or its JONEPS category, drops to peripheral once the award lines show
+    no solution area and no infrastructure brand. While it is open it stays adjacent.
 """
 import re
 from dataclasses import dataclass, field
@@ -79,15 +86,19 @@ class Fit:
         self.pwork = {k: [_term_rx(t) for t in v] for k, v in p["partner_work"].items()}
         self.out = {k: [_term_rx(t) for t in v] for k, v in p["out_of_scope"].items()}
         self.non_it = [_term_rx(t) for t in p["non_it"]]
+        self.lookalikes = [normalize(t) for t in p.get("not_what_it_seems", [])]
+        self.pc_brands = set(p.get("pc_brands", []))
 
     @staticmethod
     def _any(rxs, t):
         return any(rx.search(t) for rx in rxs)
 
-    def classify(self, title, title_en="", subtype="", extra="", tender_type=""):
+    def classify(self, title, title_en="", subtype="", extra="", tender_type="", awarded=False):
         if "ادويه" in normalize(tender_type):  # medicines are never IT
             return FitResult("non_it", 0, reason="medicines tender")
         t = normalize(f"{title} {title_en} {extra}")
+        for phrase in self.lookalikes:
+            t = t.replace(phrase, " ")
         areas = [name for name, _own, _hp, rxs in self.areas if self._any(rxs, t)]
         pb = [b for b, rxs in self.partners.items() if self._any(rxs, t)]
         ob = [b for b, rxs in self.others.items() if self._any(rxs, t)]
@@ -116,7 +127,22 @@ class Fit:
                 score -= 10
                 why += f" (client brand not in portfolio: {', '.join(ob[:3])})"
             return FitResult("core", score, areas, pb, ob, pw, out, why)
-        if (ob or general or any(c in sub for c in IT_SUBTYPES_ADJ)) and not (non_it and not ob):
+        devices_only = any(k in out for k in ("end-user devices", "printing"))  # the TITLE says PCs/printers; the JONEPS category alone is not enough
+        if ob and set(ob) <= self.pc_brands and devices_only and not general:
+            ob_infra = []  # a PC/printer purchase that names its brand is still a PC/printer purchase
+        else:
+            ob_infra = ob
+        if (ob_infra or general or any(c in sub for c in IT_SUBTYPES_ADJ)) and not (non_it and not ob):
+            # Soft out-of-scope: an open tender with a weak IT signal stays "adjacent" (worth a look).
+            # Once it is awarded and the award lines still show no solution area and no
+            # infrastructure brand, it was what it looked like: a telecom-service or software
+            # contract, or something filed under an IT category on JONEPS. It then stops counting.
+            service_only = not ob_infra and any(k in out for k in ("telecom services", "software development"))
+            category_only = not ob_infra and not general
+            if awarded and (service_only or category_only):
+                what = ", ".join(k for k in out if k in ("telecom services", "software development")) or "IT category only"
+                return FitResult("peripheral", 15, areas, pb, ob, pw, out,
+                                 f"out-of-scope IT, confirmed by the award: {what}")
             score = 55 if ob else 45
             why = f"IT infrastructure/cyber{': ' + ', '.join(ob[:3]) if ob else ''}"
             if out:

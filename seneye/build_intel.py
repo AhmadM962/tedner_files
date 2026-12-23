@@ -111,7 +111,7 @@ def main():
     rows = []
     for r in hv.itertuples():
         fr = fit.classify(r.title, r.title_en, r.sub_tender_type, extra=products.get(r.tender_no, ""),
-                          tender_type=r.tender_type)
+                          tender_type=r.tender_type, awarded=r.tender_no in products)
         if fr.tier == "non_it":
             continue
         code, name = split_entity(r.requesting_entity)

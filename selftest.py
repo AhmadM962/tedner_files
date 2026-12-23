@@ -9,7 +9,9 @@ and text normalization. Prints PASS/FAIL per check and exits non-zero on
 failure, so you can also run it in CI.
 """
 
+import contextlib
 import http.server
+import io
 import os
 import socketserver
 import subprocess
@@ -279,11 +281,92 @@ def main():
     sys.path.insert(0, str(Path(m.__file__).resolve().parent / "seneye"))
     import source_health as _sh
     check("Source health: 3 failed runs in a row are flagged BROKEN, a quiet site is not",
-          _sh.classify(_h["dead_site"])[0] == "BROKEN" and _sh.classify([["t", 0, ""]] * 8)[0] == "OK")
+          _sh.classify(_h["dead_site"])[0] == "BROKEN" and _sh.classify([["t", 0, ""]] * 8)[0] != "BROKEN")
+    check("Source health: a source that never returned a tender is UNVERIFIED, not OK",
+          _sh.classify([["t", 0, ""]] * 8)[0] == "UNVERIFIED" and _sh.classify([["t", 0, ""]] * 7 + [["t", 2, ""]])[0] == "OK"
+          and _sh.classify([["t", 3, ""]] * 8)[0] == "OK")
+
+    # ---- state file survives a crash mid-write (review, Dec 2026) ----
+    _old_state = m.STATE_FILE
+    m.STATE_FILE = Path(_tf.mkdtemp()) / "seen.json"
+    try:
+        m.save_state({"s1": {"a": "2026-12-01"}})
+        m.save_state({"s1": {"a": "2026-12-01", "b": "2026-12-02"}})
+        _bakf = m.STATE_FILE.with_name("seen.json.bak")
+        check("State: saved atomically, previous run kept as seen.json.bak",
+              m.load_state() == {"s1": {"a": "2026-12-01", "b": "2026-12-02"}} and _bakf.exists()
+              and _json.loads(_bakf.read_text(encoding="utf-8")) == {"s1": {"a": "2026-12-01"}}
+              and not m.STATE_FILE.with_name("seen.json.tmp").exists())
+        m.STATE_FILE.write_text('{"s1": {"a": "2026-12-0', encoding="utf-8")   # truncated, as after a power cut
+        with contextlib.redirect_stdout(io.StringIO()):
+            _rec = m.load_state()
+        check("State: a truncated seen.json falls back to the backup (no silent re-baseline)",
+              _rec == {"s1": {"a": "2026-12-01"}})
+        _bakf.write_text("", encoding="utf-8")
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                m.load_state()
+            _raised = False
+        except RuntimeError:
+            _raised = True
+        check("State: corrupt state with no usable backup stops the run instead of starting empty", _raised)
+    finally:
+        m.STATE_FILE = _old_state
+
+    # ---- dashboard logic (fit rules, pipeline matching). Reported, but a failure here never stops
+    #      the daily monitor: editing profile.yaml must not be able to switch the alerts off. ----
+    _core_n = len(results)
+    try:
+        # ---- portfolio fit (seneye/fit.py): cases from the Dec 2026 review ----
+        from fit import Fit as _Fit
+        _f = _Fit()
+        _tier = lambda *a, **k: _f.classify(*a, **k).tier
+        _in = ("core", "adjacent")
+        check("Fit: firewall renewal on a partner brand is core",
+              _tier("شراء تجديد رخص الحماية الخاصة باجهزة الحماية FIRE WALL من نوع PALO ALTO PA-3220") == "core")
+        check("Fit: look-alikes are not IT (regulatory sandbox, metal storage units, HDMI switch, EPP- tender number)",
+              _tier("Telecommunications & Postal Regulatory Sandbox") not in _in
+              and _tier("وحدات تخزين معدنية / مستشفى الاميرة بسمة الجديد") not in _in
+              and _tier("Supply of HDMI SWITCH") not in _in
+              and _tier("قرار اللجنة الفنية للعطاء رقم EPP-CCP-01/2023") not in _in)
+        check("Fit: award-line text cannot turn radar or printer ink into core (Thales, toner code LMS)",
+              _tier("توريد وتركيب وتشغيل نظام راداري DME TO DME", extra="Thales انظمة مراقبة رادارية", awarded=True) not in _in
+              and _tier("شراء أحبار ودرمات للطابعات والفاكسات والات التصوير", extra="ORINK TONER Brother LMS 5340", awarded=True) not in _in
+              and _tier("HSM Upgrade", extra="Thales Luna HSM") == "core")
+        check("Fit: PCs stay out of scope even when the brand is named; an AI server from Dell stays in",
+              _tier("Mini Computer", subtype="EP0124", extra="Lenovo ThinkCentre M90q Gen 6", awarded=True) == "peripheral"
+              and _tier("Designing, Delivering, and Commissioning of AI-Enabled Computing Solution", subtype="EP0124",
+                        extra="Dell & NVIDIA", awarded=True) in _in)
+        check("Fit: an internet-service tender stays visible while open, counts only if the award shows network kit",
+              _tier("إيصال خدمة الانترنت للغرف الصفية") == "adjacent"
+              and _tier("إيصال خدمة الانترنت للغرف الصفية", extra="Huawei Access Point Access Switches 24 ports PoE", awarded=True) == "core"
+              and _tier("تزويد الجامعات الأردنية الرسمية بخدمة الانترنت والربط بين المواقع", extra="Orange Internet service", awarded=True) == "peripheral")
+        check("Fit: tape library is backup (core); VoIP stays adjacent",
+              _tier("عطاء توريد وتركيب وتشغيل Tape Library") == "core"
+              and _tier("توريد و تشغيل نظام (Central VoIP PBX) مع حلول مركز اتصال متكامل", awarded=True) == "adjacent")
+
+        # ---- pipeline: last year's renewal tender must not hide next year's planned renewal ----
+        import build_pipeline as _bp
+        from datetime import date as _d
+        check("Pipeline: FY2027 plan published 24 Nov 2026 only matches tenders from that day on",
+              _bp.match_window_start(2027, _d(2026, 11, 24), _d(2026, 11, 24)) == _d(2026, 11, 24)
+              and _bp.match_window_start(2027, _d(2026, 11, 24), _d(2027, 4, 1)) == _d(2026, 11, 24)
+              and _bp.match_window_start(2027, None, None) == _d(2027, 1, 1))
+        check("Pipeline: plan published late in its own year matches from 1 January; never before 1 July of the year before",
+              _bp.match_window_start(2026, _d(2026, 3, 10), None) == _d(2026, 1, 1)
+              and _bp.match_window_start(2026, _d(2025, 2, 1), _d(2025, 1, 5)) == _d(2025, 7, 1)
+              and _bp.match_window_start(0) == _d(2000, 1, 1))
+    except Exception as e:  # noqa: BLE001
+        check("Dashboard checks could not run", False, repr(e)[:160])
+    advisory = results[_core_n:]
+    del results[_core_n:]
 
     httpd.shutdown()
     failed = [n for n, ok in results if not ok]
+    adv_failed = [n for n, ok in advisory if not ok]
     print(f"\n{'='*50}\n{'ALL ' + str(len(results)) + ' CHECKS PASSED ✅' if not failed else 'FAILED: ' + ', '.join(failed) + ' ❌'}")
+    print(f"dashboard checks: {len(advisory) - len(adv_failed)} of {len(advisory)} passed"
+          + ("" if not adv_failed else " - NEEDS A LOOK (the monitor still runs): " + "; ".join(adv_failed)))
     sys.exit(1 if failed else 0)
 
 

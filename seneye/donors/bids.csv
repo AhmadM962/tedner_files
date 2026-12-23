@@ -1,7 +1,4 @@
 ﻿notice_id,published,title,project_id,entity_code,fit,bidder,result,country,currency,bid_price,evaluated_price,signed_price
-OP00486683,2026-12-10,Supply and Installation of IT Equipment for the Training and Exam Rooms at MOSD,P512635,280100000,non_it,DATA CENTER TECHNOLOGIES,won,Jordan,JOD,72873.52,72873.520,64616.46
-OP00486683,2026-12-10,Supply and Installation of IT Equipment for the Training and Exam Rooms at MOSD,P512635,280100000,non_it,BASIS TELECOMMUNICATION SERVICES,lost,Jordan,JOD,74235.360,74235.360,
-OP00486683,2026-12-10,Supply and Installation of IT Equipment for the Training and Exam Rooms at MOSD,P512635,280100000,non_it,AL AHLIA COMPUTER CO OPTIMIZA,lost,Jordan,JOD,49404.400,49404.400,
 OP00478974,2026-11-03,Supply and Installation of Furniture for the Training and Exam Rooms at MOSD,P512635,280100000,non_it,ADVANCED PROJECT SUPPLIES CO,won,Jordan,JOD,19158.56,18998.56,19158.560
 OP00478974,2026-11-03,Supply and Installation of Furniture for the Training and Exam Rooms at MOSD,P512635,280100000,non_it,MIX OFFICE FURNITURE,lost,Jordan,JOD,26152.600,26152.600,
 OP00478974,2026-11-03,Supply and Installation of Furniture for the Training and Exam Rooms at MOSD,P512635,280100000,non_it,AL-SHYOUKHI WOOD INDUSTRIES ESTABLISHMENT,rejected,Jordan,JOD,44750.000,44750.000,
@@ -467,7 +464,7 @@ OP00287106,2024-04-30,Supply Polyurethane foam alternative material,P127702,2401
 OP00287106,2024-04-30,Supply Polyurethane foam alternative material,P127702,240100000,non_it,HOOR FOR PAPER CUPS,rejected,Jordan,,,,
 OP00287207,2024-04-30,"Roads opening,maintenance and sphalt mixes Alameer Hussein-3",P147689,312000000,non_it,MASAFAT CO. FOR CONSTRUCTION,won,Jordan,JOD,,159890.814,159890.814
 OP00287207,2024-04-30,"Roads opening,maintenance and sphalt mixes Alameer Hussein-3",P147689,312000000,non_it,AL TOROQ AL HADETHA LA ALMWQAWALAT,lost,Jordan,JOD,,179700.000,
-OP00284625,2024-04-17,HSM Upgrade (Hardware Security Module Upgrade),P170669,320100000,non_it,SHERKAT ALMANHAL LA HEMAYAT W DA'AM AL MA'ALOMAT ALTEQANIYAH,won,Jordan,JOD,97581.15,97581.15,97581.15
+OP00284625,2024-04-17,HSM Upgrade (Hardware Security Module Upgrade),P170669,320100000,core,SHERKAT ALMANHAL LA HEMAYAT W DA'AM AL MA'ALOMAT ALTEQANIYAH,won,Jordan,JOD,97581.15,97581.15,97581.15
 OP00284494,2024-04-16,Net Backup Licenses Expansion,P170669,320100000,adjacent,SHERKAT ISNAD LE TECHNOLOGIA ALMAALOMAT,won,Jordan,JOD,,55332.000,55332.000
 OP00284494,2024-04-16,Net Backup Licenses Expansion,P170669,320100000,adjacent,FUTURE TECHNOLOGY,lost,Jordan,JOD,,58116.000,
 OP00284494,2024-04-16,Net Backup Licenses Expansion,P170669,320100000,adjacent,SPECIALIZED TECHNICAL SERVICES(STS),lost,Jordan,JOD,,55645.000,

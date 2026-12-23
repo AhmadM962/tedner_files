@@ -76,6 +76,26 @@ def day(s):
     return None
 
 
+def match_window_start(fy, plan_published=None, request_date=None):
+    """Earliest publication date a tender may have to count as the purchase of a plan item.
+
+    A plan for fiscal year FY is carried out in FY (or shortly before it, once the plan is out).
+    Yearly renewals look the same every year, so a wider window matches the FY2027 item
+    "renew firewall licences" to the tender that renewed them in summer 2026 and hides the
+    2027 opportunity as "tendered". Rule: from 1 January of FY, or from the day the plan was
+    published / the item's request date when those are earlier - never before 1 July of the
+    year before.
+    """
+    if not fy:
+        return date(2000, 1, 1)
+    start = date(fy, 1, 1)
+    if plan_published and plan_published < start:
+        start = plan_published
+    if request_date and request_date < start:
+        start = request_date
+    return max(start, date(fy - 1, 7, 1))
+
+
 def main():
     fit = Fit()
     accounts = {a["entity_code"]: a for a in read(HERE / "accounts.csv")}
@@ -110,7 +130,7 @@ def main():
     out = []
     for i in items:
         fy = int(i["fiscal_year"] or 0)
-        since = date(fy - 1, 7, 1) if fy else date(2000, 1, 1)
+        since = match_window_start(fy, day(plans.get(i["plan_no"], {}).get("published", "")), day(i["request_date"]))
         cands = by_code.get(i["entity_code"], []) or by_name.get(normalize(i["entity_name"]), [])
         iw = words(i["item"] + " " + re.sub(r"^\[\d+\]\s*", "", i["classification"]))
         iareas = set(filter(None, i["areas"].split(" | ")))

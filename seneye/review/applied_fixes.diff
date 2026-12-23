@@ -1,0 +1,539 @@
+--- /sessions/rcw-01t6exqheqpoyxaesdgbrdqx/work/orig/monitor.py	2026-12-23 21:57:05.117884760 +0000
++++ monitor.py	2026-12-23 21:58:21.152979800 +0000
+@@ -29,6 +29,7 @@
+ import json
+ import os
+ import re
++import shutil
+ import smtplib
+ import ssl
+ import sys
+@@ -134,10 +135,51 @@
+         return yaml.safe_load(f)
+ 
+ 
++def _bak(path: Path) -> Path:
++    return path.with_name(path.name + ".bak")
++
++
++def _write_json_atomic(path: Path, data, **kw):
++    """Write to a temp file, then swap it in. A power cut or sleep mid-write
++    leaves the previous file intact instead of a truncated one."""
++    path.parent.mkdir(parents=True, exist_ok=True)
++    tmp = path.with_name(path.name + ".tmp")
++    with open(tmp, "w", encoding="utf-8") as f:
++        json.dump(data, f, ensure_ascii=False, **kw)
++        f.flush()
++        os.fsync(f.fileno())
++    for attempt in range(5):  # Windows: a scanner or sync tool may hold the file for a moment
++        try:
++            os.replace(tmp, path)
++            return
++        except PermissionError:
++            if attempt == 4:
++                raise
++            time.sleep(1)
++
++
+ def load_state() -> dict:
+-    if STATE_FILE.exists():
+-        with open(STATE_FILE, "r", encoding="utf-8") as f:
+-            return json.load(f)
++    """seen.json; if it is unreadable (truncated by a crash), the previous
++    run's copy seen.json.bak is used. An existing but unreadable state with no
++    usable backup stops the run: starting from empty would silently baseline
++    every source and hide the tenders published meanwhile."""
++    for p in (STATE_FILE, _bak(STATE_FILE)):
++        if not p.exists():
++            continue
++        try:
++            with open(p, "r", encoding="utf-8") as f:
++                data = json.load(f)
++            if not isinstance(data, dict):
++                raise ValueError("not a JSON object")
++            if p != STATE_FILE:
++                print(f"[state] !! {STATE_FILE.name} is unreadable - using the previous run's copy {p.name} "
++                      "(tenders first seen in the last run may be e-mailed once more)")
++            return data
++        except Exception as e:  # noqa: BLE001
++            print(f"[state] !! cannot read {p.name}: {str(e)[:120]}")
++    if STATE_FILE.exists() or _bak(STATE_FILE).exists():
++        raise RuntimeError(f"state file {STATE_FILE} is corrupt and there is no usable backup. "
++                           "Restore state/seen.json from git, or delete it to start a new silent baseline.")
+     return {}
+ 
+ 
+@@ -152,14 +194,17 @@
+     stamp = datetime.now(AMMAN_TZ).strftime("%Y-%m-%d %H:%M")
+     for sid, (n, err) in results.items():
+         hist[sid] = (hist.get(sid, []) + [[stamp, n, err]])[-HEALTH_RUNS_KEPT:]
+-    path.parent.mkdir(parents=True, exist_ok=True)
+-    path.write_text(json.dumps(hist, ensure_ascii=False), encoding="utf-8")
++    _write_json_atomic(path, hist)
+ 
+ 
+ def save_state(state: dict):
+     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+-    with open(STATE_FILE, "w", encoding="utf-8") as f:
+-        json.dump(state, f, ensure_ascii=False, indent=1)
++    if STATE_FILE.exists():
++        try:  # the file we loaded at the start of this run = last known-good state
++            shutil.copy2(STATE_FILE, _bak(STATE_FILE))
++        except OSError as e:
++            print(f"[state] backup not written: {e}")
++    _write_json_atomic(STATE_FILE, state, indent=1)
+ 
+ 
+ # ----------------------------------------------------------------------------
+--- /sessions/rcw-01t6exqheqpoyxaesdgbrdqx/work/orig/selftest.py	2026-12-23 21:57:05.123884759 +0000
++++ selftest.py	2026-12-23 22:11:16.303218800 +0000
+@@ -9,7 +9,9 @@
+ failure, so you can also run it in CI.
+ """
+ 
++import contextlib
+ import http.server
++import io
+ import os
+ import socketserver
+ import subprocess
+@@ -279,11 +281,92 @@
+     sys.path.insert(0, str(Path(m.__file__).resolve().parent / "seneye"))
+     import source_health as _sh
+     check("Source health: 3 failed runs in a row are flagged BROKEN, a quiet site is not",
+-          _sh.classify(_h["dead_site"])[0] == "BROKEN" and _sh.classify([["t", 0, ""]] * 8)[0] == "OK")
++          _sh.classify(_h["dead_site"])[0] == "BROKEN" and _sh.classify([["t", 0, ""]] * 8)[0] != "BROKEN")
++    check("Source health: a source that never returned a tender is UNVERIFIED, not OK",
++          _sh.classify([["t", 0, ""]] * 8)[0] == "UNVERIFIED" and _sh.classify([["t", 0, ""]] * 7 + [["t", 2, ""]])[0] == "OK"
++          and _sh.classify([["t", 3, ""]] * 8)[0] == "OK")
++
++    # ---- state file survives a crash mid-write (review, Dec 2026) ----
++    _old_state = m.STATE_FILE
++    m.STATE_FILE = Path(_tf.mkdtemp()) / "seen.json"
++    try:
++        m.save_state({"s1": {"a": "2026-12-01"}})
++        m.save_state({"s1": {"a": "2026-12-01", "b": "2026-12-02"}})
++        _bakf = m.STATE_FILE.with_name("seen.json.bak")
++        check("State: saved atomically, previous run kept as seen.json.bak",
++              m.load_state() == {"s1": {"a": "2026-12-01", "b": "2026-12-02"}} and _bakf.exists()
++              and _json.loads(_bakf.read_text(encoding="utf-8")) == {"s1": {"a": "2026-12-01"}}
++              and not m.STATE_FILE.with_name("seen.json.tmp").exists())
++        m.STATE_FILE.write_text('{"s1": {"a": "2026-12-0', encoding="utf-8")   # truncated, as after a power cut
++        with contextlib.redirect_stdout(io.StringIO()):
++            _rec = m.load_state()
++        check("State: a truncated seen.json falls back to the backup (no silent re-baseline)",
++              _rec == {"s1": {"a": "2026-12-01"}})
++        _bakf.write_text("", encoding="utf-8")
++        try:
++            with contextlib.redirect_stdout(io.StringIO()):
++                m.load_state()
++            _raised = False
++        except RuntimeError:
++            _raised = True
++        check("State: corrupt state with no usable backup stops the run instead of starting empty", _raised)
++    finally:
++        m.STATE_FILE = _old_state
++
++    # ---- dashboard logic (fit rules, pipeline matching). Reported, but a failure here never stops
++    #      the daily monitor: editing profile.yaml must not be able to switch the alerts off. ----
++    _core_n = len(results)
++    try:
++        # ---- portfolio fit (seneye/fit.py): cases from the Dec 2026 review ----
++        from fit import Fit as _Fit
++        _f = _Fit()
++        _tier = lambda *a, **k: _f.classify(*a, **k).tier
++        _in = ("core", "adjacent")
++        check("Fit: firewall renewal on a partner brand is core",
++              _tier("شراء تجديد رخص الحماية الخاصة باجهزة الحماية FIRE WALL من نوع PALO ALTO PA-3220") == "core")
++        check("Fit: look-alikes are not IT (regulatory sandbox, metal storage units, HDMI switch, EPP- tender number)",
++              _tier("Telecommunications & Postal Regulatory Sandbox") not in _in
++              and _tier("وحدات تخزين معدنية / مستشفى الاميرة بسمة الجديد") not in _in
++              and _tier("Supply of HDMI SWITCH") not in _in
++              and _tier("قرار اللجنة الفنية للعطاء رقم EPP-CCP-01/2023") not in _in)
++        check("Fit: award-line text cannot turn radar or printer ink into core (Thales, toner code LMS)",
++              _tier("توريد وتركيب وتشغيل نظام راداري DME TO DME", extra="Thales انظمة مراقبة رادارية", awarded=True) not in _in
++              and _tier("شراء أحبار ودرمات للطابعات والفاكسات والات التصوير", extra="ORINK TONER Brother LMS 5340", awarded=True) not in _in
++              and _tier("HSM Upgrade", extra="Thales Luna HSM") == "core")
++        check("Fit: PCs stay out of scope even when the brand is named; an AI server from Dell stays in",
++              _tier("Mini Computer", subtype="EP0124", extra="Lenovo ThinkCentre M90q Gen 6", awarded=True) == "peripheral"
++              and _tier("Designing, Delivering, and Commissioning of AI-Enabled Computing Solution", subtype="EP0124",
++                        extra="Dell & NVIDIA", awarded=True) in _in)
++        check("Fit: an internet-service tender stays visible while open, counts only if the award shows network kit",
++              _tier("إيصال خدمة الانترنت للغرف الصفية") == "adjacent"
++              and _tier("إيصال خدمة الانترنت للغرف الصفية", extra="Huawei Access Point Access Switches 24 ports PoE", awarded=True) == "core"
++              and _tier("تزويد الجامعات الأردنية الرسمية بخدمة الانترنت والربط بين المواقع", extra="Orange Internet service", awarded=True) == "peripheral")
++        check("Fit: tape library is backup (core); VoIP stays adjacent",
++              _tier("عطاء توريد وتركيب وتشغيل Tape Library") == "core"
++              and _tier("توريد و تشغيل نظام (Central VoIP PBX) مع حلول مركز اتصال متكامل", awarded=True) == "adjacent")
++
++        # ---- pipeline: last year's renewal tender must not hide next year's planned renewal ----
++        import build_pipeline as _bp
++        from datetime import date as _d
++        check("Pipeline: FY2027 plan published 24 Nov 2026 only matches tenders from that day on",
++              _bp.match_window_start(2027, _d(2026, 11, 24), _d(2026, 11, 24)) == _d(2026, 11, 24)
++              and _bp.match_window_start(2027, _d(2026, 11, 24), _d(2027, 4, 1)) == _d(2026, 11, 24)
++              and _bp.match_window_start(2027, None, None) == _d(2027, 1, 1))
++        check("Pipeline: plan published late in its own year matches from 1 January; never before 1 July of the year before",
++              _bp.match_window_start(2026, _d(2026, 3, 10), None) == _d(2026, 1, 1)
++              and _bp.match_window_start(2026, _d(2025, 2, 1), _d(2025, 1, 5)) == _d(2025, 7, 1)
++              and _bp.match_window_start(0) == _d(2000, 1, 1))
++    except Exception as e:  # noqa: BLE001
++        check("Dashboard checks could not run", False, repr(e)[:160])
++    advisory = results[_core_n:]
++    del results[_core_n:]
+ 
+     httpd.shutdown()
+     failed = [n for n, ok in results if not ok]
++    adv_failed = [n for n, ok in advisory if not ok]
+     print(f"\n{'='*50}\n{'ALL ' + str(len(results)) + ' CHECKS PASSED ✅' if not failed else 'FAILED: ' + ', '.join(failed) + ' ❌'}")
++    print(f"dashboard checks: {len(advisory) - len(adv_failed)} of {len(advisory)} passed"
++          + ("" if not adv_failed else " - NEEDS A LOOK (the monitor still runs): " + "; ".join(adv_failed)))
+     sys.exit(1 if failed else 0)
+ 
+ 
+--- /sessions/rcw-01t6exqheqpoyxaesdgbrdqx/work/orig/.gitignore	2026-12-23 21:57:05.140884758 +0000
++++ .gitignore	2026-12-23 21:57:33.925772300 +0000
+@@ -10,7 +10,7 @@
+ venv/
+ .venv/
+ __pycache__/
+-*.pyc
++*.pyc
+ logs/
+ 
+ # phase 3 caches (re-downloadable)
+@@ -22,3 +22,5 @@
+ state/health.json
+ seneye/health/
+ seneye/seniorsit/
++state/*.bak
++state/*.tmp
+--- /sessions/rcw-01t6exqheqpoyxaesdgbrdqx/work/orig/source_health.py	2026-12-23 21:57:05.129884759 +0000
++++ seneye/source_health.py	2026-12-23 21:57:33.872587400 +0000
+@@ -42,7 +42,8 @@
+     ("Higher Health Council", "https://hhc.gov.jo/"),
+     ("Jordan Post", "https://jordanpost.com.jo/"),
+ ]
+-ORDER = {"BROKEN": 0, "EMPTY": 1, "DROPPED": 2, "FLAKY": 3, "NEW": 4, "OK": 5, "NO DATA": 6, "DISABLED": 7}
++ORDER = {"BROKEN": 0, "EMPTY": 1, "DROPPED": 2, "FLAKY": 3, "NEW": 4, "UNVERIFIED": 5, "OK": 6, "NO DATA": 7, "DISABLED": 8}
++UNVERIFIED_AFTER = 6  # runs with zero items, ever, before a source is called unverified
+ 
+ 
+ def classify(runs):
+@@ -57,6 +58,10 @@
+     if len(runs) < 3:
+         last = runs[-1]
+         return "NEW", (f"{last[1]} items" if last[1] is not None else f"failed: {last[2][:100]}")
++    if len(ok) >= UNVERIFIED_AFTER and not any(ok):
++        # The page answers but SenEye has never read a tender from it. It may simply be empty, or the
++        # reader may not understand its layout - "OK" would hide the second case.
++        return "UNVERIFIED", f"no tender read in any of {len(ok)} runs - open the page once and check it is really empty"
+     earlier = [n for n in ok[:-6]] if len(ok) > 6 else []
+     last6 = [r[1] for r in runs[-6:]]
+     if earlier and statistics.median(earlier) > 0 and len(last6) == 6 and all(n == 0 for n in last6):
+@@ -162,7 +167,13 @@
+                         f"<td><small>last with items: {esc(r['last_with_items'] or 'never')}</small></td></tr>")
+         html.append("</table>")
+     else:
+-        html.append("<p>All monitored sources look healthy.</p>")
++        html.append("<p>No monitored source is failing.</p>")
++    unverified = [r for r in rows if r["flag"] == "UNVERIFIED"]
++    if unverified:
++        html.append(f"<h3>Never returned a tender ({len(unverified)})</h3><p><small>These pages answer, but SenEye has not read a "
++                    "single tender from them. Open each once: if it lists tenders, its reader needs fixing.</small></p><ul>")
++        html += [f"<li><a href='{esc(r['url'])}'>{esc(r['source'])}</a> <small>({r['runs']} runs)</small></li>" for r in unverified]
++        html.append("</ul>")
+     if probes:
+         html.append("<h3>Candidate sites (not yet monitored)</h3><ul>")
+         html += [f"<li>{esc(n)} &mdash; {esc(st)} <small>({esc(u)})</small></li>" for n, u, st in probes]
+@@ -173,6 +184,9 @@
+     print(f"source health: {counts} | needs a look: {len(attention)} | candidates answering: {len(reachable)}/{len(probes)}")
+     for r in attention:
+         print(f"  {r['flag']:8} {r['source'][:60]} - {r['detail'][:90]}")
++    for r in rows:
++        if r["flag"] == "UNVERIFIED":
++            print(f"  UNVERIFIED {r['source'][:60]} - never returned a tender ({r['runs']} runs)")
+     for n, u, st in probes:
+         print(f"  probe: {n} -> {st}")
+ 
+--- /sessions/rcw-01t6exqheqpoyxaesdgbrdqx/work/orig/build_pipeline.py	2026-12-23 21:57:05.134884759 +0000
++++ seneye/build_pipeline.py	2026-12-23 21:58:02.807260700 +0000
+@@ -76,6 +76,26 @@
+     return None
+ 
+ 
++def match_window_start(fy, plan_published=None, request_date=None):
++    """Earliest publication date a tender may have to count as the purchase of a plan item.
++
++    A plan for fiscal year FY is carried out in FY (or shortly before it, once the plan is out).
++    Yearly renewals look the same every year, so a wider window matches the FY2027 item
++    "renew firewall licences" to the tender that renewed them in summer 2026 and hides the
++    2027 opportunity as "tendered". Rule: from 1 January of FY, or from the day the plan was
++    published / the item's request date when those are earlier - never before 1 July of the
++    year before.
++    """
++    if not fy:
++        return date(2000, 1, 1)
++    start = date(fy, 1, 1)
++    if plan_published and plan_published < start:
++        start = plan_published
++    if request_date and request_date < start:
++        start = request_date
++    return max(start, date(fy - 1, 7, 1))
++
++
+ def main():
+     fit = Fit()
+     accounts = {a["entity_code"]: a for a in read(HERE / "accounts.csv")}
+@@ -110,7 +130,7 @@
+     out = []
+     for i in items:
+         fy = int(i["fiscal_year"] or 0)
+-        since = date(fy - 1, 7, 1) if fy else date(2000, 1, 1)
++        since = match_window_start(fy, day(plans.get(i["plan_no"], {}).get("published", "")), day(i["request_date"]))
+         cands = by_code.get(i["entity_code"], []) or by_name.get(normalize(i["entity_name"]), [])
+         iw = words(i["item"] + " " + re.sub(r"^\[\d+\]\s*", "", i["classification"]))
+         iareas = set(filter(None, i["areas"].split(" | ")))
+--- /sessions/rcw-01t6exqheqpoyxaesdgbrdqx/work/orig/fit.py	2026-12-23 22:10:33.743838054 +0000
++++ seneye/fit.py	2026-12-23 22:10:33.844696600 +0000
+@@ -20,6 +20,13 @@
+   4. Else                                                -> non_it
+ Out-of-scope and partner-work words on an in-scope tender never lower it; they
+ become notes ("also includes: PCs", "partner needed: cabling").
++
++Precision rules added after the Dec 2026 review (measured on seneye/review/classifier_sample_labelled.csv):
++  * look-alike phrases in profile.yaml (not_what_it_seems) are removed before matching;
++  * a PC/printer purchase that names a PC brand (pc_brands) stays peripheral;
++  * classify(..., awarded=True): a tender whose only IT signal was a telecom-service or
++    software word, or its JONEPS category, drops to peripheral once the award lines show
++    no solution area and no infrastructure brand. While it is open it stays adjacent.
+ """
+ import re
+ from dataclasses import dataclass, field
+@@ -79,15 +86,19 @@
+         self.pwork = {k: [_term_rx(t) for t in v] for k, v in p["partner_work"].items()}
+         self.out = {k: [_term_rx(t) for t in v] for k, v in p["out_of_scope"].items()}
+         self.non_it = [_term_rx(t) for t in p["non_it"]]
++        self.lookalikes = [normalize(t) for t in p.get("not_what_it_seems", [])]
++        self.pc_brands = set(p.get("pc_brands", []))
+ 
+     @staticmethod
+     def _any(rxs, t):
+         return any(rx.search(t) for rx in rxs)
+ 
+-    def classify(self, title, title_en="", subtype="", extra="", tender_type=""):
++    def classify(self, title, title_en="", subtype="", extra="", tender_type="", awarded=False):
+         if "ادويه" in normalize(tender_type):  # medicines are never IT
+             return FitResult("non_it", 0, reason="medicines tender")
+         t = normalize(f"{title} {title_en} {extra}")
++        for phrase in self.lookalikes:
++            t = t.replace(phrase, " ")
+         areas = [name for name, _own, _hp, rxs in self.areas if self._any(rxs, t)]
+         pb = [b for b, rxs in self.partners.items() if self._any(rxs, t)]
+         ob = [b for b, rxs in self.others.items() if self._any(rxs, t)]
+@@ -116,7 +127,22 @@
+                 score -= 10
+                 why += f" (client brand not in portfolio: {', '.join(ob[:3])})"
+             return FitResult("core", score, areas, pb, ob, pw, out, why)
+-        if (ob or general or any(c in sub for c in IT_SUBTYPES_ADJ)) and not (non_it and not ob):
++        devices_only = any(k in out for k in ("end-user devices", "printing"))  # the TITLE says PCs/printers; the JONEPS category alone is not enough
++        if ob and set(ob) <= self.pc_brands and devices_only and not general:
++            ob_infra = []  # a PC/printer purchase that names its brand is still a PC/printer purchase
++        else:
++            ob_infra = ob
++        if (ob_infra or general or any(c in sub for c in IT_SUBTYPES_ADJ)) and not (non_it and not ob):
++            # Soft out-of-scope: an open tender with a weak IT signal stays "adjacent" (worth a look).
++            # Once it is awarded and the award lines still show no solution area and no
++            # infrastructure brand, it was what it looked like: a telecom-service or software
++            # contract, or something filed under an IT category on JONEPS. It then stops counting.
++            service_only = not ob_infra and any(k in out for k in ("telecom services", "software development"))
++            category_only = not ob_infra and not general
++            if awarded and (service_only or category_only):
++                what = ", ".join(k for k in out if k in ("telecom services", "software development")) or "IT category only"
++                return FitResult("peripheral", 15, areas, pb, ob, pw, out,
++                                 f"out-of-scope IT, confirmed by the award: {what}")
+             score = 55 if ob else 45
+             why = f"IT infrastructure/cyber{': ' + ', '.join(ob[:3]) if ob else ''}"
+             if out:
+--- /sessions/rcw-01t6exqheqpoyxaesdgbrdqx/work/orig/profile.yaml	2026-12-23 22:10:33.748838054 +0000
++++ seneye/profile.yaml	2026-12-23 22:10:33.773389400 +0000
+@@ -38,11 +38,11 @@
+     name: Endpoint protection / antivirus
+     partners: [Trellix, Kaspersky, Trend Micro, Ivanti]
+     terms: [antivirus, anti-virus, anti virus, مكافحه الفيروسات, مضاد فيروسات, مضاد للفيروسات, الحمايه من الفيروسات,
+-            endpoint protection, endpoint security, patch management, اداره التحديثات, حمايه الاجهزه الطرفيه, اداره الاجهزه الطرفيه, نقاط النهايه, epp]
++            endpoint protection, endpoint security, patch management, اداره التحديثات, حمايه الاجهزه الطرفيه, اداره الاجهزه الطرفيه, نقاط النهايه]
+   - id: sandbox
+     name: IPS / sandboxing
+     partners: [Trellix]
+-    terms: [sandbox, sandboxing, apt, advanced threat]
++    terms: [sandbox, sandboxing, advanced persistent threat, advanced threat]
+   - id: swg
+     name: Secure web gateway / email security
+     partners: [Trellix, Forcepoint, Barracuda]
+@@ -66,11 +66,11 @@
+   - id: backup
+     name: Backup and recovery
+     partners: [Acronis, Cohesity, Rubrik]
+-    terms: [data backup, backup solution, backup system, backup software, backup appliance, backup and recovery, نسخ احتياطي, النسخ الاحتياطي, disaster recovery, التعافي من الكوارث, استعاده البيانات, recovery, replication, veeam, commvault]
++    terms: [tape library, مكتبه اشرطه, data backup, backup solution, backup system, backup software, backup appliance, backup and recovery, نسخ احتياطي, النسخ الاحتياطي, disaster recovery, التعافي من الكوارث, استعاده البيانات, recovery, replication, veeam, commvault]
+   - id: awareness
+     name: Security awareness
+     partners: [KnowBe4]
+-    terms: [security awareness, cyber awareness, cybersecurity awareness, التوعيه الامنيه, التوعيه بالامن السيبراني, الامن السيبراني توعيه, توعويه في الامن, التوعيه بالامن, الوعي الامني, رفع الوعي, phishing, التصيد, knowbe4, lms, learning management, نظام اداره التعلم, نظام اداره التعليم, منصه تعليميه, منصه تدريب]
++    terms: [security awareness, cyber awareness, cybersecurity awareness, التوعيه الامنيه, التوعيه بالامن السيبراني, الامن السيبراني توعيه, توعويه في الامن, التوعيه بالامن, الوعي الامني, رفع الوعي, phishing, التصيد, knowbe4, learning management, نظام اداره التعلم, نظام اداره التعليم, منصه تعليميه, منصه تدريب]
+   - id: servers
+     name: Servers and storage
+     partners: [HPE, Lenovo, VMware]
+@@ -126,7 +126,7 @@
+   Akamai: [akamai]
+   Riverbed: [riverbed, steelhead]
+   EfficientIP: ["efficient ?ip"]
+-  Thales: [thales, ciphertrust, safenet, "luna (hsm|network)"]
++  Thales: ["thales.{0,40}(hsm|luna|cipher|encrypt|key manage|payshield)", ciphertrust, safenet, "luna (hsm|network)", payshield]
+   LogRhythm: ["log ?rhythm"]
+   Ostorlab: [ostorlab]
+   Group-IB: ["group-?ib"]
+@@ -179,7 +179,8 @@
+ infra_general: [network, شبكه, شبكات, infrastructure, بنيه تحتيه, البنيه التحتيه, data cent, مركز بيانات,
+                 مركز البيانات, داتا سنتر, virtualiz, افتراضي, cloud, سحابي, سحابيه, الحوسبه السحابيه, licen, رخص,
+                 ترخيص, تراخيص, cyber, سيبراني, السيبراني, امن المعلومات, حمايه المعلومات, it security,
+-                اتصال البيانات, mpls, sd-wan, internet, انترنت, ربط الفروع, ربط المواقع, ups, مزود طاقه غير منقطع]
++                اتصال البيانات, mpls, sd-wan, internet, انترنت, ربط الفروع, ربط المواقع, ups, مزود طاقه غير منقطع,
++                voip, ip telephony, ip pbx]
+ 
+ # Work Seniors IT does with a partner when it is part of an in-scope tender.
+ # Never lowers the fit; adds a "partner needed" note.
+@@ -188,13 +189,24 @@
+   server room / civil: [غرفه الخوادم, غرف الخوادم, server room, اعمال مدنيه, انشائيه, تكييف, raised floor, ارضيات مرفوعه, اطفاء, حريق]
+   power: [ups, مولد, مزود طاقه, كهرباء]
+ 
++# Look-alike phrases: removed from the text before matching, so the IT word inside them
++# cannot trigger a solution area ("regulatory sandbox" is not a sandbox appliance).
++not_what_it_seems: [regulatory sandbox, hdmi switch, kvm switch, pressure switch, float switch, limit switch, light switch,
++                    وحدات تخزين معدنيه, وحده تخزين معدنيه, رفوف ووحدات تخزين, وحدات تخزين للمستودعات, اختراق طبقات,
++                    penetration measurement, penetration rate, market penetration, شبكه ري, شبكات ري, شبكه الري, شبكات الري,
++                    recovery pump, water recovery, cost recovery, recovery room, غرفه الافاقه]
++
++# Brands that also make PCs and printers. Naming one of them on a tender that is only about
++# end-user devices does not make it infrastructure.
++pc_brands: [Lenovo (PCs), Dell, Microsoft]
++
+ # Soft out of scope: only decides when NO in-scope signal exists.
+ out_of_scope:
+   end-user devices: [حاسوب شخصي, حواسيب شخصيه, اجهزه حاسوب, اجهزه الحاسوب, حاسوب مكتبي, حاسوب محمول, حواسيب, لابتوب, لاب توب, laptop, notebook, desktop, pc, pcs, mini computer, كمبيوتر شخصي, تابلت, شاشات عرض, شاشات تفاعليه]
+   printing: [طابعه, طابعات, printer, احبار, حبر طابعات, toner, ماسح ضوئي, ماسحات ضوئيه, document scanner, اله تصوير, الات تصوير, تصوير مستندات, photocopier]
+   cctv: [كاميرات, كاميرا, cctv, مراقبه تلفزيونيه, nvr, dvr]
+   software development: [تطوير نظام, تطوير برمجيات, تطوير تطبيق, تطوير موقع, برمجه نظام, website development, تطوير الموقع الالكتروني, mobile app, تطبيق الهاتف, erp, crm]
+-  telecom services: [خطوط اتصال, خطوط الاتصال, خطوط ربط, خطوط الربط, خطوط انترنت, اشتراك انترنت, خدمه الانترنت, خدمات الاتصالات, sim]
++  telecom services: [خطوط اتصال, خطوط الاتصال, خطوط ربط, خطوط الربط, خطوط انترنت, اشتراك انترنت, خدمه الانترنت, بخدمه الانترنت, سعات انترنت, خدمات الاتصالات, sim]
+ 
+ # Words that mean the tender is not IT even if an IT word appears
+ # (e.g. "fire alarm system" contains "system"). Only applied when the tender
+--- /sessions/rcw-01t6exqheqpoyxaesdgbrdqx/work/orig/build_intel.py	2026-12-23 22:10:33.752838054 +0000
++++ seneye/build_intel.py	2026-12-23 22:10:33.818760900 +0000
+@@ -111,7 +111,7 @@
+     rows = []
+     for r in hv.itertuples():
+         fr = fit.classify(r.title, r.title_en, r.sub_tender_type, extra=products.get(r.tender_no, ""),
+-                          tender_type=r.tender_type)
++                          tender_type=r.tender_type, awarded=r.tender_no in products)
+         if fr.tier == "non_it":
+             continue
+         code, name = split_entity(r.requesting_entity)
+--- /sessions/rcw-01t6exqheqpoyxaesdgbrdqx/work/orig/overnight_pipeline.ps1	2026-12-23 22:10:33.758838054 +0000
++++ seneye/overnight_pipeline.ps1	2026-12-23 22:13:10.491433200 +0000
+@@ -6,7 +6,12 @@
+ #  Run from PowerShell:
+ #     cd C:\tender-monitor
+ #     powershell -ExecutionPolicy Bypass -File seneye\overnight_pipeline.ps1
++#  Since 24 Dec 2026 the run starts with the JONEPS refresh (new tenders, statuses, awards, bidders,
++#  documents), so the dashboard's JONEPS figures are at most a week old. That step takes 30-60 minutes.
++#
+ #  Options:
++#     -SkipJoneps          skip the JONEPS refresh (plans, donors and site only; 5-10 minutes)
++#     -JonepsMinutes 40    time budget for award pages and documents (default 40)
+ #     -SkipBudget          plans only (the budget changes once a year)
+ #     -BudgetYear 2028     next year's draft budget, once GBD publishes it
+ #     -Site C:\SenEye      site folder to rebuild (default C:\SenEye; "" to skip)
+@@ -17,6 +22,8 @@
+ #  The rest still runs without it.
+ # =====================================================================
+ param(
++    [switch]$SkipJoneps,
++    [int]$JonepsMinutes = 40,
+     [switch]$SkipBudget,
+     [string]$BudgetYear = "2027",
+     [string]$Site = "C:\SenEye",
+@@ -48,6 +55,38 @@
+     return $LASTEXITCODE
+ }
+ 
++# keep the PC awake until this script ends (no admin needed)
++try {
++    Add-Type -Namespace SenEye -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);' -ErrorAction Stop
++    [SenEye.Power]::SetThreadExecutionState([uint32]2147483649) | Out-Null
++} catch { }
++
++$JonepsOk = $true
++if (-not $SkipJoneps) {
++    Say "0/4 JONEPS refresh: new tenders and statuses, awards, bidders, documents"
++    # backup of the tables this step rewrites; the last 4 backups are kept
++    $Bk = "seneye\backup\$Stamp"
++    New-Item -ItemType Directory -Force $Bk | Out-Null
++    Copy-Item "joneps_data\harvest_live.csv", "seneye\list_args.json", "seneye\accounts.csv" $Bk -ErrorAction SilentlyContinue
++    Copy-Item "seneye\data", "seneye\intel" $Bk -Recurse -ErrorAction SilentlyContinue
++    Get-ChildItem "seneye\backup" -Directory | Sort-Object Name -Descending | Select-Object -Skip 4 | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
++
++    $rc = Run @("seneye\refresh_joneps.py", "--recent")
++    if ($rc -ne 0) { Say "!! JONEPS list refresh exited with $rc - keeping the existing tender list"; $JonepsOk = $false }
++    $half = [math]::Max(5, [math]::Floor($JonepsMinutes * 0.6))
++    $rc = Run @("seneye\harvest_awards.py", "--refresh-stale", "--include-open", "--max-minutes", "$half")
++    if ($rc -ne 0) { Say "!! award harvest (core + adjacent) exited with $rc"; $JonepsOk = $false }
++    $rc = Run @("seneye\harvest_awards.py", "--tiers", "peripheral", "--refresh-stale", "--no-docs", "--max-minutes", "$([math]::Max(5, $JonepsMinutes - $half))")
++    if ($rc -ne 0) { Say "!! award harvest (peripheral) exited with $rc" }
++    & python -c "import fitz" 2>$null
++    if ($LASTEXITCODE -eq 0) {
++        $rc = Run @("seneye\ocr_docs.py", "--max-minutes", "20")
++        if ($rc -eq 3) { Say "OCR skipped: Tesseract is not installed" }
++    } else { Say "OCR skipped: PyMuPDF is not installed" }
++    $rc = Run @("seneye\parse_awards.py")
++    if ($rc -ne 0) { Say "!! parse_awards exited with $rc - intel tables are rebuilt from the previous parse"; $JonepsOk = $false }
++} else { Say "0/4 JONEPS refresh skipped" }
++
+ Say "1/4 procurement plans (current list + FY by plan number)"
+ $rc = Run @("seneye\harvest_plans.py")
+ if ($rc -ne 0) { Say "harvest_plans exited with $rc - continuing with what is cached" }
+@@ -66,6 +105,8 @@
+ $rc = Run @("seneye\harvest_donors.py")
+ if ($rc -ne 0) { Say "harvest_donors exited with $rc - keeping the previous donor data" }
+ $rc = Run @("seneye\entities.py")
++$rc = Run @("seneye\build_intel.py")
++if ($rc -ne 0) { Say "!! build_intel exited with $rc - the site keeps the previous JONEPS tables"; $JonepsOk = $false }
+ $rc = Run @("seneye\build_pipeline.py")
+ 
+ Say "source health (daily monitor sources; e-mails only when something needs a look)"
+@@ -75,7 +116,15 @@
+     Say "4/4 site data -> $Site\data"
+     Push-Location $Site
+     & python -u tools\build_site_data.py "$Root\seneye" 2>&1 | ForEach-Object { Write-Host "$_"; Add-Content -Path $Log -Value "$_" -Encoding UTF8 }
+-    if ($Publish) {
++    $BuildRc = $LASTEXITCODE
++    $TenderRows = 0
++    if (Test-Path "data\tenders.csv") { $TenderRows = (Get-Content "data\tenders.csv" | Measure-Object -Line).Lines - 1 }
++    if ($Publish -and ($BuildRc -ne 0 -or $TenderRows -lt 100)) {
++        # never push a half-built or empty site
++        & git checkout -- data 2>&1 | Out-Null
++        Pop-Location
++        Say "publish: SKIPPED - site build failed (exit $BuildRc) or tenders.csv has only $TenderRows rows; the live site is unchanged"
++    } elseif ($Publish) {
+         & git add data 2>&1 | Out-Null
+         & git diff --cached --quiet
+         if ($LASTEXITCODE -eq 0) {
+@@ -92,4 +141,6 @@
+         Say "done. Review, then publish:  cd $Site ; git add data ; git commit -m 'Pipeline + IT budget refresh' ; git push"
+     }
+ } else { Say "4/4 site step skipped" }
++try { [SenEye.Power]::SetThreadExecutionState([uint32]2147483648) | Out-Null } catch { }
++if (-not $JonepsOk) { Say "NOTE: part of the JONEPS refresh failed - see the lines marked !! above" }
+ Say "log: $Log"

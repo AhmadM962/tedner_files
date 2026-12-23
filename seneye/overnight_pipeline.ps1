@@ -6,7 +6,12 @@
 #  Run from PowerShell:
 #     cd C:\tender-monitor
 #     powershell -ExecutionPolicy Bypass -File seneye\overnight_pipeline.ps1
+#  Since 24 Dec 2026 the run starts with the JONEPS refresh (new tenders, statuses, awards, bidders,
+#  documents), so the dashboard's JONEPS figures are at most a week old. That step takes 30-60 minutes.
+#
 #  Options:
+#     -SkipJoneps          skip the JONEPS refresh (plans, donors and site only; 5-10 minutes)
+#     -JonepsMinutes 40    time budget for award pages and documents (default 40)
 #     -SkipBudget          plans only (the budget changes once a year)
 #     -BudgetYear 2028     next year's draft budget, once GBD publishes it
 #     -Site C:\SenEye      site folder to rebuild (default C:\SenEye; "" to skip)
@@ -17,6 +22,8 @@
 #  The rest still runs without it.
 # =====================================================================
 param(
+    [switch]$SkipJoneps,
+    [int]$JonepsMinutes = 40,
     [switch]$SkipBudget,
     [string]$BudgetYear = "2027",
     [string]$Site = "C:\SenEye",
@@ -48,6 +55,38 @@ function Run([string[]]$PyArgs) {
     return $LASTEXITCODE
 }
 
+# keep the PC awake until this script ends (no admin needed)
+try {
+    Add-Type -Namespace SenEye -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);' -ErrorAction Stop
+    [SenEye.Power]::SetThreadExecutionState([uint32]2147483649) | Out-Null
+} catch { }
+
+$JonepsOk = $true
+if (-not $SkipJoneps) {
+    Say "0/4 JONEPS refresh: new tenders and statuses, awards, bidders, documents"
+    # backup of the tables this step rewrites; the last 4 backups are kept
+    $Bk = "seneye\backup\$Stamp"
+    New-Item -ItemType Directory -Force $Bk | Out-Null
+    Copy-Item "joneps_data\harvest_live.csv", "seneye\list_args.json", "seneye\accounts.csv" $Bk -ErrorAction SilentlyContinue
+    Copy-Item "seneye\data", "seneye\intel" $Bk -Recurse -ErrorAction SilentlyContinue
+    Get-ChildItem "seneye\backup" -Directory | Sort-Object Name -Descending | Select-Object -Skip 4 | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+
+    $rc = Run @("seneye\refresh_joneps.py", "--recent")
+    if ($rc -ne 0) { Say "!! JONEPS list refresh exited with $rc - keeping the existing tender list"; $JonepsOk = $false }
+    $half = [math]::Max(5, [math]::Floor($JonepsMinutes * 0.6))
+    $rc = Run @("seneye\harvest_awards.py", "--refresh-stale", "--include-open", "--max-minutes", "$half")
+    if ($rc -ne 0) { Say "!! award harvest (core + adjacent) exited with $rc"; $JonepsOk = $false }
+    $rc = Run @("seneye\harvest_awards.py", "--tiers", "peripheral", "--refresh-stale", "--no-docs", "--max-minutes", "$([math]::Max(5, $JonepsMinutes - $half))")
+    if ($rc -ne 0) { Say "!! award harvest (peripheral) exited with $rc" }
+    & python -c "import fitz" 2>$null
+    if ($LASTEXITCODE -eq 0) {
+        $rc = Run @("seneye\ocr_docs.py", "--max-minutes", "20")
+        if ($rc -eq 3) { Say "OCR skipped: Tesseract is not installed" }
+    } else { Say "OCR skipped: PyMuPDF is not installed" }
+    $rc = Run @("seneye\parse_awards.py")
+    if ($rc -ne 0) { Say "!! parse_awards exited with $rc - intel tables are rebuilt from the previous parse"; $JonepsOk = $false }
+} else { Say "0/4 JONEPS refresh skipped" }
+
 Say "1/4 procurement plans (current list + FY by plan number)"
 $rc = Run @("seneye\harvest_plans.py")
 if ($rc -ne 0) { Say "harvest_plans exited with $rc - continuing with what is cached" }
@@ -66,6 +105,8 @@ Say "3/4 donor-funded notices (World Bank, TED) + accounts + pipeline"
 $rc = Run @("seneye\harvest_donors.py")
 if ($rc -ne 0) { Say "harvest_donors exited with $rc - keeping the previous donor data" }
 $rc = Run @("seneye\entities.py")
+$rc = Run @("seneye\build_intel.py")
+if ($rc -ne 0) { Say "!! build_intel exited with $rc - the site keeps the previous JONEPS tables"; $JonepsOk = $false }
 $rc = Run @("seneye\build_pipeline.py")
 
 Say "source health (daily monitor sources; e-mails only when something needs a look)"
@@ -75,7 +116,15 @@ if ($Site -and (Test-Path "$Site\tools\build_site_data.py")) {
     Say "4/4 site data -> $Site\data"
     Push-Location $Site
     & python -u tools\build_site_data.py "$Root\seneye" 2>&1 | ForEach-Object { Write-Host "$_"; Add-Content -Path $Log -Value "$_" -Encoding UTF8 }
-    if ($Publish) {
+    $BuildRc = $LASTEXITCODE
+    $TenderRows = 0
+    if (Test-Path "data\tenders.csv") { $TenderRows = (Get-Content "data\tenders.csv" | Measure-Object -Line).Lines - 1 }
+    if ($Publish -and ($BuildRc -ne 0 -or $TenderRows -lt 100)) {
+        # never push a half-built or empty site
+        & git checkout -- data 2>&1 | Out-Null
+        Pop-Location
+        Say "publish: SKIPPED - site build failed (exit $BuildRc) or tenders.csv has only $TenderRows rows; the live site is unchanged"
+    } elseif ($Publish) {
         & git add data 2>&1 | Out-Null
         & git diff --cached --quiet
         if ($LASTEXITCODE -eq 0) {
@@ -92,4 +141,6 @@ if ($Site -and (Test-Path "$Site\tools\build_site_data.py")) {
         Say "done. Review, then publish:  cd $Site ; git add data ; git commit -m 'Pipeline + IT budget refresh' ; git push"
     }
 } else { Say "4/4 site step skipped" }
+try { [SenEye.Power]::SetThreadExecutionState([uint32]2147483648) | Out-Null } catch { }
+if (-not $JonepsOk) { Say "NOTE: part of the JONEPS refresh failed - see the lines marked !! above" }
 Say "log: $Log"
