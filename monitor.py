@@ -551,6 +551,34 @@ def build_matcher(cfg: dict):
     return match
 
 
+def build_fit():
+    """The portfolio-fit rules the dashboard uses (seneye/fit.py + profile.yaml), so the
+    daily e-mail and the dashboard agree on what is relevant. Returns None when the rules
+    cannot be loaded; the monitor then stars by keywords alone, as it did before."""
+    try:
+        sys.path.insert(0, str(BASE_DIR / "seneye"))
+        from fit import Fit  # noqa: PLC0415
+        return Fit()
+    except Exception as e:  # noqa: BLE001 - a broken profile.yaml must never stop the alerts
+        print(f"[fit] portfolio rules not loaded ({str(e)[:120]}) - starring by keywords only")
+        return None
+
+
+def rate_item(it: dict, match, fit):
+    """-> (tier, why, keyword_hits). tier is "core", "adjacent" or "" (not in scope)."""
+    text = it.get("match_text") or it["title"]
+    if it.get("force_hits"):  # donor notices arrive already rated by fit.py
+        first = str(it["force_hits"][0])
+        return ("core" if "core" in first else "adjacent"), first, list(it["force_hits"])
+    kw = match(text, it.get("type", "")) or []
+    if fit is None:
+        return ("keyword" if kw else ""), ", ".join(kw[:6]), kw
+    fr = fit.classify(text, tender_type=it.get("type", ""))
+    if fr.tier == "core" or (fr.tier == "adjacent" and fr.score > 35):
+        return fr.tier, fr.reason, kw
+    return "", "", kw
+
+
 def fingerprint(source_id: str, item: dict) -> str:
     """Identity of a tender. Parsers that know a stable ID (JONEPS tender
     no + re-tender sequence) set item['key'], so a deadline extension or an
@@ -602,7 +630,7 @@ def esc(s: str) -> str:
     return html.escape(s or "")
 
 
-def render_email(matched, unmatched, errors, cfg) -> str:
+def render_email(matched, unmatched, errors, cfg, keyword_only=()) -> str:
     now = datetime.now(AMMAN_TZ).strftime("%Y-%m-%d %H:%M")
     css_card = (
         "margin:8px 0;padding:10px 14px;border:1px solid #e0e0e0;"
@@ -619,15 +647,37 @@ def render_email(matched, unmatched, errors, cfg) -> str:
             "the Seniors IT portfolio</h3>"
         )
         for it in matched:
-            kw = ", ".join(it["hits"][:6])
+            tier = it.get("tier", "")
+            colour = {"core": "#1a7f37", "adjacent": "#0b5394"}.get(tier, "#1a7f37")
+            label = {"core": "CORE", "adjacent": "ADJACENT"}.get(tier, "")
+            why = it.get("why") or ", ".join(it["hits"][:6])
+            badge = (f"<span style='background:{colour};color:#fff;border-radius:4px;padding:1px 6px;"
+                     f"font-size:11px'>{label}</span> " if label else "")
             out.append(
-                f"<div style='{css_card};border-left:5px solid #1a7f37'>"
-                f"<b>{esc(it['source'])}</b><br>"
+                f"<div style='{css_card};border-left:5px solid {colour}'>"
+                f"{badge}<b>{esc(it['source'])}</b><br>"
                 f"<a href='{esc(it['url'])}'>{esc(it['title'])}</a><br>"
-                f"<small style='color:#666'>matched: {esc(kw)}</small></div>"
+                f"<small style='color:#666'>{esc(why)}</small></div>"
             )
     else:
-        out.append("<p>No new tenders matched your keywords this run.</p>")
+        out.append("<p>No new tender fits the Seniors IT portfolio this run.</p>")
+
+    if keyword_only:
+        out.append(
+            f"<h3 style='color:#8a6d00'>Keyword match only ({len(keyword_only)})</h3>"
+            "<p style='color:#666;font-size:13px'>An IT word appears, but the portfolio rules rate these out of scope "
+            "(PCs, printers, software, telecom lines or non-IT). Listed as a safety net: if one of them should have "
+            "been starred, the rules in seneye/profile.yaml need a term.</p>"
+        )
+        for it in list(keyword_only)[:40]:
+            out.append(
+                f"<div style='{css_card};border-left:5px solid #d9b100'>"
+                f"<b>{esc(it['source'])}</b><br>"
+                f"<a href='{esc(it['url'])}'>{esc(it['title'])}</a><br>"
+                f"<small style='color:#666'>keywords: {esc(', '.join(it['hits'][:6]))}</small></div>"
+            )
+        if len(keyword_only) > 40:
+            out.append(f"<p>&hellip;and {len(keyword_only) - 40} more.</p>")
 
     if unmatched and cfg.get("notify", {}).get("show_unmatched", True):
         out.append(
@@ -650,7 +700,7 @@ def render_email(matched, unmatched, errors, cfg) -> str:
 
     out.append(
         "<p style='color:#999;font-size:12px'>Automated digest &mdash; Seniors IT tender monitor. "
-        "Tune keywords in config.yaml, sources in sources.yaml.</p></div>"
+        "Relevance follows seneye/profile.yaml (the dashboard's rules); sources are in sources.yaml.</p></div>"
     )
     return "".join(out)
 
@@ -664,6 +714,7 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
     sources = load_yaml(SOURCES_FILE)["sources"]
     min_title_len = int(cfg.get("min_title_length", 12))
     match = build_matcher(cfg)
+    fit = build_fit() if str(cfg.get("alert_matching", "fit")).lower() == "fit" else None
     state = load_state()
     first_run_global = not STATE_FILE.exists()
     today = datetime.now(AMMAN_TZ).strftime("%Y-%m-%d")
@@ -673,6 +724,7 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
     state = {k: v for k, v in state.items() if k in known}
 
     matched, unmatched, errors = [], [], []
+    keyword_only = []  # an IT keyword hit that the portfolio rules rate out of scope (safety net)
     health = {}  # sid -> (items found or None, error text)
     attempted = 0
 
@@ -775,11 +827,14 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
             continue
 
         for it in new_items:
-            hits = it.get("force_hits") or match(it.get("match_text") or it["title"], it.get("type", ""))
-            record = {"source": name, "title": it["title"], "url": it["url"], "hits": hits or []}
-            if hits:
+            tier, why, hits = rate_item(it, match, fit)
+            record = {"source": name, "title": it["title"], "url": it["url"], "hits": hits or [],
+                      "tier": tier if tier in ("core", "adjacent") else "", "why": why}
+            if tier:
                 matched.append(record)
-            elif not src.get("only_matched"):  # busy non-IT sites: email keyword matches only
+            elif hits:
+                keyword_only.append(record)
+            elif not src.get("only_matched"):  # busy non-IT sites: e-mail relevant items only
                 unmatched.append(record)
 
         time.sleep(float(cfg.get("delay_between_sources_sec", 2)))
@@ -788,9 +843,14 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
         save_health(health)
 
     # ---- report ----
-    print(f"\n[result] matched={len(matched)} other_new={len(unmatched)} errors={len(errors)}")
+    matched.sort(key=lambda r: {"core": 0, "adjacent": 1}.get(r["tier"], 2))  # stable: core first
+    n_core = sum(1 for r in matched if r["tier"] == "core")
+    print(f"\n[result] matched={len(matched)} other_new={len(unmatched)} errors={len(errors)} "
+          f"core={n_core} keyword_only={len(keyword_only)}")
     for it in matched:
-        print(f"  * [{it['source']}] {it['title'][:110]} -> {it['url']}")
+        print(f"  * {(it['tier'] or 'keyword'):8} [{it['source']}] {it['title'][:110]} -> {it['url']}")
+    for it in keyword_only[:40]:
+        print(f"  ~ keyword only [{it['source']}] {it['title'][:110]}")
     if unmatched:
         print(f"\n[other new tenders - not keyword-matched] ({len(unmatched)}):")
         for it in unmatched[:80]:
@@ -799,7 +859,7 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
             print(f"  ... and {len(unmatched) - 80} more")
 
     should_send = bool(matched) or (
-        unmatched and cfg.get("notify", {}).get("send_when_unmatched_only", True)
+        (unmatched or keyword_only) and cfg.get("notify", {}).get("send_when_unmatched_only", True)
     ) or (errors and cfg.get("notify", {}).get("send_error_reports", False))
 
     if first_run_global:
@@ -809,11 +869,12 @@ def run(dry_run: bool = False, only_cloud_blocked: bool = False):
     if should_send and not dry_run:
         n = len(matched)
         subject = (
-            f"\U0001F514 {n} new Seniors IT-relevant tender(s) - Jordan tender monitor"
+            f"\U0001F514 {n} new Seniors IT-relevant tender(s)"
+            + (f", {n_core} core" if fit is not None else "") + " - Jordan tender monitor"
             if n
-            else f"Jordan tender monitor: {len(unmatched)} new tender(s), none matched keywords"
+            else f"Jordan tender monitor: {len(unmatched) + len(keyword_only)} new tender(s), none in scope"
         )
-        sent = send_email(subject, render_email(matched, unmatched, errors, cfg))
+        sent = send_email(subject, render_email(matched, unmatched, errors, cfg, keyword_only))
         if not sent and os.environ.get("TM_SAVE_WITHOUT_EMAIL") != "1":
             # Email isn't configured: do NOT mark these tenders as seen, or
             # they'd be lost. They'll be re-reported once email works.

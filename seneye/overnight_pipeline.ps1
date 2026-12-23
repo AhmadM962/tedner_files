@@ -16,6 +16,7 @@
 #     -BudgetYear 2028     next year's draft budget, once GBD publishes it
 #     -Site C:\SenEye      site folder to rebuild (default C:\SenEye; "" to skip)
 #     -Publish             commit and push C:\SenEye\data to GitHub Pages when it changed
+#     -EmailBrief          e-mail the weekly brief (top 10, English + Arabic) to EMAIL_TO in .env
 #
 #  The budget step needs pdftotext (poppler). If it is missing:
 #     conda install -c conda-forge poppler      (or winget install oschwartz10612.Poppler)
@@ -27,7 +28,8 @@ param(
     [switch]$SkipBudget,
     [string]$BudgetYear = "2027",
     [string]$Site = "C:\SenEye",
-    [switch]$Publish
+    [switch]$Publish,
+    [switch]$EmailBrief
 )
 
 $ErrorActionPreference = "Continue"
@@ -127,6 +129,13 @@ if ($Site -and (Test-Path "$Site\tools\build_site_data.py")) {
     Push-Location $Site
     & python -u tools\build_site_data.py "$Root\seneye" 2>&1 | ForEach-Object { Write-Host "$_"; Add-Content -Path $Log -Value "$_" -Encoding UTF8 }
     $BuildRc = $LASTEXITCODE
+    if ($BuildRc -eq 0) {
+        # weekly top 10 + executive brief: reads the site data just built, adds data\top.csv
+        $BriefArgs = @("-u", "$Root\seneye\build_brief.py", "--site", "$Site")
+        if ($EmailBrief) { $BriefArgs += "--email" }
+        & python @BriefArgs 2>&1 | ForEach-Object { Write-Host "$_"; Add-Content -Path $Log -Value "$_" -Encoding UTF8 }
+        if ($LASTEXITCODE -ne 0) { Say "build_brief exited with $LASTEXITCODE - the site keeps last week's top list" }
+    }
     $TenderRows = 0
     if (Test-Path "data\tenders.csv") { $TenderRows = (Get-Content "data\tenders.csv" | Measure-Object -Line).Lines - 1 }
     if ($Publish -and ($BuildRc -ne 0 -or $TenderRows -lt 100)) {

@@ -74,7 +74,7 @@ solution_areas:
   - id: servers
     name: Servers and storage
     partners: [HPE, Lenovo, VMware]
-    terms: [server, servers, سيرفر, سيرفرات, خادم, خوادم, storage system, storage unit, storage array, data storage, san storage,
+    terms: [gpu, hpc, high performance computing, computing solution, حوسبه عاليه الاداء, server, servers, سيرفر, سيرفرات, خادم, خوادم, storage system, storage unit, storage array, data storage, san storage,
             nas storage, وحدات تخزين, وحده تخزين, وحده التخزين, وحدات التخزين, تخزين البيانات, مخازن البيانات, نظام تخزين,
             انظمه التخزين, san, nas, hci, hyperconverged, proliant, rack server]
   - id: network

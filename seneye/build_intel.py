@@ -70,6 +70,48 @@ def term_months(text):
     return int(n) * 12 if n else 12
 
 
+def title_words(text):
+    """Words of a tender title that identify it (normalised, no numbers, no 1-2 letter words)."""
+    t = re.sub(r"[^\w\s]", " ", normalize(text))
+    return {w for w in t.split() if len(w) > 2 and not w.isdigit()}
+
+
+def successor_of(title, awarded, tender_no, candidates, min_overlap=0.6):
+    """The later tender that replaces a contract: same buyer, published after the award, a different
+    tender number, and a title sharing at least `min_overlap` of its words (Jaccard). The latest wins.
+
+    candidates: [{"no", "title", "published" (Timestamp), "status", "deadline" (Timestamp or NaT)}]
+    """
+    a = title_words(title)
+    best = None
+    for c in candidates:
+        if pd.isna(c["published"]) or pd.isna(awarded) or c["published"] <= awarded:
+            continue
+        if c["no"][:10] == tender_no[:10]:
+            continue
+        b = title_words(c["title"])
+        if a and b and len(a & b) / len(a | b) >= min_overlap and (best is None or c["published"] > best["published"]):
+            best = c
+    return best
+
+
+def renewal_stage(expected_tender, successor, today):
+    """open now | re-tendered | due | next 90 days | later"""
+    from joneps_status import status_rank
+    if successor is not None:
+        rank = status_rank(successor["status"])
+        if rank == 0 and (pd.isna(successor["deadline"]) or successor["deadline"] >= today):
+            return "open now"
+        if rank >= 0:
+            return "re-tendered"
+        # the replacement tender was cancelled: the need is still there
+    if expected_tender < today:
+        return "due"
+    if expected_tender <= today + pd.Timedelta(days=90):
+        return "next 90 days"
+    return "later"
+
+
 def money(x):
     try:
         return float(str(x).replace(",", ""))
@@ -126,6 +168,7 @@ def main():
             "category": a["category"] if a is not None else "",
             "account_manager": a["account_manager"] if a is not None else "Unassigned",
             "named_account": a["named_account"] if a is not None else "",
+            "deadline": pd.to_datetime(r.deadline, format="%d/%m/%Y", errors="coerce"),
             "area": area_label(fr), **fr.as_dict(),
         })
     t = pd.DataFrame(rows)
@@ -228,6 +271,19 @@ def main():
     # ---------------------------------------------------------------- renewal forecast
     doc_term = docs[docs.term_months != ""].groupby("tender_no").term_months.agg(
         lambda s: int(float(pd.to_numeric(s, errors="coerce").mode().iloc[0])))
+    # every JONEPS tender per buyer (any category): where a renewal's replacement tender would appear
+    by_buyer = {}
+    for r in hv.itertuples():
+        code, _name = split_entity(r.requesting_entity)
+        if not code:
+            code, _name = split_entity(r.procuring_entity)
+        cand = {
+            "no": r.tender_no, "title": f"{r.title} {r.title_en}", "status": r.status,
+            "published": pd.to_datetime(r.publication_date, format="%d/%m/%Y", errors="coerce"),
+            "deadline": pd.to_datetime(r.deadline, format="%d/%m/%Y", errors="coerce")}
+        if code:
+            by_buyer.setdefault(code, []).append(cand)
+        by_buyer.setdefault("name:" + normalize(_name), []).append(cand)  # new tenders often carry no code yet
     fc = []
     for no, g in aw[aw.fit.isin(IN_SCOPE)].groupby("tender_no"):
         title = g.title.iloc[0]
@@ -245,7 +301,15 @@ def main():
         if term > 60 or pd.isna(start):
             continue
         expiry = start + pd.DateOffset(months=int(term))
+        succ = successor_of(title, start, no, by_buyer.get(g.entity_code.iloc[0], [])
+                            + by_buyer.get("name:" + normalize(g.entity.iloc[0]), []))
         fc.append({
+            "stage": renewal_stage(expiry - pd.DateOffset(months=2), succ, TODAY),
+            "successor_no": succ["no"] if succ else "",
+            "successor_published": succ["published"].date() if succ else "",
+            "successor_deadline": succ["deadline"].date() if succ and pd.notna(succ["deadline"]) else "",
+            "successor_status": succ["status"] if succ else "",
+            "term_assumed": src.startswith("assumed"),
             "expected_tender": (expiry - pd.DateOffset(months=2)).date(), "expected_expiry": expiry.date(),
             "days_to_expiry": (expiry - TODAY).days, "entity": g.entity.iloc[0],
             "account_manager": g.account_manager.iloc[0], "named_account": g.named_account.iloc[0],
@@ -266,12 +330,13 @@ def main():
         .to_csv(OUT / "market.csv", index=False, encoding="utf-8-sig")
 
     # ---------------------------------------------------------------- summary
-    up = fc[(fc.days_to_expiry > -60) & (fc.days_to_expiry < 365)]
+    up = fc[(fc.days_to_expiry > -60) & (fc.days_to_expiry < 365) & (fc.stage != "re-tendered")]
     print(f"IT tenders on JONEPS: {len(t)} (core {int((t.fit == 'core').sum())}, adjacent "
           f"{int((t.fit == 'adjacent').sum())}, peripheral {int((t.fit == 'peripheral').sum())})")
     print(f"2025-26 core+adjacent: {len(rec)} tenders, {rec.entity_code.nunique()} entities, "
           f"awarded {rec.awarded_value.sum():,.0f} JOD | Seniors IT bid on {int((rec.seniors_it != '').sum())}")
-    print(f"renewals due within 12 months: {len(up)} ({int(up.partner_brand.sum())} on partner brands)")
+    print(f"renewals due within 12 months: {len(up)} ({int(up.partner_brand.sum())} on partner brands) | "
+          f"by stage {up.stage.value_counts().to_dict()} | term assumed {int(up.term_assumed.sum())}")
     print(f"award totals corrected (data-entry slips): {int(bad.sum())}")
     print(f"written to {OUT}")
 

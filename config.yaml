@@ -23,6 +23,11 @@
 min_title_length: 12
 delay_between_sources_sec: 2
 alert_on_first_run: false
+# What decides a starred tender in the e-mail:
+#   fit       the dashboard's portfolio rules (seneye/profile.yaml) - core and adjacent are starred;
+#             a keyword hit the rules rate out of scope is listed separately as a safety net
+#   keywords  the keyword lists below only (the behaviour before 24 Dec 2026)
+alert_matching: fit
 notify:
   show_unmatched: true
   send_when_unmatched_only: true

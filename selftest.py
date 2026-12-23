@@ -313,6 +313,26 @@ def main():
     finally:
         m.STATE_FILE = _old_state
 
+    # ---- alerts follow the portfolio rules, with a keyword safety net (Dec 2026) ----
+    _fit = m.build_fit()
+    _kw = lambda text, ttype="": ["laptop"] if "laptop" in text.lower() else (["firewall"] if "firewall" in text.lower() else None)
+    check("Alerts: portfolio rules load next to the monitor", _fit is not None)
+    if _fit is not None:
+        check("Alerts: a firewall tender is starred as core, with the reason",
+              m.rate_item({"title": "توريد وتركيب جدار ناري Next Generation Firewall"}, _kw, _fit)[0] == "core"
+              and "solution area" in m.rate_item({"title": "توريد وتركيب جدار ناري Next Generation Firewall"}, _kw, _fit)[1])
+        check("Alerts: a laptop tender is not starred but its keyword hit is kept for the safety list",
+              m.rate_item({"title": "شراء اجهزة حاسوب محمول Laptop"}, _kw, _fit) == ("", "", ["laptop"]))
+    check("Alerts: without the portfolio rules the keyword lists still star tenders",
+          m.rate_item({"title": "Supply of firewall"}, _kw, None)[0] == "keyword"
+          and m.rate_item({"title": "office chairs"}, _kw, None)[0] == "")
+    check("Alerts: donor notices keep their own rating",
+          m.rate_item({"title": "x", "force_hits": ["donor-funded core: NGFW"]}, _kw, _fit)[0] == "core")
+    _mail = m.render_email([{"source": "S", "title": "T1", "url": "u", "hits": [], "tier": "core", "why": "partner brand: Fortinet"}],
+                           [], [], {}, [{"source": "S", "title": "T2", "url": "u", "hits": ["laptop"]}])
+    check("Alerts: e-mail shows the tier, the reason and the keyword-only list",
+          "CORE" in _mail and "partner brand: Fortinet" in _mail and "Keyword match only (1)" in _mail and "T2" in _mail)
+
     # ---- dashboard logic (fit rules, pipeline matching). Reported, but a failure here never stops
     #      the daily monitor: editing profile.yaml must not be able to switch the alerts off. ----
     _core_n = len(results)
@@ -356,6 +376,40 @@ def main():
               _bp.match_window_start(2026, _d(2026, 3, 10), None) == _d(2026, 1, 1)
               and _bp.match_window_start(2026, _d(2025, 2, 1), _d(2025, 1, 5)) == _d(2025, 7, 1)
               and _bp.match_window_start(0) == _d(2000, 1, 1))
+        # ---- renewals: replacement tender detection (build_intel) ----
+        import pandas as _pd
+        import build_intel as _bi
+        _T = _pd.Timestamp
+        _cands = [{"no": "2026004782-01", "title": "تجديد رخص نظام Splunk Enterprise Security", "status": "دعوة عطاء",
+                   "published": _T("2026-12-06"), "deadline": _T("2026-12-30")},
+                  {"no": "2025004038-01", "title": "تجديد رخص نظام Splunk Enterprise Security", "status": "x",
+                   "published": _T("2025-11-26"), "deadline": _T("2025-12-10")},
+                  {"no": "2026009999-00", "title": "شراء اثاث مكتبي", "status": "دعوة عطاء",
+                   "published": _T("2026-12-07"), "deadline": _T("2026-12-30")}]
+        _s = _bi.successor_of("تجديد رخص نظام Splunk Enterprise Security", _T("2026-01-04"), "2025004038-01", _cands)
+        check("Renewals: the later look-alike tender of the same buyer is the successor (not itself, not furniture)",
+              _s is not None and _s["no"] == "2026004782-01"
+              and _bi.successor_of("تجديد رخص نظام Splunk", _T("2027-01-01"), "2025004038-01", _cands) is None)
+        check("Renewals: stage is open now / re-tendered / due / next 90 days",
+              _bi.renewal_stage(_T("2026-11-04"), _s, _T("2026-12-24")) == "open now"
+              and _bi.renewal_stage(_T("2026-11-04"), dict(_s, deadline=_T("2026-12-14")), _T("2026-12-24")) == "re-tendered"
+              and _bi.renewal_stage(_T("2026-11-04"), dict(_s, status="ملغي / دعوة عطاء"), _T("2026-12-24")) == "due"
+              and _bi.renewal_stage(_T("2027-02-01"), None, _T("2026-12-24")) == "next 90 days")
+
+        # ---- weekly top 10 (build_brief) ----
+        import build_brief as _bb
+        _open = {"kind": "tender", "fit": "core", "partner_brand": "Fortinet", "client": True, "days": 7}
+        _plan = {"kind": "plan", "fit": "core", "partner_brand": "Fortinet", "client": True, "days": 7}
+        _so, _wo = _bb.score(_open)
+        _sp, _wp = _bb.score(_plan)
+        check("Top 10: an open tender outranks the same purchase still in a plan; every point has a reason",
+              _so > _sp and _so == 95 and [c for c, _ in _wo] == ["core", "partner", "client", "open", "closes"]
+              and "plan_only" in [c for c, _ in _wp])
+        check("Top 10: reasons read in English and Arabic",
+              "partner brand: Fortinet" in _bb.reason_text(_wo, "en") and "علامة شريكة: Fortinet" in _bb.reason_text(_wo, "ar"))
+        _rows = [{"entity": "A", "score": 90 - i} for i in range(5)] + [{"entity": "B", "score": 50}]
+        check("Top 10: at most two rows per buyer in the first places",
+              [r["entity"] for r in _bb.spread(_rows, top=3)][:3] == ["A", "A", "B"] and len(_bb.spread(_rows, top=3)) == 6)
     except Exception as e:  # noqa: BLE001
         check("Dashboard checks could not run", False, repr(e)[:160])
     advisory = results[_core_n:]
