@@ -72,12 +72,22 @@ if (-not $SkipJoneps) {
     Get-ChildItem "seneye\backup" -Directory | Sort-Object Name -Descending | Select-Object -Skip 4 | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 
     $rc = Run @("seneye\refresh_joneps.py", "--recent")
-    if ($rc -ne 0) { Say "!! JONEPS list refresh exited with $rc - keeping the existing tender list"; $JonepsOk = $false }
-    $half = [math]::Max(5, [math]::Floor($JonepsMinutes * 0.6))
-    $rc = Run @("seneye\harvest_awards.py", "--refresh-stale", "--include-open", "--max-minutes", "$half")
-    if ($rc -ne 0) { Say "!! award harvest (core + adjacent) exited with $rc"; $JonepsOk = $false }
-    $rc = Run @("seneye\harvest_awards.py", "--tiers", "peripheral", "--refresh-stale", "--no-docs", "--max-minutes", "$([math]::Max(5, $JonepsMinutes - $half))")
-    if ($rc -ne 0) { Say "!! award harvest (peripheral) exited with $rc" }
+    if ($rc -eq 3) {
+        # JONEPS itself did not answer (down or in maintenance): one more try after 10 minutes
+        Say "JONEPS did not answer - waiting 10 minutes and trying once more"
+        Start-Sleep -Seconds 600
+        $rc = Run @("seneye\refresh_joneps.py", "--recent")
+    }
+    if ($rc -ne 0) {
+        Say "!! JONEPS list refresh exited with $rc - keeping the existing tender list; award pages skipped (they need JONEPS too)"
+        $JonepsOk = $false
+    } else {
+        $half = [math]::Max(5, [math]::Floor($JonepsMinutes * 0.6))
+        $rc = Run @("seneye\harvest_awards.py", "--refresh-stale", "--include-open", "--max-minutes", "$half")
+        if ($rc -ne 0) { Say "!! award harvest (core + adjacent) exited with $rc"; $JonepsOk = $false }
+        $rc = Run @("seneye\harvest_awards.py", "--tiers", "peripheral", "--refresh-stale", "--no-docs", "--max-minutes", "$([math]::Max(5, $JonepsMinutes - $half))")
+        if ($rc -ne 0) { Say "!! award harvest (peripheral) exited with $rc" }
+    }
     & python -c "import fitz" 2>$null
     if ($LASTEXITCODE -eq 0) {
         $rc = Run @("seneye\ocr_docs.py", "--max-minutes", "20")

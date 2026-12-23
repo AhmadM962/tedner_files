@@ -183,7 +183,12 @@ def main():
     print(f"known tenders: {len(rows)} (from {', '.join(p.name for p in harvest_files())})")
 
     print(f"reading JONEPS fiscal-year lists {years[0]}-{years[-1]} ...")
-    live = pull_lists(years)
+    try:
+        live = pull_lists(years)
+    except Exception as e:  # noqa: BLE001 - JONEPS down, in maintenance, or answering without its form
+        print(f"!! JONEPS did not answer properly ({type(e).__name__}: {str(e)[:120]}) - not touching any file. "
+              "The site is probably down or in maintenance; try again later.")
+        sys.exit(3)
     if len(live) < 1000:
         print(f"!! only {len(live)} tenders came back from JONEPS - not touching any file. Try again later.")
         sys.exit(2)
