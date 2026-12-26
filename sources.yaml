@@ -717,13 +717,12 @@ sources:
     enabled: true
     only_matched: true
     status: tender list on miyahuna.com.jo (checked 2026-12-14)
-  - id: site_aw
+  - id: site_aw_feed   # the tender page shows cards the reader cannot use; this is the same list as a feed
     name: "Aqaba Water (شركة مياه العقبة)"
-    url: "https://aw.jo/%d8%a7%d9%84%d8%b9%d8%b7%d8%a7%d8%a1%d8%a7%d8%aa/"
+    url: "https://aw.jo/category/%d8%a7%d9%84%d8%b9%d8%b7%d8%a7%d8%a1%d8%a7%d8%aa/feed/"
     parser: notices
     enabled: true
-    only_matched: true
-    status: link only on aw.jo (checked 2026-12-14)
+    status: feed on aw.jo (checked 2026-12-26); titles often give only a tender number, so all new ones are listed
   - id: site_cegco
     name: "CEGCO (شركة توليد الكهرباء المركزية)"
     url: "https://cegco.com.jo/Advertised-Tenders"
@@ -745,12 +744,12 @@ sources:
     enabled: true
     only_matched: true
     status: tender list on hu.edu.jo (checked 2026-12-14)
-  - id: site_ttu
+  - id: site_ttu_feed   # the tender page shows cards the reader cannot use; this is the same list as a feed
     name: "Tafila Technical University (جامعة الطفيلة التقنية)"
-    url: "https://ttu.edu.jo/departments/supplies-and-procurement-directorate/"
+    url: "https://www.ttu.edu.jo/category/tenders-ann/feed/"
     parser: notices
     enabled: true
-    status: link only on ttu.edu.jo (checked 2026-12-14)
+    status: feed on ttu.edu.jo (checked 2026-12-26)
   - id: site_gju
     name: "German Jordanian University (الجامعة الألمانية الأردنية)"
     url: "https://gju.edu.jo/content/works-tenders-11160"

@@ -33,10 +33,14 @@ if (-not (Test-Path ".env")) {
 $rc = Run @("selftest.py")
 if ($rc -ne 0) {
     Add-Content -Path $Log -Value "!! self-test failed (exit $rc) - monitor NOT run, state unchanged" -Encoding UTF8
+    Run @("daily_site.py", "--exit", "$rc") | Out-Null   # records the failed run, so the alarm can see it
     exit $rc
 }
 $rc = Run @("monitor.py")
 Add-Content -Path $Log -Value ("[{0}] monitor finished, exit code {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $rc) -Encoding UTF8
+
+# open-tender pages and the sign of life on the SenEye site (never changes the monitor's result)
+Run @("daily_site.py", "--exit", "$rc") | Out-Null
 
 # keep the last 60 logs
 Get-ChildItem "logs\monitor_*.log" | Sort-Object LastWriteTime -Descending | Select-Object -Skip 60 | Remove-Item -ErrorAction SilentlyContinue

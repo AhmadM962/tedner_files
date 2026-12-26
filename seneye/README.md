@@ -53,6 +53,17 @@ python seneye\build_intel.py        # data -> intel\*.csv
 | `harvest_wb_plans.py` | World Bank procurement plans: IT purchases before they are advertised, in `donors\wb_plans.csv` |
 | `tech_stage.py` | Bidders dropped at the technical stage of two-envelope tenders, in `data\tech_stage.csv` |
 
+## After every monitor run
+
+`run_monitor.ps1` ends with `daily_site.py`, which updates two files on the site and pushes them. It sends no e-mail.
+
+| File on the site | What it is |
+|---|---|
+| `data/tender_pages.json` | One page per open in-scope tender, made by `build_tender_pages.py`: dates, bonds, what bidders must show, who usually bids. Read by fixed rules, with the page and the words found |
+| `data/heartbeat.csv` | When the monitor last ran, and last ran well |
+
+A GitHub job in the SenEye repo, `monitor-alarm.yml`, reads the heartbeat at 17:00 every day. It opens an issue when the last good run is more than 30 hours old, and closes it when the monitor is back. It works even when the PC is off.
+
 ## Corrections kept by hand
 
 | File | Use |

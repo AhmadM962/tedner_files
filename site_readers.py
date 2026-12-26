@@ -10,14 +10,18 @@ logic as seneye/harvest_archive.py, which uses it for the 2023+ archive.
   generic_items(html, base)   any other tenders page: table rows, list items and
                               cards that look like a tender notice (a tender word,
                               plus a date, a number or a document)
-  read_notices(html, base)    template first, generic if the template finds nothing
+  feed_items(xml, base)       a WordPress category feed
+  read_notices(html, base)    feed if it is one; else template first, generic if the template finds nothing
 
 Each item: {title, published, deadline, summary, url, tender_no, documents}
 (published / deadline are datetime or None).
 """
+import html as html_mod
 import re
 from datetime import datetime
+from email.utils import parsedate_to_datetime
 from urllib.parse import urljoin
+from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup
 
@@ -126,5 +130,30 @@ def generic_items(html, base):
     return out
 
 
+def feed_items(xml, base):
+    """A WordPress category feed (RSS): title, publish date, text and link of each post. For sites whose own
+    tender page shows cards this module cannot read (Aqaba Water, Tafila Technical University)."""
+    out = []
+    for it in ElementTree.fromstring(xml.strip().encode("utf-8")).iter("item"):
+        def g(tag):
+            return html_mod.unescape(it.findtext(tag) or "").strip()
+
+        title = " ".join(g("title").split())
+        if not title:
+            continue
+        body = g("{http://purl.org/rss/1.0/modules/content/}encoded") or g("description")
+        text = " ".join(BeautifulSoup(body, "lxml").get_text(" ").split()) if body else ""
+        try:
+            pub = parsedate_to_datetime(g("pubDate")).replace(tzinfo=None)
+        except (TypeError, ValueError):
+            pub = None
+        no = NO_RX.search(title + " " + text)
+        out.append({"title": title[:300], "published": pub, "deadline": None, "summary": text[:400],
+                    "url": g("link") or base, "tender_no": no.group(1).strip() if no else "", "documents": ""})
+    return out
+
+
 def read_notices(html, base):
+    if html.lstrip()[:200].lower().startswith(("<?xml", "<rss")):
+        return feed_items(html, base)
     return template_items(html, base) or generic_items(html, base)

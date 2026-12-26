@@ -404,6 +404,37 @@ def main():
               and _bi.renewal_stage(_T("2026-11-04"), dict(_s, status="ملغي / دعوة عطاء"), _T("2026-12-24")) == "due"
               and _bi.renewal_stage(_T("2027-02-01"), None, _T("2026-12-24")) == "next 90 days")
 
+        # ---- tender lists published as a feed (Aqaba Water, Tafila Technical University) ----
+        import site_readers as _sr
+        from datetime import datetime as _dt
+        _fd = _sr.read_notices('<?xml version="1.0" encoding="UTF-8"?><rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>x</title>'
+                               '<item><title>استدراج عروض (22/ 2026) تجديد عقد الصيانة لمنتجات اوراكل</title><link>https://www.ttu.edu.jo/14176/</link>'
+                               '<pubDate>Wed, 18 Nov 2026 10:41:37 +0000</pubDate><content:encoded><![CDATA[<p>آخر موعد 30/11/2026</p>]]></content:encoded></item>'
+                               '</channel></rss>', "https://www.ttu.edu.jo/")
+        check("Tender feed: title, date, text and link are read",
+              len(_fd) == 1 and "اوراكل" in _fd[0]["title"] and _fd[0]["published"] == _dt(2026, 11, 18, 10, 41, 37)
+              and _fd[0]["url"].endswith("/14176/") and "30/11/2026" in _fd[0]["summary"])
+
+        # ---- open tender pages: only what the document says ----
+        import build_tender_pages as _tp
+        _f, _d = _tp.read_documents([("d.pdf", 3, _tp.clean(
+            "(%10) من قيمة الإحالة ضمان الأداء (كفالة التنفيذ)\n(%5) من قيمة الإحالة لمدة 3 سنوات (كفالة الصيانة)\n"
+            "Bidder shall submit proof of partnership with the Cisco/Splunk, valid for at least the past year.\nنموذج تفويض الجهة المصنعة (ان كان مطلوبا)\n"
+            "تأمين حسن التنفيذ لا يقل عن 20% من قيمة الخدمات غير المنفذة"))])
+        check("Tender pages: bonds from the right table row, partner condition with its page, blank forms and penalties left out",
+              {x["key"]: x["value"] for x in _f} == {"performance_bond": "10%", "maintenance_bond": "5%"}
+              and [(x["key"], x["page"]) for x in _d] == [("partner", 3)] and "Splunk" in _d[0]["quote"])
+        check("Tender pages: an unlikely offer validity is flagged, not repeated as fact",
+              "probably days" in _tp.validity("90 أشهر") and _tp.validity("3 أشهر") == "3 months" and _tp.validity("120 أيام") == "120 days")
+
+        # ---- sign of life for the alarm ----
+        import daily_site as _ds
+        _hb = Path(tempfile.mkdtemp()) / "heartbeat.csv"
+        _g = _ds.beat(_hb, 0, _dt(2026, 12, 27, 8, 5, tzinfo=_ds.AMMAN))
+        _b = _ds.beat(_hb, 1, _dt(2026, 12, 27, 14, 35, tzinfo=_ds.AMMAN))
+        check("Heartbeat: a failed run is recorded but keeps the time of the last good one",
+              _g["last_good_run"] == "2026-12-27T08:05:00+03:00" and _b["last_good_run"] == _g["last_good_run"] and _b["last_run"] > _g["last_run"])
+
         # ---- JONEPS list: brand-new tenders ----
         import refresh_joneps as _rj
         _bar = "".join(f"<a{{}}>{x}</a>" for x in ("الاستفسار", "الايداع", "مفتوح", "محال مبدئيا", "محال نهائيا"))
