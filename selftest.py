@@ -349,6 +349,10 @@ def main():
               and _tier("وحدات تخزين معدنية / مستشفى الاميرة بسمة الجديد") not in _in
               and _tier("Supply of HDMI SWITCH") not in _in
               and _tier("قرار اللجنة الفنية للعطاء رقم EPP-CCP-01/2023") not in _in)
+        check("Fit: heart stents, surgical mesh, road posts and housing works are not networks",
+              all(_tier(x) not in _in for x in ("شبكات وبالونات القلب", "تأمين احتياجات المستشفى من الشبكات الجراحية Mesh",
+                                                "Delineator post للسلامة المرورية", "أعمال البنية التحتية لمشروع إسكان جريبا"))
+              and _tier("البنية التحتية لمشروع تحليل الذكاء الاصطناعي") in _in)
         check("Fit: award-line text cannot turn radar or printer ink into core (Thales, toner code LMS)",
               _tier("توريد وتركيب وتشغيل نظام راداري DME TO DME", extra="Thales انظمة مراقبة رادارية", awarded=True) not in _in
               and _tier("شراء أحبار ودرمات للطابعات والفاكسات والات التصوير", extra="ORINK TONER Brother LMS 5340", awarded=True) not in _in
@@ -387,6 +391,10 @@ def main():
                   {"no": "2026009999-00", "title": "شراء اثاث مكتبي", "status": "دعوة عطاء",
                    "published": _T("2026-12-07"), "deadline": _T("2026-12-30")}]
         _s = _bi.successor_of("تجديد رخص نظام Splunk Enterprise Security", _T("2026-01-04"), "2025004038-01", _cands)
+        _other = [{"no": "2025001411-00", "title": "تجديد رخص نظام نوتانكس", "status": "دعوة عطاء",
+                   "published": _T("2025-06-01"), "deadline": _T("2025-06-20")}]
+        check("Renewals: sharing only generic words (renew licences of a system) is not a successor",
+              _bi.successor_of("تجديد رخص نظام DLP", _T("2025-03-06"), "2025000153-01", _other) is None)
         check("Renewals: the later look-alike tender of the same buyer is the successor (not itself, not furniture)",
               _s is not None and _s["no"] == "2026004782-01"
               and _bi.successor_of("تجديد رخص نظام Splunk", _T("2027-01-01"), "2025004038-01", _cands) is None)
@@ -395,6 +403,28 @@ def main():
               and _bi.renewal_stage(_T("2026-11-04"), dict(_s, deadline=_T("2026-12-14")), _T("2026-12-24")) == "re-tendered"
               and _bi.renewal_stage(_T("2026-11-04"), dict(_s, status="ملغي / دعوة عطاء"), _T("2026-12-24")) == "due"
               and _bi.renewal_stage(_T("2027-02-01"), None, _T("2026-12-24")) == "next 90 days")
+
+        # ---- two-envelope tenders ----
+        import tech_stage as _ts
+        _pg = ("<div>نتائج فتح العروض الفنية</div><td>[200000001] شركة أ</td><td>2026-01-05 11:20</td><td>[200000002] شركة ب</td><td>2026-01-05 11:40</td>"
+               "<div>نتائج فتح العروض المالية</div><td>[200000001] شركة أ</td><td>2026-01-05 11:20</td>")
+        check("Two-envelope tenders: every technical bidder is counted, not only those whose price was opened",
+              [x[0] for x in _ts.technical_bidders(_pg)[0]] == ["200000001", "200000002"] and _ts.technical_bidders(_pg)[1]
+              and _ts.technical_bidders("<td>[200000001] x 2026-01-05 11:20</td>") == ([], False))
+
+        # ---- World Bank procurement plans ----
+        import harvest_wb_plans as _wb
+        _txt = ("JO-MOIT-IDF-1-GO-RFB\n/ Supply and Sto rage of IT Systems\nIBRD / 93850\nPost Request for Bids\nN 120,000.00 0.00\n"
+                "Pending Impl ementation\n2027-07-01 2027-07-12 2027-09-13 2028-01-10 2028-03-01 2028-12-04\n"
+                "JO-NAF-2-GO-RFQ / Su pply of chairs\nTF / D0786 Post\nN 0.00\nCanceled 2024-01-01\n")
+        _pl = list(_wb.parse_plan(_txt))
+        check("World Bank plans: purchases, estimate, broken words and stage read correctly; a missing estimate stays empty",
+              [x["reference"] for x in _pl] == ["JO-MOIT-IDF-1-GO-RFB", "JO-NAF-2-GO-RFQ"]
+              and _pl[0]["estimate_usd"] == 120000 and _pl[1]["estimate_usd"] == ""
+              and _wb.mend(_pl[0]["description"], _wb.vocabulary([_txt])) == "Supply and Storage of IT Systems"
+              and _wb.stage_of(_pl[0]["status"], _pl[0]["dates"], "2026-12-26") == "not yet advertised"
+              and _wb.stage_of(_pl[0]["status"], _pl[0]["dates"], "2027-08-01") == "open or about to open"
+              and _wb.stage_of(_pl[1]["status"], _pl[1]["dates"], "2026-12-26") == "cancelled")
 
         # ---- weekly top 10 (build_brief) ----
         import build_brief as _bb

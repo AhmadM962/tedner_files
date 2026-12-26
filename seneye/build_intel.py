@@ -76,13 +76,20 @@ def title_words(text):
     return {w for w in t.split() if len(w) > 2 and not w.isdigit()}
 
 
-def successor_of(title, awarded, tender_no, candidates, min_overlap=0.6):
+# Words nearly every renewal title carries: they say "a renewal", not which one.
+GENERIC = set(normalize("عطاء شراء تجديد رخص رخصه نظام نظم عقد اتفاقيه خدمات خدمه صيانه الصيانه دعم الدعم فني الفني اجهزه لاجهزه الخاص الخاصه "
+                        "الخاصة بتقديم تقديم وزاره الوزاره العدل لوزاره وتجديد وصيانه ودعم العامله للعام لعام من في على rfq rfp for the and of "
+                        "renewal support license licenses maintenance services purchase buy contract system tender ministry justice").split())
+
+
+def successor_of(title, awarded, tender_no, candidates, min_overlap=0.6, brands_of=None, brands=()):
     """The later tender that replaces a contract: same buyer, published after the award, a different
     tender number, and a title sharing at least `min_overlap` of its words (Jaccard). The latest wins.
 
     candidates: [{"no", "title", "published" (Timestamp), "status", "deadline" (Timestamp or NaT)}]
     """
     a = title_words(title)
+    own = set(brands) | (brands_of(title) if brands_of else set())
     best = None
     for c in candidates:
         if pd.isna(c["published"]) or pd.isna(awarded) or c["published"] <= awarded:
@@ -90,7 +97,16 @@ def successor_of(title, awarded, tender_no, candidates, min_overlap=0.6):
         if c["no"][:10] == tender_no[:10]:
             continue
         b = title_words(c["title"])
-        if a and b and len(a & b) / len(a | b) >= min_overlap and (best is None or c["published"] > best["published"]):
+        if not a or not b:
+            continue
+        ga, gb = a - GENERIC, b - GENERIC
+        if ga and gb and not ga & gb:
+            continue  # only the generic words match ("renew licences of a ... system"): a different product
+        if brands_of and own:
+            other = brands_of(c["title"])
+            if other and not other & own:
+                continue  # both name a brand and they differ
+        if len(a & b) / len(a | b) >= min_overlap and (best is None or c["published"] > best["published"]):
             best = c
     return best
 
@@ -110,6 +126,15 @@ def renewal_stage(expected_tender, successor, today):
     if expected_tender <= today + pd.Timedelta(days=90):
         return "next 90 days"
     return "later"
+
+
+def read_checked(name, col):
+    """seneye/<name> keyed by tender_no: {no: value of col} or {no: whole row}. Missing file = nothing checked yet."""
+    p = HERE / name
+    if not p.exists():
+        return {}
+    d = pd.read_csv(p, dtype=str, encoding="utf-8-sig").fillna("")
+    return dict(zip(d.tender_no, d[col])) if col else {r["tender_no"]: r for r in d.to_dict("records")}
 
 
 def money(x):
@@ -177,7 +202,12 @@ def main():
     t = t.merge(val, left_on="tender_no", right_index=True, how="left")
     sit_bid = set(bids[bids.bidder_no == SENIORS_IT_NO].tender_no)
     sit_won = set(aw[aw.winner_no == SENIORS_IT_NO].tender_no)
-    t["bidders"] = t.tender_no.map(bids.groupby("tender_no").bidder_no.nunique())
+    # companies knocked out at the technical opening never appear in the price table: count them too
+    everyone = bids[["tender_no", "bidder_no"]]
+    tech = DATA / "tech_stage.csv"
+    if tech.exists():
+        everyone = pd.concat([everyone, pd.read_csv(tech, dtype=str, encoding="utf-8-sig")[["tender_no", "bidder_no"]]])
+    t["bidders"] = t.tender_no.map(everyone.groupby("tender_no").bidder_no.nunique())
     t["seniors_it"] = t.tender_no.map(lambda n: "won" if n in sit_won else ("bid" if n in sit_bid else ""))
     t.to_csv(OUT / "tenders.csv", index=False, encoding="utf-8-sig")
     tix = t.set_index("tender_no")
@@ -191,6 +221,9 @@ def main():
     title_brands = {no: (fit.classify(ti).partner_brands + fit.classify(ti).other_brands + [""])[0]
                     for no, ti in zip(aw.tender_no, aw.title)}
     aw.loc[aw.brand == "", "brand"] = aw.loc[aw.brand == "", "tender_no"].map(title_brands)
+    # "brand" is the first brand of the line; a line sold as one price for several makers lists them all here,
+    # so a brand's total can be split into its own lines and shared ones
+    aw["line_brands"] = [" | ".join(f.partner_brands + f.other_brands) or b for f, b in zip(line_fit, aw.brand)]
     aw["partner_brand"] = aw.brand.isin(fit.partners.keys())
     aw.drop(columns=["spec"]).to_csv(OUT / "award_lines.csv", index=False, encoding="utf-8-sig")
 
@@ -284,6 +317,14 @@ def main():
         if code:
             by_buyer.setdefault(code, []).append(cand)
         by_buyer.setdefault("name:" + normalize(_name), []).append(cand)  # new tenders often carry no code yet
+    # hand-checked facts: which tender replaced which, and terms read in the tender documents
+    links = read_checked("renewal_links.csv", "successor_no")
+    evidence = read_checked("term_evidence.csv", None)
+    by_no = {c["no"]: c for lst in by_buyer.values() for c in lst}
+
+    def brands_of(text):
+        r = fit.classify(text)
+        return set(r.partner_brands) | set(r.other_brands)
     fc = []
     for no, g in aw[aw.fit.isin(IN_SCOPE)].groupby("tender_no"):
         title = g.title.iloc[0]
@@ -295,14 +336,26 @@ def main():
             term, src = term_months(prods), "award line"
         if not term and no in doc_term.index:
             term, src = doc_term[no], "documents"
+        ev = evidence.get(no, {})
+        if ev.get("term_months") == "none":
+            continue  # checked by hand: nothing here renews
+        if ev.get("term_months") == "assume":
+            term = None  # checked by hand: the document states no term
+        elif ev.get("term_months"):
+            term, src = int(ev["term_months"]), "read in the tender document"
         if not term:
             term, src = 12, "assumed (yearly)"
         start = g.date.max()
         if term > 60 or pd.isna(start):
             continue
         expiry = start + pd.DateOffset(months=int(term))
+        if ev.get("end_date"):
+            expiry, src = pd.Timestamp(ev["end_date"]), "end date in the tender document"
+            term = max(1, round((expiry - start).days / 30.4))
         succ = successor_of(title, start, no, by_buyer.get(g.entity_code.iloc[0], [])
-                            + by_buyer.get("name:" + normalize(g.entity.iloc[0]), []))
+                            + by_buyer.get("name:" + normalize(g.entity.iloc[0]), []),
+                            brands_of=brands_of, brands=[x for x in g.brand if x])
+        succ = by_no.get(links.get(no, ""), succ)
         fc.append({
             "stage": renewal_stage(expiry - pd.DateOffset(months=2), succ, TODAY),
             "successor_no": succ["no"] if succ else "",

@@ -24,3 +24,9 @@ seneye/health/
 seneye/seniorsit/
 state/*.bak
 state/*.tmp
+
+# never publish: model-level installed base, end-of-support state, Qatar data
+private/
+installed_*.csv
+facts_models*.csv
+qatar*

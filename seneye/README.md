@@ -44,4 +44,37 @@ python seneye\build_intel.py        # data -> intel\*.csv
 | `renewal_forecast.csv` | Licences and support contracts coming up for renewal, with the incumbent and last price |
 | `market.csv` | Awarded value by solution area and year |
 
-**Keep `seneye\` out of the public GitHub repo.** It holds competitor and price analysis.
+## Weekly run
+
+`seneye\overnight_pipeline.ps1 -SkipBudget -Publish` runs every step in order. Two steps were added on 26 December 2026:
+
+| Script | What it adds |
+|---|---|
+| `harvest_wb_plans.py` | World Bank procurement plans: IT purchases before they are advertised, in `donors\wb_plans.csv` |
+| `tech_stage.py` | Bidders dropped at the technical stage of two-envelope tenders, in `data\tech_stage.csv` |
+
+## Corrections kept by hand
+
+| File | Use |
+|---|---|
+| `renewal_links.csv` | Old contract and the tender that replaced it, when the titles are too different to match |
+| `term_evidence.csv` | Contract length read from the documents, when the automatic reading was wrong or missing |
+| `notice_deadlines.csv` | Real closing dates, when a website only shows the date its page expires |
+
+In `award_lines.csv`, `line_brands` lists every brand sold in one line. Some awards price several brands together, so don't credit the full amount to one of them.
+
+## What the tender documents show
+
+From `doc_intel\`, using JONEPS data to 10 December 2026:
+
+- The incumbent kept 26 of 29 repeat contracts, and 17 of the 29 had one bidder.
+- The cheapest bid won 104 of 149 contested tenders with one winner: 51 of 59 with two bidders, 19 of 45 with four or more.
+- In 24 two-envelope tenders, 48 of 101 bidders never had their price opened.
+- 89 of 296 tender documents from 2025-26 ask for a vendor partner status or a manufacturer's authorisation.
+- 53 of 407 planned purchases due before October 2026 could be matched to a tender.
+
+The scripts in `doc_intel\` were one-off readings, kept to show how these figures were made. The weekly run does not use them.
+
+## What stays out of this public repo
+
+Equipment models and end-of-support dates by public body, Qatar data, `.env`, and any internal Seniors IT data. `.gitignore` covers the known file names.

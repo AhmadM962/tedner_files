@@ -103,7 +103,7 @@ solution_areas:
 # which competitor vendor the client is locked into).
 partners:
   Palo Alto: ["palo ?alto", paloalto, "pa-\\d", prisma, cortex, "بالو ?التو"]
-  Fortinet: [fortinet, fortigate, "forti(analyzer|manager|mail|web|client|edr|siem|sandbox|switch|ap|adc|nac)", فورتي]
+  Fortinet: [fortinet, "forti ?gate", "forti(analyzer|manager|mail|web|client|edr|siem|sandbox|switch|ap|adc|nac)", فورتي]
   Sophos: [sophos, سوفوس]
   Trellix: [trellix, mcafee, fireeye, ماكافي]
   Kaspersky: [kaspersky, كاسبر]
@@ -194,7 +194,11 @@ partner_work:
 not_what_it_seems: [regulatory sandbox, hdmi switch, kvm switch, pressure switch, float switch, limit switch, light switch,
                     وحدات تخزين معدنيه, وحده تخزين معدنيه, رفوف ووحدات تخزين, وحدات تخزين للمستودعات, اختراق طبقات,
                     penetration measurement, penetration rate, market penetration, شبكه ري, شبكات ري, شبكه الري, شبكات الري,
-                    recovery pump, water recovery, cost recovery, recovery room, غرفه الافاقه]
+                    recovery pump, water recovery, cost recovery, recovery room, غرفه الافاقه,
+                    # medical "nets" (stents, surgical mesh), road signs, power grids, civil works (26 Dec)
+                    شبكات القلب, شبكات وبالونات القلب, الشبكات الجراحيه, شبكات خاصه لتنظير, delineator, الشبكه الكهربائيه, حاسبه كهربائيه,
+                    شبكه شوارع, شبكه البخار, البنيه التحتيه لمشروع اسكان, البنيه التحتيه لمشروع مدينه, البنيه التحتيه لاسكان, البنيه التحتيه لسوق,
+                    البنيه التحتيه للقطعه, البنيه التحتيه المتضرره, الات تصوير الوثائق]
 
 # Brands that also make PCs and printers. Naming one of them on a tender that is only about
 # end-user devices does not make it infrastructure.

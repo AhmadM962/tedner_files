@@ -137,10 +137,10 @@ class Fit:
             # Once it is awarded and the award lines still show no solution area and no
             # infrastructure brand, it was what it looked like: a telecom-service or software
             # contract, or something filed under an IT category on JONEPS. It then stops counting.
-            service_only = not ob_infra and any(k in out for k in ("telecom services", "software development"))
+            service_only = not ob_infra and any(k in out for k in ("telecom services", "software development", "printing"))
             category_only = not ob_infra and not general
             if awarded and (service_only or category_only):
-                what = ", ".join(k for k in out if k in ("telecom services", "software development")) or "IT category only"
+                what = ", ".join(k for k in out if k in ("telecom services", "software development", "printing")) or "IT category only"
                 return FitResult("peripheral", 15, areas, pb, ob, pw, out,
                                  f"out-of-scope IT, confirmed by the award: {what}")
             score = 55 if ob else 45

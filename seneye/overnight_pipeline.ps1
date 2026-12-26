@@ -97,6 +97,8 @@ if (-not $SkipJoneps) {
     } else { Say "OCR skipped: PyMuPDF is not installed" }
     $rc = Run @("seneye\parse_awards.py")
     if ($rc -ne 0) { Say "!! parse_awards exited with $rc - intel tables are rebuilt from the previous parse"; $JonepsOk = $false }
+    $rc = Run @("seneye\tech_stage.py")
+    if ($rc -ne 0) { Say "tech_stage exited with $rc - keeping the previous technical-stage bidders" }
 } else { Say "0/4 JONEPS refresh skipped" }
 
 Say "1/4 procurement plans (current list + FY by plan number)"
@@ -116,6 +118,8 @@ if (-not $SkipBudget) {
 Say "3/4 donor-funded notices (World Bank, TED) + accounts + pipeline"
 $rc = Run @("seneye\harvest_donors.py")
 if ($rc -ne 0) { Say "harvest_donors exited with $rc - keeping the previous donor data" }
+$rc = Run @("seneye\harvest_wb_plans.py")
+if ($rc -ne 0) { Say "harvest_wb_plans exited with $rc - keeping the previous World Bank plans" }
 $rc = Run @("seneye\entities.py")
 $rc = Run @("seneye\build_intel.py")
 if ($rc -ne 0) { Say "!! build_intel exited with $rc - the site keeps the previous JONEPS tables"; $JonepsOk = $false }

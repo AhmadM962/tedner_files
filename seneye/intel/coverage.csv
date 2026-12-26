@@ -27,48 +27,43 @@
 150500000,دائرة المشتريات الحكومية,AM 2 - Finance & Revenue,"Finance, revenue & customs",Government Procurement Department,7,3,10520.96,0,0,المدن الذكية لتصميم وتطوير برامج وأنظمة الحاسوب,0.0
 180100000,وزارة السياحة والآثار,AM 1 - Ministries,Ministries,Ministry of Tourism,2,0,8316.03,0,0,شركة الاسواق الحقيقيه للتصوير ثلاثي الابعاد,0.0
 030400000,وكالة الأنباء الأردنية,AM 3 - Regulators & Agencies,Departments & agencies,Petra News Agency,1,1,6983.2,0,0,الحلول المرتبة لتجارة انظمة كاميرات المراقبة,0.0
-220100000,وزارة الزراعة,AM 1 - Ministries,Ministries,,1,0,6615.0,0,0,الخطوط الاذكى للطاقة المتجددة,0.0
 813100000,هيئة تنظيم النقل البري,AM 3 - Regulators & Agencies,Regulators & commissions,,1,1,5800.0,0,0,اجياد الاردن للانظمة التقنية,0.0
 91320400,بلدية معدي,AM 5 - Municipalities & State Companies,Municipalities & local,,1,1,3940.0,0,0,برج الفيصلية التجارية,0.0
 260100000,وزارة التعليم العالي و البحث العلمي,AM 4 - Health & Education,Education & universities,,5,4,3555.435,0,0,شركة القزحية للتكنولوجيا,0.0
-270100003,مستشفى الأمير حمزة,AM 3 - Regulators & Agencies,Departments & agencies,,2,1,498.8,0,0,الانظمه الذكيه للكمبيوتر,0.0
-,وزارة الأشغال العامة والاسكان/قسم لجنة الشراء الرئيسية,Unassigned,,,2,2,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
-,هيئة تنظيم النقل البري,Unassigned,,,1,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
-,هيئة تنظيم الطيران المدني,Unassigned,,,2,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
-,هيئة الطاقة الذرية الاردنية,Unassigned,,,1,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
-,دائرة المشتريات الحكومية,Unassigned,,,1,0,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
+270100003,مستشفى الأمير حمزة,AM 3 - Regulators & Agencies,Departments & agencies,,1,1,498.8,0,0,الانظمه الذكيه للكمبيوتر,0.0
 ,دائرة الجمارك الأردنية,Unassigned,,,1,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
 ,بلدية معاذ بن جبل,Unassigned,,,2,2,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
 ,الجامعة الألمانية الأردنية,Unassigned,,,1,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
-210100000,وزارة الأشغال العامة والاسكان/قسم لجنة الشراء الرئيسية,AM 1 - Ministries,Ministries,Ministry of Public Works and Housing,1,1,0.0,0,0,,0.0
-160200000,وزارة الصناعة والتجارة والتموين / دائرة مراقبة الشركات,AM 2 - Finance & Revenue,"Finance, revenue & customs",Ministry of Industry and Trade,2,0,0.0,0,0,,0.0
-130200000,دائرة الشؤون الفلسطينية,AM 3 - Regulators & Agencies,Departments & agencies,,1,0,0.0,0,0,,0.0
+,وزارة الأشغال العامة والاسكان/قسم لجنة الشراء الرئيسية,Unassigned,,,2,2,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
 150400000,وزارة المالية / دائرة الأراضي والمساحة,AM 2 - Finance & Revenue,"Finance, revenue & customs",Department of Lands and Survey,2,1,0.0,0,0,شركة عوني احمد ناصر علاونه وشركاه,0.0
-,وزارة الصحة,Unassigned,,,1,0,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
-,وزارة الأشغال العامة والاسكان/مشتريات لوازم,Unassigned,,,2,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
-,وزارة الاقتصاد الرقمي والريادة,Unassigned,,,2,0,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
-,وزارة الخارجية وشؤون المغتربين,Unassigned,,,4,3,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
-,وزارة النقل,Unassigned,,,3,3,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
-,وزارة المالية,Unassigned,,,1,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
-,وزارة الصناعة والتجارة والتموين,Unassigned,,,1,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
-020101000,مجلس الأعيان,AM 3 - Regulators & Agencies,Regulators & commissions,,1,0,0.0,0,0,,0.0
-060100000,هيئة الخدمة والادارة العامة,AM 3 - Regulators & Agencies,Regulators & commissions,Public Service and Administration Authority,1,1,0.0,0,0,,0.0
-030200000,ديوان التشريع والرأي,"AM 6 - Justice, Cyber & Digital",Justice & judiciary,,1,0,0.0,0,0,,0.0
 070200000,وزارة الشؤون السياسية والبرلمانية,AM 1 - Ministries,Ministries,,1,0,0.0,0,0,,0.0
 120100000,دائرة قاضي القضاة,"AM 6 - Justice, Cyber & Digital",Justice & judiciary,Supreme Judge Department,1,0,0.0,0,0,,0.0
-350100000,هيئة الاعلام,AM 3 - Regulators & Agencies,Regulators & commissions,,1,0,0.0,0,0,,0.0
-312000000,بنك تنمية المدن والقرى,AM 3 - Regulators & Agencies,Departments & agencies,,1,0,0.0,0,0,,0.0
-300100000,وزارة الثقافة,AM 1 - Ministries,Ministries,Ministry of Culture,1,0,0.0,0,0,,0.0
+130200000,دائرة الشؤون الفلسطينية,AM 3 - Regulators & Agencies,Departments & agencies,,1,0,0.0,0,0,,0.0
+060100000,هيئة الخدمة والادارة العامة,AM 3 - Regulators & Agencies,Regulators & commissions,Public Service and Administration Authority,1,1,0.0,0,0,,0.0
+,وزارة الأشغال العامة والاسكان/مشتريات لوازم,Unassigned,,,2,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
+,هيئة تنظيم الطيران المدني,Unassigned,,,2,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
+,هيئة تنظيم النقل البري,Unassigned,,,1,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
+,وزارة الخارجية وشؤون المغتربين,Unassigned,,,4,3,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
+,وزارة الاقتصاد الرقمي والريادة,Unassigned,,,2,0,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
+,وزارة الصناعة والتجارة والتموين,Unassigned,,,1,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
+,وزارة الصحة,Unassigned,,,1,0,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
+,وزارة المالية,Unassigned,,,1,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
+,وزارة النقل,Unassigned,,,3,3,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
+020101000,مجلس الأعيان,AM 3 - Regulators & Agencies,Regulators & commissions,,1,0,0.0,0,0,,0.0
+030200000,ديوان التشريع والرأي,"AM 6 - Justice, Cyber & Digital",Justice & judiciary,,1,0,0.0,0,0,,0.0
+,هيئة الطاقة الذرية الاردنية,Unassigned,,,1,1,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
+,دائرة المشتريات الحكومية,Unassigned,,,1,0,0.0,0,0,المركزالدولي للتدريب والاستشارات,0.0
 310100000,وزارة النقل,AM 1 - Ministries,Ministries,,12,5,0.0,1,0,,8.0
-220140250,وزارة الزراعة / المركز الوطني للبحث والارشاد الزراعي,AM 1 - Ministries,Ministries,,1,0,0.0,0,0,,0.0
+300100000,وزارة الثقافة,AM 1 - Ministries,Ministries,Ministry of Culture,1,0,0.0,0,0,,0.0
+160200000,وزارة الصناعة والتجارة والتموين / دائرة مراقبة الشركات,AM 2 - Finance & Revenue,"Finance, revenue & customs",Ministry of Industry and Trade,2,0,0.0,0,0,,0.0
+210100000,وزارة الأشغال العامة والاسكان/قسم لجنة الشراء الرئيسية,AM 1 - Ministries,Ministries,Ministry of Public Works and Housing,1,1,0.0,0,0,,0.0
 210200000,دائرة العطاءات الحكومية,AM 2 - Finance & Revenue,"Finance, revenue & customs",,2,1,0.0,0,0,,0.0
-810900000,المؤسسة الإستهلاكية المدنية,AM 5 - Municipalities & State Companies,State companies & authorities,,3,2,0.0,0,0,,0.0
-810500000,المؤسسة العامة للاسكان والتطوير الحضري,AM 5 - Municipalities & State Companies,State companies & authorities,,2,0,0.0,0,0,,0.0
+220140250,وزارة الزراعة / المركز الوطني للبحث والارشاد الزراعي,AM 1 - Ministries,Ministries,,1,0,0.0,0,0,,0.0
 812000000,صندوق المعونة الوطنية,AM 3 - Regulators & Agencies,Departments & agencies,,1,0,0.0,0,0,,0.0
-604000012,الجامعة الاردنية,AM 4 - Health & Education,Education & universities,,1,0,0.0,0,0,,0.0
-814300000,هيئة الاوراق المالية,AM 2 - Finance & Revenue,"Finance, revenue & customs",Jordan Securities Commission,1,1,0.0,0,0,,0.0
+810900000,المؤسسة الإستهلاكية المدنية,AM 5 - Municipalities & State Companies,State companies & authorities,,3,2,0.0,0,0,,0.0
+312000000,بنك تنمية المدن والقرى,AM 3 - Regulators & Agencies,Departments & agencies,,1,0,0.0,0,0,,0.0
+350100000,هيئة الاعلام,AM 3 - Regulators & Agencies,Regulators & commissions,,1,0,0.0,0,0,,0.0
 815100000,هيئة تنظيم الطيران المدني,AM 3 - Regulators & Agencies,Regulators & commissions,Civil Aviation Regulatory Commission,2,1,0.0,0,0,,0.0
+814300000,هيئة الاوراق المالية,AM 2 - Finance & Revenue,"Finance, revenue & customs",Jordan Securities Commission,1,1,0.0,0,0,,0.0
 91211000,بلدية معاذ بن جبل,AM 5 - Municipalities & State Companies,Municipalities & local,,2,2,0.0,0,0,,0.0
 815500000,شركة الكهرباء الوطنية,AM 5 - Municipalities & State Companies,State companies & authorities,,19,11,0.0,1,0,,5.0
-91240100,بلدية عجلون الكبرى,AM 5 - Municipalities & State Companies,Municipalities & local,,5,0,0.0,0,0,,0.0
-91320700,بلدية عين الباشا,AM 5 - Municipalities & State Companies,Municipalities & local,,1,0,0.0,0,0,,0.0
