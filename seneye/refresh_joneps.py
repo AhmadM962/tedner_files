@@ -74,7 +74,10 @@ def rows_with_stage(html):
         args = [x.strip().strip("'") for x in DETAIL_RE.search(a["onclick"]).group(1).split(",")]
         nxt = tr.find_next_sibling("tr")
         cur = nxt.select("a.current") if nxt else []
-        stage = cur[-1].get_text(" ", strip=True) if cur else (clean(nxt.get_text(" ")) if nxt else "")
+        # a tender just published has a progress bar with no current step: that is an open invitation,
+        # not the last step printed on the bar ("محال نهائيا")
+        steps = nxt.select(".step a") if nxt else []
+        stage = cur[-1].get_text(" ", strip=True) if cur else ("" if steps else clean(nxt.get_text(" ")) if nxt else "")
         raw_no = clean(tds[0].get_text())
         m = re.match(r"(\d+-\d+)", raw_no)
         out.append({"tender_no": m.group(1) if m else raw_no, "title": clean(tds[1].get_text(" ")),
@@ -145,6 +148,12 @@ def fetch_details(new_rows, threads=3):
     return out
 
 
+def misread_award(old_status, list_stage):
+    """True for a final award that came only from the list page (no " / " of a detail page) while the list now
+    shows an earlier step: until 26 Dec 2026 brand-new tenders were stored that way."""
+    return status_rank(old_status) == 3 and " / " not in old_status and -1 < list_rank(list_stage) < 3
+
+
 def row_from_detail(x, kv, de_block):
     title = clean(kv.get("اسم العطاء (عربي)")) or x["title"]
     en = clean(kv.get("اسم العطاء (انجلبزي)"))
@@ -167,6 +176,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--recent", action="store_true", help="only this fiscal year and last (quick)")
     ap.add_argument("--no-details", action="store_true", help="do not open new tenders' detail pages")
+    ap.add_argument("--max-details", type=int, default=0, help="open at most this many detail pages, newest tenders first")
     a = ap.parse_args()
     t0 = time.time()
     now = datetime.now()
@@ -211,7 +221,11 @@ def main():
         r["status_checked"] = today
         old, lr = r["status"], list_rank(x["stage"])
         sr = status_rank(old)
-        if (lr == -1 and sr != -1) or (sr != -1 and lr > sr):
+        if misread_award(old, x["stage"]):
+            r["status"] = f"{RANK_TEXT[lr]} (تحديث {today})"
+            changes.append({"tender_no": no, "title": r["title"], "entity": r["requesting_entity"] or r["procuring_entity"],
+                            "old_status": old + " (misread)", "new_status": RANK_TEXT[lr], "seen": today})
+        elif (lr == -1 and sr != -1) or (sr != -1 and lr > sr):
             retender = " - اعادة طرح" if "طرح" in old else ""
             r["status"] = f"{RANK_TEXT[lr]}{retender} (تحديث {today})"
             changes.append({"tender_no": no, "title": r["title"], "entity": r["requesting_entity"] or r["procuring_entity"],
@@ -223,7 +237,10 @@ def main():
             and not rows[no]["sub_tender_type"] and not rows[no]["title_en"]]
     print(f"new tenders since the last harvest: {len(new)} | status moved forward: {len(changes)}"
           f" | missing detail pages: {len(bare)}")
-    det = {} if a.no_details or not (new or bare) else fetch_details(new + bare)
+    todo = new + sorted(bare, key=lambda x: x["tender_no"], reverse=True)
+    if a.max_details:
+        todo = todo[:a.max_details]
+    det = {} if a.no_details or not todo else fetch_details(todo)
     for x in sorted(new, key=lambda x: x["tender_no"], reverse=True):
         kv, de = det.get(x["tender_no"], ({}, None))
         r = row_from_detail(x, kv, de)

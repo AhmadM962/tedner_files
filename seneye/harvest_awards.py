@@ -272,6 +272,15 @@ def cached_rank(m):
     return 1
 
 
+def fetched_before_deadline(m, deadline):
+    """A copy saved while bids were still open holds no results, whatever stage was noted with it."""
+    try:
+        closes = datetime.strptime((deadline or "")[:10], "%d/%m/%Y")
+        return not m.get("decisions") and datetime.fromisoformat(m["fetched"]) < closes
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
 def done(no):
     p = RAW / no / "meta.json"
     try:
@@ -303,7 +312,8 @@ def main():
         for r in tenders:
             no = r["tender_no"].strip()
             m = old_meta(no)
-            if m.get("ok") and live_rank[no] > cached_rank(m):
+            if m.get("ok") and (live_rank[no] > cached_rank(m)
+                                or (live_rank[no] >= 1 and fetched_before_deadline(m, r.get("deadline")))):
                 stale.add(no)
     by_year = {}
     for r in tenders:

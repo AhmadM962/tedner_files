@@ -404,6 +404,20 @@ def main():
               and _bi.renewal_stage(_T("2026-11-04"), dict(_s, status="ملغي / دعوة عطاء"), _T("2026-12-24")) == "due"
               and _bi.renewal_stage(_T("2027-02-01"), None, _T("2026-12-24")) == "next 90 days")
 
+        # ---- JONEPS list: brand-new tenders ----
+        import refresh_joneps as _rj
+        _bar = "".join(f"<a{{}}>{x}</a>" for x in ("الاستفسار", "الايداع", "مفتوح", "محال مبدئيا", "محال نهائيا"))
+        def _row(cur):
+            _c = ['' if i != cur else ' class="current"' for i in range(5)]
+            return ("<table><tr><td><a onclick=\"fn_goDetail('2026005310','00','','EP1311','','EP0061','EP0021','EP0011')\">2026005310-00</a></td>"
+                    "<td>SOC</td><td>NEPCO</td><td>x</td><td>22/12/2026</td><td>24/01/2027</td></tr><tr><td><div class='step'>"
+                    + _bar.format(*_c) + "</div></td></tr></table>")
+        _st = lambda cur: _rj.list_rank(_rj.rows_with_stage(_row(cur))[0]["stage"])
+        check("JONEPS list: a tender with no step marked is an open invitation, not a final award; old misreads are repaired",
+              _st(None) == 0 and _st(2) == 1 and _st(4) == 3
+              and _rj.misread_award("نشر الإحالة النهائية", "") and _rj.misread_award("نشر الإحالة النهائية (تحديث 11/12/2026)", "مفتوح")
+              and not _rj.misread_award("فعال / نشر الإحالة النهائية", "محال مبدئيا") and not _rj.misread_award("نشر الإحالة النهائية", "محال نهائيا"))
+
         # ---- two-envelope tenders ----
         import tech_stage as _ts
         _pg = ("<div>نتائج فتح العروض الفنية</div><td>[200000001] شركة أ</td><td>2026-01-05 11:20</td><td>[200000002] شركة ب</td><td>2026-01-05 11:40</td>"

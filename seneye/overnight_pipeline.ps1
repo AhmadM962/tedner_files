@@ -73,12 +73,12 @@ if (-not $SkipJoneps) {
     Copy-Item "seneye\data", "seneye\intel" $Bk -Recurse -ErrorAction SilentlyContinue
     Get-ChildItem "seneye\backup" -Directory | Sort-Object Name -Descending | Select-Object -Skip 4 | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 
-    $rc = Run @("seneye\refresh_joneps.py", "--recent")
+    $rc = Run @("seneye\refresh_joneps.py", "--recent", "--max-details", "600")
     if ($rc -eq 3) {
         # JONEPS itself did not answer (down or in maintenance): one more try after 10 minutes
         Say "JONEPS did not answer - waiting 10 minutes and trying once more"
         Start-Sleep -Seconds 600
-        $rc = Run @("seneye\refresh_joneps.py", "--recent")
+        $rc = Run @("seneye\refresh_joneps.py", "--recent", "--max-details", "600")
     }
     if ($rc -ne 0) {
         Say "!! JONEPS list refresh exited with $rc - keeping the existing tender list; award pages skipped (they need JONEPS too)"

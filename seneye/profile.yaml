@@ -191,7 +191,7 @@ partner_work:
 
 # Look-alike phrases: removed from the text before matching, so the IT word inside them
 # cannot trigger a solution area ("regulatory sandbox" is not a sandbox appliance).
-not_what_it_seems: [regulatory sandbox, hdmi switch, kvm switch, pressure switch, float switch, limit switch, light switch,
+not_what_it_seems: [مبدلات طاقه, regulatory sandbox, hdmi switch, kvm switch, pressure switch, float switch, limit switch, light switch,
                     وحدات تخزين معدنيه, وحده تخزين معدنيه, رفوف ووحدات تخزين, وحدات تخزين للمستودعات, اختراق طبقات,
                     penetration measurement, penetration rate, market penetration, شبكه ري, شبكات ري, شبكه الري, شبكات الري,
                     recovery pump, water recovery, cost recovery, recovery room, غرفه الافاقه,
